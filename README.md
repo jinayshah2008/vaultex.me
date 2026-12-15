@@ -1,19 +1,19 @@
 # Vaultex
 
-[Explore the project directory](https://vaultex.me/)
+[Jinay Shah’s portfolio](https://vaultex.me/portfolio/) · [Vaultex directory](https://vaultex.me/) · [GitHub profile](https://github.com/jinayshah2008)
 
-Vaultex brings my web projects and tools together on one page. Each card explains what a project does and links to its site.
+I study mechanical engineering at CWIT in Pune. My portfolio brings together my interests in mechanical design, electronics and practical tools. The interactive drawing shows a pair of spur gears with 30 and 20 teeth.
 
-## Featured tools
+## Selected work
 
-| Project | What it does |
-| --- | --- |
-| [Vaultex Host](https://host.vaultex.me/) | Publishes static sites from a folder of web files. |
-| [My Inventory](https://inventory.vaultex.me/) | Tracks components, modules and equipment. |
-| [Collage](https://collage.vaultex.me/) | Gives a group a shared space for photos and reactions. |
+- [Inventory](https://inventory.vaultex.me/) — Tracks spare parts, records sales and flags low stock. The source code is private.
+- [ASCII Art Studio](https://github.com/jinayshah2008/ascii-art-studio) — Converts images into text in your browser. [Try it](https://ascii.vaultex.me/)
+- [Vaultex Host](https://github.com/jinayshah2008/vaultex-host) — Publishes a folder of web files as a shareable site. [Visit site](https://host.vaultex.me/)
 
-## Run locally
+## Site files
 
-Open `index.html` in a browser. To add a project, copy a card in the HTML and update its destination, title and description. Check the card at narrow and wide screen sizes.
+- `portfolio/` contains the portfolio page, styles, illustrations and gear animation.
+- `index.html` contains the Vaultex directory.
+- `CNAME` connects GitHub Pages to `vaultex.me`.
 
-GitHub Pages serves the directory. The `CNAME` file maps it to `vaultex.me`.
+Open `portfolio/index.html` in a browser to preview the portfolio. No build step is required.
