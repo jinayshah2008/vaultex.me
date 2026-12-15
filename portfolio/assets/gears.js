@@ -5,7 +5,8 @@
   if (!ctx) return;
   const tau = Math.PI*2, m = 11.2, pressure = Math.PI/9;
   const incline = .78, angle = .645, depth = 23;
-  const ink = '#21231f', paper = '#f9f8f4';
+  const ink = '#21231f';
+  let paper = '#f8f8f4';
   const frame = document.querySelector('.mechanism');
   const play = document.querySelector('#motion');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -121,6 +122,8 @@
   }
   let phase=.035, last=0, raf=0, visible=true, running=!reduce.matches;
   function paint() {
+    const deg=Math.floor((phase%tau+tau)%tau*360/tau);
+    if(canvas.getAttribute("aria-valuenow")!==String(deg))canvas.setAttribute("aria-valuenow",deg);
     ctx.clearRect(0,0,600,480);
     ctx.lineJoin='round';
     wheel(big,213,177,angle+phase,false);
@@ -151,5 +154,53 @@
   document.addEventListener('visibilitychange',sync);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(frame);
   new ResizeObserver(resize).observe(canvas);
+  // Switch to manual rotation on drag or keyboard input.
+  let drag=null;
+  function setPhase(next) {
+    phase=((next%(tau*2))+tau*2)%(tau*2);
+    paint();
+  }
+  function adjust(degrees) {
+    running=false;sync();setPhase(phase+degrees*Math.PI/180);
+  }
+  canvas.addEventListener('pointerdown',event=>{
+    if (!event.isPrimary || event.button!==0) return;
+    const rect=canvas.getBoundingClientRect();
+    const x=(event.clientX-rect.left)*600/rect.width, y=(event.clientY-rect.top)*480/rect.height;
+    const fromSmall=Math.hypot(x-437,(y-308)/incline)<124;
+    drag={id:event.pointerId,x:event.clientX,ratio:fromSmall?-2/3:1,angle:phase,width:rect.width,moved:false};
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove',event=>{
+    if (!drag || event.pointerId!==drag.id) return;
+    const dx=event.clientX-drag.x;
+    if(!drag.moved) {
+      if(Math.abs(dx)<4)return;
+      drag.moved=true;
+      drag.angle=phase;
+      running=false;sync();
+    }
+    setPhase(drag.angle+drag.ratio*dx*tau/drag.width);
+  });
+  function release(event) {
+    if(drag && event.pointerId===drag.id) drag=null;
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,release);
+  canvas.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey)return;
+    const step=event.shiftKey?30:6;
+    const keys={ArrowRight:step,ArrowLeft:-step,ArrowUp:step,ArrowDown:-step};
+    if(keys[event.key]){event.preventDefault();adjust(keys[event.key]);}
+    if(event.key==='Home'||event.key==='End') {
+      event.preventDefault();running=false;sync();setPhase(event.key==='Home'?0:359*Math.PI/180);
+    }
+    if(event.key===' '||event.key==='Enter'){event.preventDefault();play.click();}
+  });
+  function refreshPaper(){
+    paper=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    paint();
+  }
+  window.addEventListener('palettechange',refreshPaper);
+  refreshPaper();
   resize();sync();
 })();

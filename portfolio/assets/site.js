@@ -23,16 +23,40 @@
     if (!nav.contains(event.target) && !menu.contains(event.target)) openMenu(false);
   });
   narrow.addEventListener('change',()=>openMenu(false));
-  const inventory=document.getElementById('inventory');
-  const details=document.getElementById('details');
-  if(details && inventory) {
-    details.hidden=false;
-    details.addEventListener('click',()=>inventory.showModal());
-    inventory.addEventListener('click',event=>{
-      const r=inventory.getBoundingClientRect();
-      if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)inventory.close();
-    });
+  const themes=document.getElementById('themes');
+  const themeColor=document.querySelector('meta[name="theme-color"]');
+  function showTheme(value) {
+    const theme=['light','medium','dark'].includes(value)?value:'light';
+    document.documentElement.dataset.theme=theme;
+    themes.querySelector('input[value="'+theme+'"]').checked=true;
+    themeColor.content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+    window.dispatchEvent(new Event('palettechange'));
   }
+  showTheme(document.documentElement.dataset.theme);
+  themes.hidden=false;
+  themes.addEventListener('change',event=>{
+    showTheme(event.target.value);
+    try {localStorage.setItem('jinay-portfolio-theme',event.target.value);} catch {}
+  });
+  window.addEventListener('storage',event=>{
+    if(event.key==='jinay-portfolio-theme')showTheme(event.newValue);
+  });
+  window.addEventListener('pageshow',()=>showTheme(document.documentElement.dataset.theme));
+  document.querySelectorAll('dialog').forEach(dialog=>{
+    let opener;
+    document.querySelectorAll('[aria-controls="'+dialog.id+'"]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        opener=button;
+        dialog.showModal();dialog.scrollTop=0;
+      });
+    });
+    dialog.addEventListener('click',event=>{
+      if(event.target!==dialog)return;
+      const box=dialog.getBoundingClientRect();
+      if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
+    });
+    dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));
+  });
   const button=document.getElementById('copy-email');
   const feedback=document.getElementById('feedback');
   const email=document.getElementById('email');

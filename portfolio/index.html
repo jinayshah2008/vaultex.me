@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f4">
-  <meta name="description" content="Jinay Shah, mechanical engineering student at CWIT in Pune. Selected projects, technical interests and contact details.">
+  <meta name="description" content="Jinay Shah, third-year mechanical engineering student at CWIT in Pune. Selected projects, technical interests and contact details.">
   <title>Jinay Shah — Mechanical Engineering Student</title>
   <link rel="canonical" href="https://vaultex.me/portfolio/">
   <meta property="og:title" content="Jinay Shah — Mechanical Engineering Student">
@@ -12,12 +12,19 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vaultex.me/portfolio/">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    try {
+      const theme=localStorage.getItem("jinay-portfolio-theme");
+      if (["light","medium","dark"].includes(theme)) document.documentElement.dataset.theme=theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800;850&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
-  <script defer src="assets/gears.js"></script>
-  <script defer src="assets/site.js"></script>
+  <script defer src="assets/gears.js?v=2"></script>
+  <script defer src="assets/site.js?v=2"></script>
+  <script defer src="assets/lab.js?v=2"></script>
 </head>
 <body id="home">
   <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -31,12 +38,22 @@
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a href="#home" class="brand" aria-label="Jinay Shah home"><img src="assets/mark.svg" alt="" width="65" height="47"></a>
+      <a href="#home" class="brand" aria-label="Jinay Shah home"><svg aria-hidden="true" viewBox="0 0 72 52" fill="none" stroke="#20211f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2h17l-8 29-6 5H0l2.4-8h11.8l2.1-1.8L21 10h-9zM38 2h22l-2.3 8H41l-1.3 5H53l3.8 4.8-3.1 11.3-6 4.9H25l2.3-8h18.2l1.5-5H33l-3.3-4.5L33 6z" transform="translate(2 7)" fill="currentColor" stroke="none"/><circle cx="65" cy="38" r="5" fill="#f04c19" stroke="none"/></svg></a>
       <nav id="nav" aria-label="Main navigation">
         <a href="#projects">Projects</a>
+        <a href="#lab">Motion lab</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+      <fieldset id="themes" aria-label="Color theme" hidden>
+        <legend class="sr-only">Color theme</legend>
+        <label title="Light theme"><input name="theme" type="radio" value="light" aria-label="Light theme" checked>
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</span></label>
+        <label title="Medium theme"><input name="theme" type="radio" value="medium" aria-label="Medium theme">
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg>Medium</span></label>
+        <label title="Dark theme"><input name="theme" type="radio" value="dark" aria-label="Dark theme">
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/></svg>Dark</span></label>
+      </fieldset>
       <a class="github" href="https://github.com/jinayshah2008"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
       <button type="button" hidden id="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
     </div>
@@ -46,7 +63,7 @@
       <div class="intro">
         <p class="kicker">Mechanical engineering student</p>
         <h1 id="name">Jinay Shah<span>.</span></h1>
-        <p class="lead">I study at CWIT in Pune. I like figuring out how machines move, drawing parts in CAD and building tools that solve everyday problems.</p>
+        <p class="lead">I’m in my third year at CWIT in Pune. I like figuring out how machines move, drawing parts in CAD and building tools that solve everyday problems.</p>
         <div class="actions">
           <a class="button primary" href="#projects">View projects</a>
           <a class="button" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
@@ -67,7 +84,7 @@
               <path d="M46 37h14m-7-7v14m479 18h14m-7-7v14M60 383h14m-7-7v14M547 412h14m-7-7v14"/>
             </g>
           </svg>
-          <canvas id="gears" width="1200" height="960" aria-hidden="true"></canvas>
+          <canvas id="gears" width="1200" height="960" tabindex="0" role="slider" aria-label="Rotate the gears" aria-describedby="gear-help" aria-valuemin="0" aria-valuemax="359" aria-valuenow="2"></canvas>
           <svg viewBox="0 0 600 480" class="notes" aria-hidden="true">
             <g stroke="#373a33" stroke-width="1.2" fill="none"><path d="m333 101 59-59h73M338 355l-59 59h-76"/></g>
             <g fill="#242720"><circle cx="333" cy="101" r="3.8"/><circle cx="338" cy="355" r="3.8"/>
@@ -77,7 +94,8 @@
         </div>
         <figcaption><button hidden type="button" id="motion" aria-label="Pause gears">
           <svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause" d="M6 4v10m6-10v10"/><path class="play" d="m5 3 9 6-9 6Z"/></svg>
-        </button><span>Spur gears</span><b aria-hidden="true">/</b> 3:2 ratio</figcaption>
+        </button><span>Spur gears</span><b aria-hidden="true">/</b> 3:2 <b aria-hidden="true">·</b> <span class="manual">Drag to turn</span></figcaption>
+        <span id="gear-help" class="sr-only">Drag sideways or press the arrow keys to turn the gears. Press Space to play or pause.</span>
       </figure>
     </section>
 
@@ -85,32 +103,111 @@
       <div class="section-head"><h2 id="work">Selected work<span>.</span></h2><div class="rule"></div></div>
       <div class="projects">
         <article>
-          <div class="art"><img src="assets/inventory.svg" width="500" height="282" alt="Parts cabinet with one open drawer of washers"></div>
+          <button class="art" type="button" aria-controls="inventory" aria-label="Explore Inventory" aria-haspopup="dialog"><img src="assets/inventory.svg" width="500" height="282" alt="Parts cabinet with one open drawer of washers"><span class="more" aria-hidden="true">+</span></button>
           <h3>Inventory</h3>
           <p>A parts counter dashboard that records sales, tracks stock levels and flags items that need reordering.</p>
-          <div class="links"><a href="https://inventory.vaultex.me/">Live dashboard</a><button id="details" type="button" hidden aria-haspopup="dialog" aria-label="Read about Inventory">Project details</button></div>
+          <div class="links"><a href="https://inventory.vaultex.me/">Live dashboard</a><button type="button" aria-controls="inventory" aria-haspopup="dialog">Project details</button></div>
         </article>
         <article>
-          <div class="art"><img src="assets/ascii.svg" width="500" height="282" alt="An orange sun over mountains drawn with ASCII characters"></div>
+          <button class="art" type="button" aria-controls="ascii" aria-label="Explore ASCII Art Studio" aria-haspopup="dialog"><img src="assets/ascii.svg" width="500" height="282" alt="An orange sun over mountains drawn with ASCII characters"><span class="more" aria-hidden="true">+</span></button>
           <h3>ASCII Art Studio</h3>
           <p>Turn a photo into text, adjust the contrast and save the result. The image stays on your device.</p>
           <div class="links"><a href="https://ascii.vaultex.me/" aria-label="Try ASCII Art Studio">Live demo</a><a href="https://github.com/jinayshah2008/ascii-art-studio" aria-label="ASCII Art Studio on GitHub"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub</a></div>
         </article>
         <article>
-          <div class="art"><img src="assets/host.svg" width="500" height="282" alt="Three stacked layers of a website"></div>
+          <button class="art" type="button" aria-controls="host" aria-label="Explore Vaultex Host" aria-haspopup="dialog"><img src="assets/host.svg" width="500" height="282" alt="Three stacked layers of a website"><span class="more" aria-hidden="true">+</span></button>
           <h3>Vaultex Host</h3>
           <p>Publish a static website from a folder of files, choose an address and share the link from one dashboard.</p>
           <div class="links"><a href="https://host.vaultex.me/" aria-label="Try Vaultex Host">Live demo</a><a href="https://github.com/jinayshah2008/vaultex-host" aria-label="Vaultex Host on GitHub"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub</a></div>
         </article>
       </div>
     </section>
+    <section class="wrap block" id="lab" aria-labelledby="lab-heading">
+      <div class="section-head"><h2 id="lab-heading">Motion lab<span>.</span></h2><div class="rule"></div></div>
+      <div class="lab-grid">
+        <figure class="rig" aria-label="Slider-crank mechanism with a rotating crank, a connecting rod and a sliding piston">
+          <svg id="mechanism" viewBox="0 0 620 326" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <pattern width="22" height="22" patternUnits="userSpaceOnUse" id="rig-grid"><path d="M22 0H0V22" fill="none" stroke="currentColor" opacity=".13"/></pattern>
+              <pattern width="7" height="7" patternUnits="userSpaceOnUse" id="hatch" patternTransform="rotate(42)"><path d="M1 0V7" fill="none" stroke="#343934" stroke-width="1.5"/></pattern>
+              <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#969d96"/><stop offset=".16" stop-color="#f8fbf5"/><stop offset=".4" stop-color="#d0d4cd"/><stop offset=".74" stop-color="#b2b7b1"/><stop offset="1" stop-color="#737b76"/></linearGradient>
+              <linearGradient id="enamel" x1="0" y1="0" x2=".8" y2=".8"><stop stop-color="#ffad76"/><stop offset=".55" stop-color="#fe6824"/><stop offset="1" stop-color="#e6440a"/></linearGradient>
+              <g id="pin" stroke="#262924" stroke-width="1.6"><circle r="11" fill="url(#steel)"/><circle r="5.2" fill="#30332f"/><path d="M-3 0h6M0-3v6" stroke="#eeeeea" stroke-width="1.15"/></g>
+            </defs>
+            <rect width="620" height="326" fill="url(#rig-grid)"/>
+            <g fill="none" stroke="currentColor" opacity=".58">
+              <path d="M16 152H599M140 24V280" stroke-dasharray="17 5 2 5"/>
+              <circle cx="140" cy="152" r="108" stroke-dasharray="3 6"/>
+              <path d="M25 43h12m-6-6v12M568 43h12m-6-6v12M25 273h12m-6-6v12M568 273h12m-6-6v12"/>
+            </g>
+            <g stroke="#282d29" stroke-width="1.7">
+              <circle cx="140" cy="152" r="98" fill="url(#steel)"/>
+              <circle cx="140" cy="152" r="89" fill="#797f78"/>
+              <circle cx="140" cy="155" r="85" fill="var(--rig)"/>
+              <g id="flywheel" transform="translate(140 152) rotate(-50)">
+                <path d="M-64-48A80 80 0 0 0-64 48L-39 26Q-53 0-39-26Z" fill="url(#steel)"/>
+                <rect id="arm" x="-21" y="-17" width="99" height="34" rx="17" fill="url(#enamel)"/>
+                <circle r="25" fill="url(#enamel)"/>
+                <circle r="19" fill="none" stroke="#a9300f"/>
+              </g>
+              <use href="#pin" x="140" y="152"/>
+              <g fill="url(#steel)"><path d="M264 84h286v15H264zM264 205h286v15H264z"/></g>
+              <path d="M264 84h286v15H264zM264 205h286v15H264z" fill="url(#hatch)" stroke-width="1.3"/>
+              <g id="piston" transform="translate(434.5 152)">
+                <path d="M-30-51H55V51H-30V25C-15 6-15-6-30-25Z" fill="url(#steel)"/>
+                <path d="M27-50V50M37-50V50M47-50V50" stroke-width="4"/>
+                <path d="M23-50V50M33-50V50M43-50V50" stroke="white" stroke-width="1.3"/>
+                <circle r="27" fill="#959b95"/>
+              </g>
+              <g id="rod" transform="translate(178.57 106.04) rotate(10.18)">
+                <path d="M0-17Q15-10 45-10H212Q244-10 260-17V17Q244 10 212 10H45Q15 10 0 17Z" fill="url(#steel)"/>
+                <rect x="34" y="-4" width="192" height="8" rx="4" fill="#707873" stroke-width="1"/>
+                <path d="M40 2H220" stroke="#e2e5dc" stroke-width="1.3"/>
+                <circle r="21" fill="url(#enamel)"/><circle cx="260" r="20" fill="url(#steel)"/>
+                <use href="#pin"/><use href="#pin" x="260"/>
+              </g>
+            </g>
+            <g stroke="currentColor" fill="none" stroke-width="1.3">
+              <path id="extent" d="M340 238v35m0-16h120m0-19v35"/>
+              <path d="M73 76 48 50h-8M430 84V54h52"/>
+            </g>
+            <g fill="currentColor" class="rig-type">
+              <text x="42" y="36">Crank</text><text x="425" y="39">Piston</text>
+              <text id="stroke-label" x="400" y="297" text-anchor="middle">60 mm stroke</text>
+            </g>
+            <circle id="pointer" cx="434.5" cy="257" r="6" fill="var(--orange)" stroke="var(--ink)" stroke-width="1.3"/>
+          </svg>
+          <div class="scrub">
+            <button type="button" class="round" id="run" aria-label="Play motion" title="Play motion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="m7 4 12 8-12 8Z" fill="currentColor"/><path class="pause" d="M8 5v14m8-14v14" stroke-width="3"/></svg></button>
+            <label for="angle" class="sr-only">Crank angle</label>
+            <input type="range" min="0" max="360" value="50" step="1" id="angle">
+            <output for="angle" id="degrees" aria-live="off">50°</output>
+          </div>
+        </figure>
+        <div class="lab-copy">
+          <p class="kicker">Slider-crank mechanism</p>
+          <h3>How far does the piston move?</h3>
+          <p>Turn the crank with the slider or press play. The connecting rod turns the crank’s circular motion into the piston’s back-and-forth travel.</p>
+          <fieldset id="radius">
+            <legend>Crank radius</legend>
+            <div>
+              <label><input type="radio" name="radius" value="20"><span>20 mm</span></label>
+              <label><input type="radio" name="radius" value="30" checked><span>30 mm</span></label>
+              <label><input type="radio" name="radius" value="40"><span>40 mm</span></label>
+            </div>
+          </fieldset>
+          <p class="result">A full stroke is twice the radius, so this piston travels <strong id="stroke" aria-live="polite">60 mm</strong> from one end to the other.</p>
+        </div>
+      </div>
+    </section>
     <section id="about" class="wrap block" aria-labelledby="about-heading">
       <div class="section-head"><h2 id="about-heading">About me<span>.</span></h2><div class="rule"></div></div>
       <div class="columns">
         <div>
-          <p class="big">I’m curious about what happens between a movement and a response.</p>
-          <p>At CWIT, I study mechanical engineering, from technical drawings to manufacturing. Outside class, I experiment with electronics and computer vision.</p>
-          <p>I like working out how a rotary encoder can change what’s on a display, or how a camera can pick up a hand gesture.</p>
+          <p class="big">I like tracing a movement back to the part that makes it happen.</p>
+          <p>I used AutoCAD in my first and second years at CWIT. When I draw a part, I like to think about how it fits into the assembly and how much room it needs to move. I’ve also completed a four-month internship.</p>
+          <p>Outside class, I’m curious about how machines sense movement. How could a camera pick up a hand gesture and use it to control a motor?</p>
+          <p class="next"><strong>After exams</strong> I’d like to explore ethical hacking through projects in a practice lab.</p>
         </div>
         <dl>
           <div><dt>Mechanical design</dt><dd>AutoCAD Mechanical, engineering drawing</dd></div>
@@ -140,13 +237,29 @@
     </section>
   </main>
   <footer><div class="wrap foot"><span>© 2026 Jinay Shah</span><span><svg class="icon" aria-hidden="true"><use href="#location"/></svg>Pune, India</span><a href="#home">Back to top</a></div></footer>
-  <dialog id="inventory" aria-labelledby="inv-title">
-    <p class="kicker">Workshop tools</p>
-    <h2 id="inv-title">Inventory<span>.</span></h2>
-    <p>At a parts counter, selling the last item on the shelf changes two things. There’s a sale to record and a part to reorder.</p>
-    <p>Inventory brings those decisions together. A sale updates the quantity on hand. The dashboard flags low stock, shows the value of the remaining parts and keeps a record of past sales.</p>
-    <p>The source code is private.</p>
-    <form method="dialog"><button class="button primary">Close</button></form>
+  <dialog id="inventory" aria-labelledby="inventory-title">
+    <p class="kicker">Stock management</p>
+    <h2 id="inventory-title">Inventory<span>.</span></h2>
+    <p><strong>What happens when a customer buys the last part on the shelf?</strong></p>
+    <p>The sale changes the quantity on hand. Inventory records the sale and flags low stock, so the person at the counter can see which parts to reorder.</p>
+    <p>The dashboard also shows the value of the stock that remains and a history of sales. The source code is private.</p>
+    <form method="dialog" class="actions"><a class="button primary" href="https://inventory.vaultex.me/">Live dashboard</a><button class="button" autofocus>Close</button></form>
+  </dialog>
+  <dialog id="ascii" aria-labelledby="ascii-title">
+    <p class="kicker">Image processing</p>
+    <h2 id="ascii-title">ASCII Art Studio<span>.</span></h2>
+    <p><strong>How do you draw a shadow using only text?</strong></p>
+    <p>The converter samples an image on a grid and measures the brightness of each cell. A dense character like @ represents a shadow. A dot lets more of the background show through.</p>
+    <p>Try the same photo at two different widths. More columns preserve fine details, while fewer columns make the silhouette stand out. The image stays in your browser.</p>
+    <form method="dialog" class="actions"><a class="button primary" href="https://ascii.vaultex.me/">Try it</a><button class="button" autofocus>Close</button></form>
+  </dialog>
+  <dialog id="host" aria-labelledby="host-title">
+    <p class="kicker">Static hosting</p>
+    <h2 id="host-title">Vaultex Host<span>.</span></h2>
+    <p><strong>How do you share a website that’s still in a folder?</strong></p>
+    <p>Vaultex Host lets you select a site folder, choose an address and publish the result. Keeping the folder structure intact lets the page find its images, scripts and styles.</p>
+    <p>The dashboard brings those published links together. I used JavaScript for the interface and Supabase for the backend.</p>
+    <form method="dialog" class="actions"><a class="button primary" href="https://host.vaultex.me/">Visit site</a><button class="button" autofocus>Close</button></form>
   </dialog>
 </body>
 </html>
