@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://r.jina.ai https://api.cloro.dev https://en.wikipedia.org https://hi.wikipedia.org https://mr.wikipedia.org https://hn.algolia.com; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Free SEO tools | Vaultex Studio</title>
+<meta name="description" content="Check several pages with OpenSEO, compare sites and explore Search Console exports, backlinks, search positions and AI mentions in Vaultex Studio.">
+<link rel="canonical" href="https://vaultex.me/seo/studio.html">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./studio.css">
+<script defer src="./studio.js"></script>
+</head>
+<body>
+<header><div class="frame top"><a href="./" class="brand"><img src="mark.svg" width="35" height="35" alt="">Vaultex</a><span class="divider">SEO Studio</span><a href="./" class="back">← Agency site</a></div></header>
+<div class="frame workspace">
+<aside>
+<p class="label">Tools</p>
+<nav id="tools" aria-label="SEO tools"></nav>
+<div class="rail-note">Built with <a href="https://github.com/every-app/open-seo" target="_blank" rel="noopener">OpenSEO</a><br>Browser edition</div>
+</aside>
+<main>
+<div id="heading"><p class="label" id="eyebrow">Website</p><h1 id="title">Site audit</h1><p id="intro">Check page titles, headings, internal links and duplicate content.</p></div>
+<noscript>Enable JavaScript to run these tools.</noscript>
+<form id="tool" autocomplete="off"><div id="inputs"></div><div class="buttons"><button id="submit" class="btn primary">Run check</button><button type="button" id="cancel" hidden>Cancel</button><button type="button" id="example" class="sample">Try an example</button></div></form>
+<p id="feedback" role="status" aria-live="polite"></p>
+<section id="output" hidden>
+<div class="output-title"><h2 id="caption" tabindex="-1">Results</h2><div class="actions"><button id="download">Export CSV</button><button id="print">Print / PDF</button></div></div>
+<div id="results"></div>
+</section>
+<div id="guide"><span aria-hidden="true">i</span><div><h2 id="guide-title">About the data</h2><p id="info"></p></div></div>
+<div class="foot"><a href="./openseo-license.txt">OpenSEO licence</a> · <a href="./third-party.txt">Other credits</a> · <a href="./#faq">Help</a></div>
+</main>
+</div>
+</body>
+</html>
