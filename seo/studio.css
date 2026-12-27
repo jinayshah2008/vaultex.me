@@ -88,3 +88,5 @@ tr:hover td{background:#fbfdfc}
  .workspace{display:block;padding:12px 0}.frame{width:100%}#output{padding:0;box-shadow:none;border:none}
  .scroll{max-height:none;overflow:visible;border:none}tr,.stats{break-inside:avoid}td,td:first-child{min-width:0;padding:6px}th{white-space:normal;position:static}table{font-size:11px;table-layout:fixed}
 }
+
+.tips{border-top:1px solid var(--line);padding:25px 4px}.tips h2{font-size:23px;letter-spacing:-.03em}.tips h3{font-size:17px;margin:22px 0 7px}.tips p{margin:10px 0;line-height:1.7;max-width:74ch}.tips a{color:#006b5c;text-underline-offset:3px}@media print{.tips{display:none}}
