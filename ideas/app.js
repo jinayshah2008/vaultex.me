@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const {rows,sources,cats,questions}=ATLAS;
 const sixKeys=['pain','biz','pp','ps','seed','yc'];
-const sixCount=rows.filter(r=>r.src.some(k=>sixKeys.includes(k))).length;
+let sixCount=rows.filter(r=>r.src.some(k=>sixKeys.includes(k))).length;
 const toggleTheme=$('#theme');
 function setTheme(mode){const dark=mode==='dark';document.documentElement.dataset.theme=mode;toggleTheme.setAttribute('aria-pressed',String(dark));toggleTheme.title=dark?'Switch to light mode':'Switch to dark mode';$('meta[name="theme-color"]').content=dark?'#0d0e16':'#f8f9fd'}
 setTheme(document.documentElement.dataset.theme);
@@ -45,7 +45,7 @@ $$('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i,({down:16,search:20,close
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const cache=new Map(rows.map(r=>[r.id,r]));
 const read=(key,d)=>{try{return JSON.parse(localStorage.getItem('atlas-1-'+key))??d}catch{return d}};
-const saved=new Set(read('saved',[]).filter(id=>cache.has(id))), notes=read('notes',{});
+const saved=new Set(read('saved',[]).filter(id=>cache.has(id)||/^d[a-f0-9]{24}$/.test(id))), notes=read('notes',{});
 let view=read('view','grid'),tab='explore',cat='',page=1,items=[],currentId='',timer,rowsPer=18,search=$('#q'),src=$('#source'),region=$('#region'),sort=$('#sort'),modal=$('#detail');
 const persist=(k,v)=>{try{localStorage.setItem('atlas-1-'+k,JSON.stringify(v));return true}catch{return false}};
 function toast(t){clearTimeout(timer);$('#toast').textContent=t;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2700)}
@@ -91,9 +91,9 @@ const part=items.slice((page-1)*rowsPer,page*rowsPer),box=$('#cards');
 box.className=view;
 let origin=r=>src.value==='fx'?'fx':r.src[0];
 if(!items.length){
-let blank=tab==='saved'&&!saved.size,zero=src.value==='pain';
-box.innerHTML='<div class="empty">'+icon(blank?'save':'search',32)+'<h2>'+(blank?'Your saved list is empty':zero?'No public PainMap records':'No matching problems')+'</h2><p>'+(blank?'Use the bookmark on a problem to keep it here.':zero?sources.pain[2]:'Try another keyword or clear your filters.')+'</p>'+(blank?'<a href="#explore" class="textlink">Browse problems</a>':'<button class="btn" data-reset="all">Clear filters</button>')+'</div>';
-}else if(view==='grid')box.innerHTML=part.map(r=>'<article class="card" data-open="'+r.id+'"><div class="top">'+category(r.c)+button(r)+'</div><h3><button>'+esc(r.title)+'</button></h3><p>'+esc(summary(r))+'</p><div class="bottom">'+who(origin(r))+(sort.value==='score'&&r.rate?'<span class="country">'+r.rate+'/100</span>':r.india?india:'')+'</div></article>').join('');
+let blank=tab==='saved'&&!saved.size,zero=src.value==='pain'&&!countSource('pain');
+box.innerHTML='<div class="empty">'+icon(blank?'save':'search',32)+'<h2>'+(blank?'Your saved list is empty':zero?'No public PainMap records':'No matching problems')+'</h2><p>'+(blank?'Use the bookmark on a problem to keep it here.':zero?coverage.pain:'Try another keyword or clear your filters.')+'</p>'+(blank?'<a href="#explore" class="textlink">Browse problems</a>':'<button class="btn" data-reset="all">Clear filters</button>')+'</div>';
+}else if(view==='grid')box.innerHTML=part.map(r=>'<article class="card" data-open="'+r.id+'"><div class="top">'+category(r.c)+button(r)+'</div><h3><button>'+esc(r.title)+'</button></h3><p>'+esc(summary(r))+'</p><div class="bottom">'+who(origin(r))+(sort.value==='score'&&r.rate?'<span class="country">'+r.rate+'/100</span>':r.added?'<span class="country" title="Date added">'+esc(niceDate(r.added))+'</span>':r.india?india:'')+'</div></article>').join('');
 else box.innerHTML='<div class="twrap"><table><thead><tr><th>Problem</th><th>Category</th><th>Source</th><th>Save</th></tr></thead><tbody>'+part.map(r=>'<tr data-open="'+r.id+'"><td><button class="problem">'+esc(r.title)+'</button>'+(sort.value==='score'&&r.rate?' · '+r.rate+'/100':'')+'</td><td>'+category(r.c)+'</td><td>'+who(origin(r))+'</td><td>'+button(r)+'</td></tr>').join('')+'</tbody></table></div>';
 let pages='';for(let i=1;i<=n;i++){if(i===1||i===n||Math.abs(i-page)<=1)pages+='<button data-page="'+i+'" '+(page===i?'aria-current="page"':'')+'>'+i+'</button>';else if(i===page-2||i===page+2)pages+='<span>…</span>'}
 $('#pagination').innerHTML=n<2?'':'<button data-page="'+(page-1)+'" '+(page===1?'disabled':'')+'>Prev</button>'+pages+'<button data-page="'+(page+1)+'" '+(page===n?'disabled':'')+'>Next</button>';
@@ -102,12 +102,14 @@ function external(url,t){return '<a target="_blank" rel="noopener noreferrer" hr
 function route(){
 tab=['#sources','#saved'].includes(location.hash)?location.hash.slice(1):'explore';
 $$('nav a').forEach(a=>{a.classList.toggle('active',a.dataset.tab===tab);if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+showHeading();clear();window.scrollTo(0,0)
+}
+function showHeading(){
 let sourcepage=tab==='sources';
 $('#library').hidden=sourcepage;$('#sources').hidden=!sourcepage;
 $('#headline').innerHTML=({explore:'Problems worth solving',saved:'Saved problems',sources:'Source coverage'})[tab]+'<span>.</span>';
-$('#sub').innerHTML=({explore:'Explore <strong>'+rows.length+' entries</strong> across <strong>'+Object.keys(cats).length+' categories</strong> · <a href="#sources">'+Object.keys(sources).length+' sources checked</a>',saved:'Your bookmarks and notes stay in this browser. Export a copy to keep them.',sources:'A snapshot of the public listings available on 29 December 2026.'})[tab];
-if(sourcepage)$('#sources').innerHTML='<div class="info"><div><h2>Six startup sites</h2><p>Browse '+sixCount+' entries from Biz Ideas, The Pain Points Project, Problem Sight, SeedAngels and Y Combinator. PainMap had no public entries. SeedAngels shows only three examples without sign-in.</p></div><button data-source="six" class="btn main">View all '+sixCount+'</button><small>Coverage reflects the public pages we could read. The 143 shared Razorpay briefs count once. Source scores use different methods. This collection does not refresh automatically.</small></div>'+Object.entries(sources).map(([k,[name,url,desc]])=>'<article class="sourcebox"><div class="srctop"><h2>'+mark(k)+esc(name)+'</h2><span class="count">'+countSource(k)+'</span></div><p>'+esc(desc)+'</p><div class="bottom">'+(countSource(k)?'<button class="textlink" data-source="'+k+'">View problems</button>':'')+external(url,'Original site')+'</div></article>').join('');
-clear();window.scrollTo(0,0)
+$('#sub').innerHTML=({explore:'Explore <strong>'+rows.length+' entries</strong> across <strong>'+Object.keys(cats).length+' categories</strong> · <a href="#sources">'+Object.keys(sources).length+' sources</a>',saved:'Your bookmarks and notes stay in this browser. Export a copy to keep them.',sources:esc(checkSummary())})[tab];
+if(sourcepage)$('#sources').innerHTML='<div class="info"><div><h2>Six startup sites</h2><p>Browse '+sixCount+' entries from PainMap, Biz Ideas, The Pain Points Project, Problem Sight, SeedAngels and Y Combinator.</p></div><button data-source="six" class="btn main">View all '+sixCount+'</button><small>Only public listings are included. If a site is unavailable, its previous entries stay here. Counts can overlap across sources.</small></div>'+Object.entries(sources).map(([k,[name,url,desc]])=>'<article class="sourcebox"><div class="srctop"><h2>'+mark(k)+esc(name)+'</h2><span class="count">'+countSource(k)+'</span></div>'+sourceStatus(k)+'<p>'+esc(coverage[k]||desc)+'</p><div class="bottom">'+(countSource(k)?'<button class="textlink" data-source="'+k+'">View problems</button>':'')+external(url,'Original site')+'</div></article>').join('');
 }
 function clear(k='all'){if(k==='all'||k==='cat')cat='';if(k==='all'||k==='query')search.value='';if(k==='all'||k==='source')src.value='';if(k==='all'||k==='region')region.value='';if(k==='all')sort.value='';page=1;render()}
 function related(r){
@@ -117,7 +119,7 @@ return rows.filter(x=>x.id!==r.id).map(x=>[x,score(x)]).sort((a,b)=>b[1]-a[1]).s
 }
 function openProblem(id){
 const r=cache.get(id);currentId=id;
-const chips=[r.india?'India':'',r.student?'Open theme':'',r.ref,...r.tags||[],...r.refs||[]].filter(Boolean);
+const chips=[r.added?'Added '+niceDate(r.added):'',r.india?'India':'',r.student?'Open theme':'',r.ref,...r.tags||[],...r.refs||[]].filter(Boolean);
 let links=r.src.map(k=>external(k==='rz'?sources.rz[1]:r.link||sources[k][1],who(k))).join('');
 if(r.git)links+=external(r.git,'GitHub listing');
 const extra=r.brief?'<div class="block"><h3>Concept · '+esc(r.brief[0])+'</h3><p>'+esc(r.brief[1])+' &nbsp;·&nbsp; '+esc(r.brief[2])+'</p><p class="dim">Time and capital estimates from Fixed Your Itch. These projections are unverified.</p></div>':r.archive?'<div class="block"><h3>Hackathon archive</h3>'+r.archive.map(([id,type,n,date])=>'<p><b>'+esc(id)+'</b> · '+esc(type)+' · '+esc(n)+' submissions'+(date?'<br>Closed '+esc(date):'')+'</p>').join('')+'</div>':'';
@@ -134,7 +136,7 @@ else{toast(!ok?'Storage unavailable. Export to keep changes.':remove?'Removed fr
 }
 function csvCell(v){let t=String(v??'');return '"'+(/^[\s]*[=+@-]/.test(t)?"'":'')+t.replaceAll('"','""')+'"'}
 function exportCSV(dataset){
-const data=[['Category','Problem','Summary','Source','Region','Reference','Organization','Challenge IDs','Tags','Rating type','Rating /100','Source measures','Opportunity','Proposed direction','Original links','Saved','My notes','Question to explore','Concept name','Time estimate (Fixed Your Itch)','Capital estimate (Fixed Your Itch)','Archive submissions and deadlines'],...dataset.map(r=>[cats[r.c],r.title,r.desc,r.src.map(k=>sources[k][0]).join(' / '),r.india?'India':'Other / global',r.ref,r.org,r.refs?.join(', '),r.tags?.join(', '),r.kind,r.rate,r.metrics?.map(([k,v,m])=>k+' '+v+'/'+m).join(' | '),r.topic,r.concept,[...r.src.map(k=>k==='rz'?sources.rz[1]:r.link||sources[k][1]),r.git].filter(Boolean).join(' '),saved.has(r.id)?'Yes':'No',notes[r.id],questions[r.c],r.brief?.[0],r.brief?.[1],r.brief?.[2],r.archive?.map(x=>x.filter(Boolean).join(' / ')).join(' | ')])];
+const data=[['Category','Problem','Summary','Source','Region','Reference','Organization','Challenge IDs','Tags','Rating type','Rating /100','Source measures','Opportunity','Proposed direction','Original links','Saved','My notes','Question to explore','Concept name','Time estimate (Fixed Your Itch)','Capital estimate (Fixed Your Itch)','Archive submissions and deadlines','Date added'],...dataset.map(r=>[cats[r.c],r.title,r.desc,r.src.map(k=>sources[k][0]).join(' / '),r.india?'India':'Other / global',r.ref,r.org,r.refs?.join(', '),r.tags?.join(', '),r.kind,r.rate,r.metrics?.map(([k,v,m])=>k+' '+v+'/'+m).join(' | '),r.topic,r.concept,[...r.src.map(k=>k==='rz'?sources.rz[1]:r.link||sources[k][1]),r.git].filter(Boolean).join(' '),saved.has(r.id)?'Yes':'No',notes[r.id],questions[r.c],r.brief?.[0],r.brief?.[1],r.brief?.[2],r.archive?.map(x=>x.filter(Boolean).join(' / ')).join(' | '),r.added])];
 return '\uFEFF'+data.map(r=>r.map(csvCell).join(',')).join('\r\n')
 }
 function download(){
@@ -162,4 +164,78 @@ $('#catSel').onchange=e=>{cat=e.target.value;page=1;render()};
 search.oninput=()=>{page=1;render()};
 ['grid','list'].forEach(v=>$('#'+v).onclick=()=>{view=v;persist('view',v);page=1;render()});
 document.addEventListener('keydown',e=>{if(modal.open||tab==='sources'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}if(e.key==='Escape'&&document.activeElement===search){clear('query');search.blur()}});
+
+
+let feed=null,lastRead=0;
+const niceDate=(t,time=false)=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',...(time?{hour:'2-digit',minute:'2-digit'}:{timeZone:'UTC'})});
+const coverage={
+rz:'Featured questions on Razorpay and the shared Fixed Your Itch collection. All submissions are not publicly listed.',
+fx:'Public briefs from the Fixed Your Itch archive. Each overlapping Razorpay problem counts once.',
+pp:'Public cards and the visible text of locked previews. Match the entry number on the original page.',
+biz:'Published customer complaints. Several can point to one opportunity, so each distinct problem is kept.',
+ps:'Community requests and product ideas from the public post sitemap.',
+seed:'Only public examples are visible here. The rest of the problem library requires sign-in.',
+yc:'Requests for Startups from public YC batches. These describe investor interests.',
+rd:'Recent public requests from r/SomebodyMakeThis. Older posts and private discussions may be missing.',
+in:'Topics from the Startup India Idea Bank and its published booklet.',
+si:'Public hackathon challenges from two community archives. Repeated challenges and open themes share one entry.',
+pain:'Individual problems listed in the public sitemap. Category headings are excluded.'
+};
+function sourceStatus(k){
+  const s=feed?.status?.[k];
+  if(!s)return '<small class="check">Showing the original collection</small>';
+  const label={failed:'Unavailable',ok:'Checked',partial:'Limited coverage',empty:'No public listings'}[s.state];
+  const suffix=s.state==='failed'?(s.last?'Last read '+niceDate(s.last):'Retry on next check'):
+    (s.added?s.added+' added':s.state==='empty'?'':'No new entries');
+  return '<small class="check '+s.state+'">'+esc(label)+(suffix?' · '+esc(suffix):'')+'</small>'
+}
+function checkSummary(){
+  if(!feed)return 'Daily checks at 07:47 IST. Showing the original collection while the latest data is unavailable.';
+  const states=Object.values(feed.status),unavailable=states.filter(s=>s.state==='failed').length;
+  return 'Last check '+niceDate(feed.checked,true)+' · '+states.reduce((n,s)=>n+s.added,0)+' added'+(unavailable?' · '+unavailable+' unavailable':'')+'. Daily checks at 07:47 IST.'
+}
+function validRow(r){
+  if(!r||!/^d[a-f0-9]{24}$/.test(r.id)||!Array.isArray(r.src)||!r.src.length||
+      !r.src.every(k=>Object.hasOwn(sources,k))||!Object.hasOwn(cats,r.c)||!/^\d{4}-\d\d-\d\d$/.test(r.added))return false;
+  if(typeof r.title!=='string'||typeof r.desc!=='string'||(r.refs&&!Array.isArray(r.refs)))return false;
+  if(!Object.keys(r).every(x=>['id','title','desc','c','src','link','india','ref','refs','org','added'].includes(x)))return false;
+  const u=new URL(r.link);
+  return !u.username&&!u.password&&(r.src.some(k=>new URL(sources[k][1]).origin===u.origin)||
+    (r.src.includes('si')&&r.link==='https://github.com/AL-PARITOSH/sih2025PS'))
+}
+function useFeed(data){
+  if(data?.version!==1||!Number.isFinite(Date.parse(data.checked))||feed&&feed.checked>=data.checked||
+    !Array.isArray(data.rows)||!data.rows.every(validRow)||!Object.keys(sources).every(k=>{
+      const s=data.status?.[k];return s&&['ok','partial','failed','empty'].includes(s.state)&&Number.isSafeInteger(s.added)
+    }))return;
+  const seen=new Set(cache.keys()),newRows=[];
+  for(const r of data.rows)if(!seen.has(r.id)){seen.add(r.id);newRows.push(r)}
+  feed=data;
+  for(const r of newRows){cache.set(r.id,r);index.set(r.id,searchable(r))}
+  rows.unshift(...newRows);
+  sixCount=rows.filter(r=>r.src.some(k=>sixKeys.includes(k))).length;
+  $('#lastCheck').textContent='Last check '+niceDate(data.checked,true);
+  showHeading();
+  render();
+}
+async function fetchFeed(){
+  if(document.hidden||Date.now()-lastRead<45*60*1000)return;
+  lastRead=Date.now();
+  const readFeed=async url=>{
+    try{
+      const response=await fetch(url,{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
+      if(!response.ok)return;
+      const value=await response.json();
+      useFeed(value);
+      if(feed===value)persist('daily',value);
+    }catch{}
+  };
+  await Promise.all([readFeed('updates.json'),readFeed('https://raw.githubusercontent.com/jinayshah2008/vaultex.me/main/ideas/updates.json')]);
+  if(!feed)$('#lastCheck').textContent='Showing original collection'
+}
+try{useFeed(read('daily',null))}catch{}
+fetchFeed();
+document.addEventListener('visibilitychange',fetchFeed);
+setInterval(fetchFeed,60*60*1000);
+
 window.addEventListener('hashchange',()=>{if(modal.open)modal.close();route()});route();

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0d0e16"><script>try{if(localStorage.getItem("atlas-1-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f8f9fd"}}catch{}</script>
 <title>Problem Atlas — Explore problems worth solving</title>
 <meta name="description" content="Browse and save problem briefs from startup communities, hackathons and public requests.">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -29,7 +29,7 @@
 <div class="rhead">
 <div class="rtitle"><h2 id="current">All problems</h2><span class="count" id="total" role="status"></span></div>
 <div class="actions"><div class="pick mobilecat"><i data-i="filter"></i><select id="catSel" aria-label="Category"></select></div>
-<div class="sort"><i data-i="sort"></i><span id="sortname">Featured</span><i data-i="down"></i><select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="az">A to Z</option><option value="cat">Category</option><option value="source">Source</option><option value="score">Rated first</option></select></div>
+<div class="sort"><i data-i="sort"></i><span id="sortname">Newest</span><i data-i="down"></i><select id="sort" aria-label="Sort by"><option value="">Newest</option><option value="az">A to Z</option><option value="cat">Category</option><option value="source">Source</option><option value="score">Rated first</option></select></div>
 <div class="switch"><button id="grid" aria-label="Grid view" title="Grid view"><i data-i="grid"></i></button><button id="list" aria-label="Table view" title="Table view"><i data-i="list"></i></button></div>
 </div></div>
 <div id="filters"></div><div id="cards"></div><div id="pagination"></div>
@@ -37,9 +37,9 @@
 </div>
 </section>
 <section id="sources" hidden></section>
-<footer><span>Problem Atlas</span><span>29 Dec 2026 snapshot</span><a href="#sources">Source coverage</a></footer>
+<footer><span>Problem Atlas</span><span id="lastCheck">Checking for updates…</span><a href="#sources">Source coverage</a></footer>
 </main>
 <dialog id="detail" aria-label="Problem details"><div id="inner"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="data.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="app.js?v=3"></script>
 </body></html>

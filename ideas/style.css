@@ -93,3 +93,4 @@ color-scheme:dark;--paper:#0d0e16;--base:#171923;--raised:#202230;
 @media(max-width:720px){.bar nav{margin-left:0}.bar{row-gap:8px}.bar #theme{width:36px;height:36px}}
 @media(max-width:410px){.bar #export{font-size:0;gap:0;width:36px;padding:0}.bar .logo{font-size:1.16rem}}
 @media(max-width:570px){.info .btn{width:100%}.intro #sub{font-size:.9rem}}
+.sourcebox .check{display:flex;gap:7px;align-items:center;line-height:1.5;font-weight:560;color:var(--text);margin-top:14px}.sourcebox .check:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--sub)}.check.ok:before{background:#23ab85}.check.partial:before{background:#e2a436}.check.failed:before{background:#e77462}.sourcebox .check+p{margin-top:9px}.card h3,.problem,#inner h2,.card p{overflow-wrap:anywhere}
