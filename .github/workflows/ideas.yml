@@ -1,0 +1,71 @@
+name: Daily ideas
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/ideas/**'
+
+concurrency:
+  group: vaultex-ideas
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install public page and PDF readers
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.57.0
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+      - run: node --test .github/ideas/test.mjs
+      - run: node .github/ideas/refresh.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feed
+          path: ideas/updates.json
+          if-no-files-found: error
+          retention-days: 2
+
+  publish:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: feed
+          path: incoming
+      - name: Validate and publish just the directory feed
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node .github/ideas/validate.mjs incoming/updates.json
+          cp incoming/updates.json ideas/updates.json
+          git add -- ideas/updates.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh public ideas and source coverage'
+            git push origin HEAD:main
+          fi
