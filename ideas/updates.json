@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-29T16:46:26.676Z",
+  "checked": "2026-12-29T16:52:42.309Z",
   "status": {
     "icat": {
       "state": "curated",
@@ -10,14 +10,14 @@
     "hy": {
       "state": "partial",
       "found": 10,
-      "added": 10,
-      "last": "2026-12-29T16:46:26.676Z"
+      "added": 0,
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "ms": {
       "state": "partial",
       "found": 19,
-      "added": 18,
-      "last": "2026-12-29T16:46:26.676Z"
+      "added": 0,
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "oin": {
       "state": "curated",
@@ -26,57 +26,57 @@
     },
     "ho": {
       "state": "partial",
-      "found": 4,
-      "added": 4,
-      "last": "2026-12-29T16:46:26.676Z"
+      "found": 3,
+      "added": 0,
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "sae": {
       "state": "partial",
-      "found": 15,
-      "added": 13,
-      "last": "2026-12-29T16:46:26.676Z"
+      "found": 12,
+      "added": 0,
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "fx": {
       "state": "ok",
       "found": 143,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "rz": {
       "state": "partial",
       "found": 20,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "pp": {
       "state": "ok",
       "found": 81,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "biz": {
       "state": "ok",
       "found": 12,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "ps": {
       "state": "ok",
       "found": 14,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "seed": {
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "yc": {
       "state": "ok",
       "found": 107,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "rd": {
       "state": "failed",
@@ -88,19 +88,19 @@
       "state": "ok",
       "found": 23,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "si": {
       "state": "ok",
       "found": 580,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     },
     "pain": {
       "state": "empty",
       "found": 0,
       "added": 0,
-      "last": "2026-12-29T16:46:26.676Z"
+      "last": "2026-12-29T16:52:42.309Z"
     }
   },
   "rows": [
