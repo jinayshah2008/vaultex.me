@@ -1,48 +1,82 @@
 {
   "version": 1,
-  "checked": "2026-12-29T13:48:41.100Z",
+  "checked": "2026-12-29T16:46:26.676Z",
   "status": {
+    "icat": {
+      "state": "curated",
+      "found": 0,
+      "added": 0
+    },
+    "hy": {
+      "state": "partial",
+      "found": 10,
+      "added": 10,
+      "last": "2026-12-29T16:46:26.676Z"
+    },
+    "ms": {
+      "state": "partial",
+      "found": 19,
+      "added": 18,
+      "last": "2026-12-29T16:46:26.676Z"
+    },
+    "oin": {
+      "state": "curated",
+      "found": 0,
+      "added": 0
+    },
+    "ho": {
+      "state": "partial",
+      "found": 4,
+      "added": 4,
+      "last": "2026-12-29T16:46:26.676Z"
+    },
+    "sae": {
+      "state": "partial",
+      "found": 15,
+      "added": 13,
+      "last": "2026-12-29T16:46:26.676Z"
+    },
     "fx": {
       "state": "ok",
       "found": 143,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "rz": {
       "state": "partial",
       "found": 20,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "pp": {
       "state": "ok",
       "found": 81,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "biz": {
       "state": "ok",
       "found": 12,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "ps": {
       "state": "ok",
       "found": 14,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "seed": {
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "yc": {
       "state": "ok",
       "found": 107,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "rd": {
       "state": "failed",
@@ -54,22 +88,607 @@
       "state": "ok",
       "found": 23,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "si": {
       "state": "ok",
       "found": 580,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     },
     "pain": {
       "state": "empty",
       "found": 0,
       "added": 0,
-      "last": "2026-12-29T13:48:41.100Z"
+      "last": "2026-12-29T16:46:26.676Z"
     }
   },
   "rows": [
+    {
+      "id": "d7b085c34bce1784b51344c0d",
+      "title": "ADAS Systems",
+      "c": "P",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dfeac497743e9ec38c3d3ee6f",
+      "title": "In-vehicle experience",
+      "c": "M",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "de0f80a9afd7981b3c5089782",
+      "title": "New revenue streams",
+      "c": "P",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d5380d343972f4cf9aec918e4",
+      "title": "Vertical Shop Floor Optimization",
+      "c": "R",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "da4d59a6fdc4563b4d0af6735",
+      "title": "Cost-Effective industrial Edge Computing/AI",
+      "c": "T",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d6704e72ae49f0c540ee63470",
+      "title": "Real-time asset tracking & management",
+      "c": "P",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d6e13c73db8f209afa4bf7650",
+      "title": "Mobility-as-a-Service (MaaS) platform",
+      "c": "P",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dc9b8add200eb51998aa6373c",
+      "title": "Integration of BESS & renewable energy in EV charging stations",
+      "c": "N",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d3b4c3a181b353fc42f6be80c",
+      "title": "Optimise Invoice to Delivery of cars",
+      "c": "F",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d8c4aca9b1d5460fb0b2ff75f",
+      "title": "Real Time Car Transit Tracking visibility",
+      "c": "M",
+      "src": [
+        "hy"
+      ],
+      "link": "https://hyundaiinnovationchallenge.com/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "df4a941dd8cd753b35ecf9be6",
+      "title": "Advertisement",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d58a7e523396f13fb2c9cdd3e",
+      "title": "Artifical Intelligence",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dc8fda734018ccabecdd23913",
+      "title": "Autonomous Mobility",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d685f03563114cb0c85a63bc9",
+      "title": "Big Data Analytics",
+      "c": "T",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d2141f10eebfc30e0efb9a12d",
+      "title": "Block Chain",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d848dbb00c4a78660bc843cd5",
+      "title": "Connected Car",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d63d33bdb414bb4b919bb2e95",
+      "title": "Data Security",
+      "c": "S",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d3acb3d2838f7d61e9496cdf2",
+      "title": "Digital Solution",
+      "c": "T",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d85a033f8798ef164ae27f5e1",
+      "title": "Electric Vehicle & Infrastructure",
+      "c": "M",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "da8fa8530904627086396d9a2",
+      "title": "Finance",
+      "c": "F",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d7d2e9ca6c3d1ee1f633e481d",
+      "title": "Loyalty Program",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d9841792d58c9b9148f6d5849",
+      "title": "Road Safety",
+      "c": "S",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "daa0072569f8064b0ae3d671e",
+      "title": "Shared Mobility",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "deab6e8bd8994f7b33bde1f80",
+      "title": "Sound Analysis",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d16498a19f8d0fcf6a1ec3b56",
+      "title": "Supply Chain",
+      "c": "P",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d7d318f07af4745e7c5fd67cd",
+      "title": "Vehicle Safety",
+      "c": "S",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dea7bc08f553310fc58155148",
+      "title": "Warehousing",
+      "c": "L",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dcb758ce75c57cb778864cb9d",
+      "title": "Logistics",
+      "c": "M",
+      "src": [
+        "ms"
+      ],
+      "link": "https://www.marutisuzukiinnovation.com/accelerator",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d050d0ac54d56d71f80920312",
+      "title": "Areas to explore",
+      "c": "P",
+      "src": [
+        "ho"
+      ],
+      "link": "https://www.t-hub.co/honda-innovation-challenge-2-0",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d9e211174f2d548349145c85c",
+      "title": "Safety while travelling alone",
+      "c": "S",
+      "src": [
+        "ho"
+      ],
+      "link": "https://www.t-hub.co/honda-innovation-challenge-2-0",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dacb3e7db85895b4db73e97af",
+      "title": "Community and information",
+      "c": "P",
+      "src": [
+        "ho"
+      ],
+      "link": "https://www.t-hub.co/honda-innovation-challenge-2-0",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d37cd578fac50c8c72ec0ab6d",
+      "title": "Weather and road conditions",
+      "c": "P",
+      "src": [
+        "ho"
+      ],
+      "link": "https://www.t-hub.co/honda-innovation-challenge-2-0",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dac4704c8f010d138f30af9bb",
+      "title": "AeroTHON",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d02467fff5823bfe543df27e8",
+      "title": "SUPRA SAEINDIA",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d138898f7ce5de209ac3a9218",
+      "title": "BAJA SAEINDIA Chennai",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d0bb49c8425115abc1c8969aa",
+      "title": "Chennai BAJA SAEINDIA",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d10829a3f1e31f1306bd975af",
+      "title": "Electric Two-Wheeler Design Challenge",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d40f9000ec3f912ea0c0e67c8",
+      "title": "Electric Four-Wheeler Design Challenge",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dc519219b939504b88a6a0660",
+      "title": "Autonomous Drone Design Challenge",
+      "c": "D",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d425912cfe6745ad619a5544b",
+      "title": "Drone Design Challenge",
+      "c": "D",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d150e51a0d99b0e9ea20df01e",
+      "title": "Efficycle",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d4408063de243dc73c82f5ba5",
+      "title": "AERO Design",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d68a2ddae701b5bc89e192678",
+      "title": "Competition for Students",
+      "c": "E",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "dc1e57e23e28c7d717dcc9d9a",
+      "title": "AeroTHON2026",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d5313358e94d211d767f658a3",
+      "title": "TIFAN2027",
+      "c": "P",
+      "src": [
+        "sae"
+      ],
+      "link": "https://www.saeindia.org/mobility-faculty-students/",
+      "ref": "Public theme",
+      "desc": "Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.",
+      "india": true,
+      "added": "2026-12-29"
+    },
     {
       "id": "db9f7bca48379337ffb8a3722",
       "title": "Personal cleanup is difficult for people with limited mobility",
