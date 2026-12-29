@@ -1,72 +1,72 @@
 {
   "version": 1,
-  "checked": "2026-12-29T13:41:50.956Z",
+  "checked": "2026-12-29T13:43:44.463Z",
   "status": {
-    "rz": {
-      "state": "partial",
-      "found": 20,
-      "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
-    },
     "fx": {
       "state": "ok",
       "found": 143,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
+    },
+    "rz": {
+      "state": "partial",
+      "found": 20,
+      "added": 0,
+      "last": "2026-12-29T13:43:44.463Z"
     },
     "pp": {
       "state": "ok",
       "found": 81,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
     },
     "biz": {
       "state": "ok",
       "found": 12,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
     },
     "ps": {
       "state": "ok",
       "found": 14,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
     },
     "seed": {
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
     },
     "yc": {
       "state": "ok",
       "found": 107,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
     },
     "rd": {
-      "state": "partial",
-      "found": 23,
-      "added": 2,
+      "state": "failed",
+      "found": 0,
+      "added": 0,
       "last": "2026-12-29T13:41:50.956Z"
     },
     "in": {
       "state": "ok",
       "found": 23,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
     },
     "si": {
       "state": "ok",
       "found": 580,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
     },
     "pain": {
       "state": "empty",
       "found": 0,
       "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "last": "2026-12-29T13:43:44.463Z"
     }
   },
   "rows": [
