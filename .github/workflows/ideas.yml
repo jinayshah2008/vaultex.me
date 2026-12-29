@@ -46,6 +46,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,3 +70,8 @@ jobs:
             git commit -m 'Refresh public ideas and source coverage'
             git push origin HEAD:main
           fi
+      - name: Refresh the GitHub Pages copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages rebuild unavailable. The directory will use the latest feed from main."

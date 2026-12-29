@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "checked": "2026-12-29T13:41:50.956Z",
+  "status": {
+    "rz": {
+      "state": "partial",
+      "found": 20,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "fx": {
+      "state": "ok",
+      "found": 143,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "pp": {
+      "state": "ok",
+      "found": 81,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "biz": {
+      "state": "ok",
+      "found": 12,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "ps": {
+      "state": "ok",
+      "found": 14,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "seed": {
+      "state": "partial",
+      "found": 3,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "yc": {
+      "state": "ok",
+      "found": 107,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "rd": {
+      "state": "partial",
+      "found": 23,
+      "added": 2,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "in": {
+      "state": "ok",
+      "found": 23,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "si": {
+      "state": "ok",
+      "found": 580,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    },
+    "pain": {
+      "state": "empty",
+      "found": 0,
+      "added": 0,
+      "last": "2026-12-29T13:41:50.956Z"
+    }
+  },
+  "rows": [
+    {
+      "id": "db9f7bca48379337ffb8a3722",
+      "title": "Personal cleanup is difficult for people with limited mobility",
+      "c": "H",
+      "src": [
+        "rd"
+      ],
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yo7sf0/a_human_cleaning_vacuum_for_bathroom_accidents/",
+      "ref": "r/SomebodyMakeThis",
+      "desc": "Caregivers need a portable way to help a wheelchair user clean up after a bathroom accident when a shower or accessible changing room is out of reach.",
+      "india": false,
+      "added": "2026-12-29"
+    },
+    {
+      "id": "d029ef1936bae679a506a8cb9",
+      "title": "Small paneer makers struggle to dry leftover whey",
+      "c": "A",
+      "src": [
+        "rd"
+      ],
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1ym21co/can_somebody_create_a_simple_cost_effective/",
+      "ref": "r/SomebodyMakeThis",
+      "desc": "Small dairies need an affordable way to turn liquid whey into an even powder without scorching it or buying a large spray dryer.",
+      "india": false,
+      "added": "2026-12-29"
+    }
+  ]
+}
