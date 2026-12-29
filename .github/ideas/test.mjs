@@ -114,6 +114,13 @@ test('mobile and desktop directory interactions', {skip:!process.env.GITHUB_ACTI
       assert.ok(await page.locator('.art').evaluate(i=>i.naturalWidth>0))
       console.log('Layout checked at',width,'px')
     }
+    for(const palette of ['crimson','signal','jade','atlas']){
+      await page.locator('.palette summary').click()
+      await page.locator('button[data-palette="'+palette+'"]').click()
+      assert.equal(await page.locator('html').getAttribute('data-palette'),palette)
+      assert.equal(await page.locator('.sphere').isVisible(),palette!=='atlas')
+      await page.locator('#theme').click()
+    }
     await page.locator('#high').click()
     assert.equal(await page.locator('.card .potential:not(.strong)').count(),0)
     await page.locator('[data-field="mechanical"]').click()
@@ -134,4 +141,16 @@ test('mobile and desktop directory interactions', {skip:!process.env.GITHUB_ACTI
     await page.locator('tbody tr').first().waitFor()
     assert.deepEqual(errors,[])
   }finally{await browser.close()}
+})
+
+test('program labels expand without losing bookmarks, and navigation is excluded',()=>{
+  assert.equal(topics('ho','Mobility Solutions for Women<div>Areas to explore: </div>Program Journey').length,0)
+  assert.equal(topics('sae','Upcoming competitions<a>Competition for Students</a><a>Chennai BAJA SAEINDIA</a>').length,0)
+  const raw={id:'sample',src:['ms'],ref:'Public theme',title:'Sound Analysis',link:source('ms')}
+  const project=innovation.expand(raw)
+  assert.equal(project.id,raw.id)
+  assert.equal(project.link,raw.link)
+  assert.equal(project.topic,raw.title)
+  assert.ok(project.desc.includes('clips'))
+  assert.equal(innovation.expand({ ...raw,title:'New theme' }).title,'New theme')
 })

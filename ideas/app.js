@@ -8,7 +8,7 @@ const points=r=>scores.get(r.id).total;
 const high=$('#high');
 let field='';
 function topicsFor(r){
-  const text=[r.title,...r.tags||[],r.topic].join(' ');
+  const text=[r.title,...r.tags||[],r.topic,r.src.some(k=>['ms','hy','ho','icat'].includes(k))?'automotive':''].join(' ');
   return [
     /\b(auto(motive|mobile)?|vehicles?|cars?|evs?|scooters?|motors?|buses|two.wheelers?|trucks?|trucking|chargers?|driv(ing|er|ers)|tyres?)\b/i.test(text)?'automotive':'',
     /\b(mechanical|machinery|motors?|bearings?|pumping|manufactur\w*|tooling|railway (track|components?)|suspension|gears?|engines?|fixtures?|tractors?)\b/i.test(text)?'mechanical':''
@@ -16,8 +16,27 @@ function topicsFor(r){
 }
 const sixKeys=['pain','biz','pp','ps','seed','yc'];
 let sixCount=rows.filter(r=>r.src.some(k=>sixKeys.includes(k))).length;
+const paletteMenu=$('.palette');
+const paletteButtons=$$('.swatches button');
+function palette(name){
+  if(!paletteButtons.some(b=>b.dataset.palette===name))name='atlas';
+  document.documentElement.dataset.palette=name;
+  paletteButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===name)));
+  $('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#efeae6';
+}
+paletteButtons.forEach(button=>button.onclick=()=>{
+  palette(button.dataset.palette);
+  try{localStorage.setItem('atlas-palette',button.dataset.palette)}catch{}
+  paletteMenu.open=false;
+  paletteMenu.querySelector('summary').focus();
+});
+document.addEventListener('click',e=>{if(!paletteMenu.contains(e.target))paletteMenu.open=false});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&paletteMenu.open){paletteMenu.open=false;paletteMenu.querySelector('summary').focus()}
+});
 const toggleTheme=$('#theme');
-function setTheme(mode){const dark=mode==='dark';document.documentElement.dataset.theme=mode;toggleTheme.setAttribute('aria-pressed',String(dark));toggleTheme.title=dark?'Switch to light mode':'Switch to dark mode';$('meta[name="theme-color"]').content=dark?'#0c2c47':'#efeae6'}
+function setTheme(mode){const dark=mode==='dark';document.documentElement.dataset.theme=mode;toggleTheme.setAttribute('aria-pressed',String(dark));toggleTheme.title=dark?'Switch to light mode':'Switch to dark mode';palette(document.documentElement.dataset.palette)}
+try{document.documentElement.dataset.palette=localStorage.getItem('atlas-palette')||'atlas'}catch{}
 setTheme(document.documentElement.dataset.theme);
 toggleTheme.onclick=()=>{let mode=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(mode);try{localStorage.setItem('atlas-1-theme',mode)}catch{}};
 
@@ -233,7 +252,7 @@ function useFeed(data){
       const s=data.status?.[k];if(!s&&Object.hasOwn(Innovation.sources,k))return true;return s&&['ok','partial','failed','empty','curated'].includes(s.state)&&Number.isSafeInteger(s.added)
     }))return;
   const seen=new Set(cache.keys()),newRows=[];
-  for(const r of data.rows)if(!seen.has(r.id)){seen.add(r.id);newRows.push(r)}
+  for(const r of data.rows)if(!seen.has(r.id)&&(!Innovation.skipTopic(r.src[0],r.title)||saved.has(r.id)||notes[r.id])){seen.add(r.id);newRows.push(Innovation.expand(r))}
   feed=data;
   for(const r of newRows){scores.set(r.id,potential(r));cache.set(r.id,r);index.set(r.id,searchable(r))}
   rows.unshift(...newRows);
@@ -263,3 +282,23 @@ document.addEventListener('visibilitychange',fetchFeed);
 setInterval(fetchFeed,60*60*1000);
 
 window.addEventListener('hashchange',()=>{if(modal.open)modal.close();route()});route();
+
+
+// A deterministic spray of pixels gives the alternate covers a dissolving edge.
+function sphereArt(){
+  let cut='',dust='';
+  for(let i=1;i<=150;i++){
+    const y=i*47%164-82,edge=157+Math.sqrt(86*86-y*y);
+    const d=(i*71%109)/109,w=2+(i*31%58)/10;
+    cut+='<rect x="'+(edge-d*d*33)+'" y="'+(120+y)+'" width="'+w+'" height="'+w+'"/>';
+    dust+='<rect x="'+(edge+Math.pow(d,2)*120)+'" y="'+(120+y)+'" width="'+w+'" height="'+w+'" opacity="'+(.9-d*.75)+'"/>';
+  }
+  $('.sphere').innerHTML='<defs>'+
+    '<radialGradient id="pearl" cx="28%" cy="23%" r="84%"><stop stop-color="var(--pearl)"/><stop offset=".28" stop-color="var(--glow)"/><stop offset=".64" stop-color="var(--shade)"/><stop offset=".89" stop-color="var(--glow)"/><stop offset="1" stop-color="var(--pearl)"/></radialGradient>'+
+    '<mask id="edge"><circle cx="157" cy="120" r="86" fill="white"/><g fill="black">'+cut+'</g></mask></defs>'+
+    '<ellipse cx="166" cy="218" rx="91" ry="7" opacity=".26" style="filter:blur(6px)"/>'+
+    '<g mask="url(#edge)"><circle cx="157" cy="120" r="86" fill="url(#pearl)"/>'+
+    '<path d="M60 145C150 166 148 37 264 90M66 170C156 212 175 93 250 120" fill="none" stroke="var(--pearl)" stroke-width="12" opacity=".54" style="filter:blur(7px)"/></g>'+
+    '<g class="dust" fill="var(--pearl)">'+dust+'</g>';
+}
+sphereArt();

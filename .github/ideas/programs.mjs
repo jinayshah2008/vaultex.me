@@ -30,6 +30,7 @@ export function topics(k,html) {
     }
     if(topic.length<5||topic.length>85||!/^[\p{L}\d][\p{L}\d &+.,/'()–-]+$/u.test(topic)||
       /register|apply|learn more|contact|mentors|eligibility|^all |^about |^how |^upcoming|^our |^other |^program |privacy|cookies/i.test(topic))continue
+    if(innovation.skipTopic(k,topic))continue
     const native=norm(topic)
     if(innovation.rows.some(r=>r.src.includes(k)&&norm(r.topic)===native))continue
     labels.push({native,title:topic,ref:'Public theme',link:source(k),
@@ -44,10 +45,14 @@ async function collect(k,get){
   try{robots=await get(new URL('/robots.txt',url).href)}
   catch(e){if(e.message!=='HTTP 404')throw e}
   if(robots){
-    let relevant=false
+    let relevant=false,hasRule=false
     for(const line of robots.split(/\r?\n/)){
       const [field,value]=line.split('#')[0].trim().toLowerCase().split(/\s*:\s*/,2)
-      if(field==='user-agent')relevant=value==='*'||!!value&&'vaultexideas'.startsWith(value)
+      if(field==='user-agent'){
+        if(hasRule)relevant=false
+        hasRule=false
+        relevant ||= value==='*'||!!value&&'vaultexideas'.startsWith(value)
+      }else if(field==='allow'||field==='disallow')hasRule=true
       if(relevant&&field==='disallow'&&value&&new URL(url).pathname.startsWith(value.split(/[*$]/)[0]))
         throw Error('Robots policy')
     }

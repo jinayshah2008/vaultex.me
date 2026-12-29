@@ -92,6 +92,71 @@ const Innovation = (() => {
     'A tractor can consume extra energy when wheels spin on loose soil. Compare wheel rotation with the actual distance travelled.',
     'Run a small model over sand and hard ground. Compare estimated slip with marked distances on each surface.',
     'Mechanical, Automotive, Agriculture')
-  return {sources,group,curated,rows}
+  // Keep historical feed IDs stable. A label alone is not a project proposal.
+  const suggestions = {
+    hy:{
+      'ADAS Systems':['M','Recognise faded lane markings in rain','Compare two detection methods on recorded road clips and count false lane boundaries by weather condition.'],
+      'In-vehicle experience':['M','Make dashboard warnings easier to distinguish','Test a parked dashboard mock-up with drivers. Measure time to identify each symbol in bright and dim light.'],
+      'New revenue streams':['B','Offer a maintenance history report for used cars','Show prospective buyers a mock report and find which service records would change their purchase decision.'],
+      'Vertical Shop Floor Optimization':['D','Recover unused height above a parts bench','Build a scale vertical storage rack. Compare floor space and retrieval time with open shelves.'],
+      'Cost-Effective industrial Edge Computing/AI':['D','Count parts locally on a low-cost controller','Compare a sensor counter with camera counts on a tabletop conveyor. Record errors at each speed.'],
+      'Real-time asset tracking & management':['B','Find shared tools between production shifts','Try check-in tags for shared gauges and measure time spent searching between shifts.'],
+      'Mobility-as-a-Service (MaaS) platform':['M','Plan a trip across bus and shared rides','Use sample schedules to rank routes by missed connections and total cost.'],
+      'Integration of BESS & renewable energy in EV charging stations':['N','Size solar storage for an EV charging station','Compare simulated battery capacities against hourly charging demand and measure peak grid use.'],
+      'Optimise Invoice to Delivery of cars':['M','Spot dispatch delays after vehicle invoicing','Map handoff times from invoice to loading and identify the biggest queue on a sample dispatch log.'],
+      'Real Time Car Transit Tracking visibility':['M','Keep vehicle delivery estimates current across rail and road','Combine simulated handoff scans into one timeline and compare arrival estimates with fixed transit times.']
+    },
+    ms:{
+      'Advertisement':['B','Find which service reminders lead to bookings','Compare two reminder designs in a mock booking flow and count completed bookings.'],
+      'Artifical Intelligence':['T','Group workshop complaints by recurring fault','Use artificial intelligence to cluster anonymised service notes. Check groupings against a technician’s labels.'],
+      'Autonomous Mobility':['M','Plan a low-speed route for a model parts cart','Simulate a workshop floor with blocked aisles and compare route length and stops.'],
+      'Big Data Analytics':['B','Predict demand for slow-moving spares','Backtest a reorder rule on sample sales records and count stockouts and excess inventory.'],
+      'Block Chain':['T','Trace a component through multiple suppliers','Compare a shared parts register with a blockchain prototype on cost and time to reconcile duplicate entries.'],
+      'Connected Car':['M','Keep vehicle service logs usable without a signal','Simulate dropped connections and check whether every service entry appears exactly once after reconnection.'],
+      'Data Security':['S','Remove personal details from repair invoices','Use synthetic invoices to compare automated redaction with a manual checklist. Count missed names and addresses.'],
+      'Digital Solution':['T','Replace paper job cards in small garages','Prototype a mobile job card that works offline. Compare completion time with handwritten forms.'],
+      'Electric Vehicle & Infrastructure':['M','Match EV drivers to compatible connectors','Compare charger records with a sample vehicle list and count incompatible stops avoided.'],
+      'Finance':['F','Forecast cash tied up in replacement parts','Use sample stock records to compare supplier payment dates with expected sales.'],
+      'Loyalty Program':['B','Help customers spot unused service credits','Test a plain-language balance summary against a points statement and measure comprehension.'],
+      'Road Safety':['S','Map recurring visibility problems at junctions','Use archived street images to catalogue obscured signs and compare assessments from different reviewers.'],
+      'Shared Mobility':['M','Balance shared scooters between pickup points','Simulate rush-hour trips and compare empty stations before and after scheduled redistribution.'],
+      'Sound Analysis':['D','Identify loose trim from car cabin recordings','Compare recordings of a model panel with secure and loose clips. Measure false alarms with background noise.'],
+      'Supply Chain':['B','Warn assembly teams of missing incoming parts','Compare expected deliveries with production schedules to flag shortages before a shift starts.'],
+      'Vehicle Safety':['S','Check whether drivers understand tyre warnings','Use a dashboard simulator to compare warning symbols with plain-language explanations.'],
+      'Warehousing':['B','Reduce walking distance for parts pickers','Use order history to rearrange a model warehouse and measure distance travelled per order.'],
+      'Logistics':['M','Reduce empty return trips between dealerships','Match sample pickup and delivery windows and estimate the change in unloaded kilometres.']
+    },
+    ho:{
+      'Safety while travelling alone':['S','Help riders find staffed stops after dark','Prototype a route map with verified opening hours and measure how often listings go stale.'],
+      'Community and information':['M','Flag outdated rider reports about road conditions','Compare timestamped reports with follow-up confirmations and measure how quickly obsolete advice disappears.'],
+      'Weather and road conditions':['M','Show waterlogging history along a scooter route','Map past reports to road segments and distinguish confirmed closures from historical observations.']
+    },
+    sae:{
+      'AeroTHON':['D','Estimate battery endurance for a model drone','Compare simulated payload weights against flight time using a public test dataset.'],
+      'SUPRA SAEINDIA':['D','Compare cooling duct shapes for a student race car','Use a small fan and scale ducts to measure airflow at the same input power.'],
+      'BAJA SAEINDIA Chennai':['D','Keep dust out of an off-road vehicle enclosure','Compare seal designs on a stationary mock enclosure and measure dust ingress.'],
+      'Electric Two-Wheeler Design Challenge':['M','Estimate scooter energy use on hills','Simulate an electric two-wheeler over routes with different slopes. Compare energy use per kilometre.'],
+      'Electric Four-Wheeler Design Challenge':['M','Model the range penalty of extra passengers','Compare simulated electric vehicle energy use for several payloads on the same route.'],
+      'Autonomous Drone Design Challenge':['D','Measure landing accuracy in a drone simulator','Compare marker sizes under varied lighting and measure simulated landing offset.'],
+      'Drone Design Challenge':['D','Compare vibration damping for a camera mount','Use a tabletop vibration source and compare recorded image blur across mounts.'],
+      'Efficycle':['M','Compare pedal gearing for a hybrid tricycle','Model gear ratios and estimate how cadence varies between level ground and a slope.'],
+      'AERO Design':['D','Improve lift per gram in a model wing','Compare lightweight wing profiles on a small airflow rig and record deflection.'],
+      'TIFAN2027':['A','Meter seeds evenly in a model planter','Compare interchangeable feed discs on a tabletop model. Count missed and doubled drops over 100 cycles.']
+    }
+  }
+  function skipTopic(k,title){
+    return (k==='ho'&&/^areas to explore$/i.test(title))||
+      (k==='sae'&&/^(competition for students|chennai baja saeindia|aerothon\s*20\d\d)$/i.test(title))
+  }
+  function expand(row){
+    const k=row.src[0]
+    if(row.ref!=='Public theme'||!Object.hasOwn(sources,k))return row
+    const suggestion=suggestions[k]?.[row.title]
+    if(!Array.isArray(suggestion))return row
+    const [c,title,desc]=suggestion
+    const topic=row.title==='Artifical Intelligence'?'Artificial Intelligence':row.title
+    return {...row,c,title,desc,topic,ref:'Vaultex idea · '+topic}
+  }
+  return {sources,group,curated,rows,skipTopic,expand}
 })()
 if (typeof module !== 'undefined') module.exports = Innovation
