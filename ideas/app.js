@@ -1,10 +1,23 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const {rows,sources,cats,questions}=ATLAS;
+Object.assign(sources,Innovation.sources);
+rows.push(...Innovation.rows);
+const scores=new Map(rows.map(r=>[r.id,potential(r)]));
+const points=r=>scores.get(r.id).total;
+const high=$('#high');
+let field='';
+function topicsFor(r){
+  const text=[r.title,...r.tags||[],r.topic].join(' ');
+  return [
+    /\b(auto(motive|mobile)?|vehicles?|cars?|evs?|scooters?|motors?|buses|two.wheelers?|trucks?|trucking|chargers?|driv(ing|er|ers)|tyres?)\b/i.test(text)?'automotive':'',
+    /\b(mechanical|machinery|motors?|bearings?|pumping|manufactur\w*|tooling|railway (track|components?)|suspension|gears?|engines?|fixtures?|tractors?)\b/i.test(text)?'mechanical':''
+  ].filter(Boolean)
+}
 const sixKeys=['pain','biz','pp','ps','seed','yc'];
 let sixCount=rows.filter(r=>r.src.some(k=>sixKeys.includes(k))).length;
 const toggleTheme=$('#theme');
-function setTheme(mode){const dark=mode==='dark';document.documentElement.dataset.theme=mode;toggleTheme.setAttribute('aria-pressed',String(dark));toggleTheme.title=dark?'Switch to light mode':'Switch to dark mode';$('meta[name="theme-color"]').content=dark?'#0d0e16':'#f8f9fd'}
+function setTheme(mode){const dark=mode==='dark';document.documentElement.dataset.theme=mode;toggleTheme.setAttribute('aria-pressed',String(dark));toggleTheme.title=dark?'Switch to light mode':'Switch to dark mode';$('meta[name="theme-color"]').content=dark?'#0c2c47':'#efeae6'}
 setTheme(document.documentElement.dataset.theme);
 toggleTheme.onclick=()=>{let mode=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(mode);try{localStorage.setItem('atlas-1-theme',mode)}catch{}};
 
@@ -39,7 +52,7 @@ C:'M3 4h18v16H3ZM10 8l6 4-6 4Z',
 P:'M20 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0M8 19l-2 3m10-3 2 3M12 7v5l3 1',
 V:'M2 13 10 9V4a2 2 0 0 1 4 0v5l8 4v2l-8-1v4l2 2v1l-4-1-4 1v-1l2-2v-4l-8 1Z'};
 const colors={H:['#c64362','#ffe9f0'],F:['#047c63','#d9f8ed'],T:['#6540d9','#eee8ff'],E:['#295fc8','#e5efff'],B:['#805226','#ffefda'],R:['#bf6215','#fff0dd'],M:['#027c92','#dcf5fa'],J:['#5856bd','#eceafe'],L:['#b74937','#ffeee9'],A:['#8c6715','#fff3cf'],N:['#38804a','#e2f6df'],G:['#345cb3','#e3edff'],S:['#345572','#e2edf6'],D:['#5263b6','#e4ebff'],C:['#b03c90','#fae3f2'],P:['#ae503f','#ffebe0'],V:['#087999','#e1f4ff']};
-const brands={rz:['R','#2759e8'],fx:['F','#272e27'],pp:['P','#222535'],biz:['B','#237558'],yc:['Y','#fb6516'],ps:['P','#6f45e8'],seed:['S','#127f82'],rd:['r','#f34a0c'],si:['SI','#234c99'],in:['i','#ec771a'],pain:['P','#008c8d']};
+const brands={icat:['I','#2D5652'],hy:['H','#0C2C47'],ms:['M','#30668b'],oin:['O','#397369'],ho:['H','#ad4235'],sae:['S','#86520a'],rz:['R','#2759e8'],fx:['F','#272e27'],pp:['P','#222535'],biz:['B','#237558'],yc:['Y','#fb6516'],ps:['P','#6f45e8'],seed:['S','#127f82'],rd:['r','#f34a0c'],si:['SI','#234c99'],in:['i','#ec771a'],pain:['P','#008c8d']};
 const icon=(key,n=18)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[key]+'"/></svg>';
 $$('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i,({down:16,search:20,close:18})[i.dataset.i]||18));
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
@@ -51,7 +64,7 @@ const persist=(k,v)=>{try{localStorage.setItem('atlas-1-'+k,JSON.stringify(v));r
 function toast(t){clearTimeout(timer);$('#toast').textContent=t;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2700)}
 const countSource=k=>rows.reduce((n,r)=>n+r.src.includes(k),0);
 const options=(o,defaultText)=>'<option value="">'+defaultText+'</option>'+Object.entries(o).map(([k,t])=>'<option value="'+k+'">'+esc(t)+'</option>').join('');
-const filterLabels={six:'6 startup sites',...Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,v[0]]))};src.innerHTML=options(filterLabels,'All sources');
+const filterLabels={seven:'7 innovation sites',six:'6 startup sites',...Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,v[0]]))};src.innerHTML=options(filterLabels,'All sources');
 $('#catSel').innerHTML=options(cats,'All categories');
 const badge=c=>'<span class="badge" style="--accent:'+colors[c][0]+';--tint:'+colors[c][1]+'">'+icon(c,19)+'</span>';
 const category=c=>'<span class="category" style="--accent:'+colors[c][0]+'">'+badge(c)+esc(cats[c])+'</span>';
@@ -60,17 +73,25 @@ const who=k=>'<span class="who">'+mark(k)+'<span>'+esc(sources[k][0])+'</span></
 const india='<span class="country"><span class="flag"></span>India</span>';
 const button=r=>'<button class="book" data-save="'+r.id+'" aria-label="'+(saved.has(r.id)?'Unsave':'Save')+' problem" title="'+(saved.has(r.id)?'Remove from saved':'Save problem')+'" aria-pressed="'+saved.has(r.id)+'">'+icon('save',20)+'</button>';
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const searchable=r=>norm([r.title,r.desc,r.brief?.[0],cats[r.c],r.ref,r.org,r.topic,r.concept,...r.src.map(k=>sources[k][0]),...r.terms||[],...r.tags||[],...r.refs||[],r.india?'India':'',r.src.includes('yc')?'YC':'',r.src.includes('si')?'SIH':'',r.src.includes('rd')?'Reddit':'',r.src.includes('rz')?'Razorpay':''].join(' '));
+const searchable=r=>norm([r.title,r.desc,...topicsFor(r),r.trial,r.brief?.[0],cats[r.c],r.ref,r.org,r.topic,r.concept,...r.src.map(k=>sources[k][0]),...r.terms||[],...r.tags||[],...r.refs||[],r.india?'India':'',r.src.includes('yc')?'YC':'',r.src.includes('si')?'SIH':'',r.src.includes('rd')?'Reddit':'',r.src.includes('rz')?'Razorpay':''].join(' '));
 const index=new Map(rows.map(r=>[r.id,searchable(r)]));
+const rating=r=>'<span class="potential '+(points(r)>80?'strong':'')+'" title="Estimated potential" aria-label="Potential '+points(r)+' out of 100">'+(points(r)>80?'✦ ':'')+points(r)+'<small>/100</small></span>';
+function breakdown(r){
+  const {parts}=scores.get(r.id);
+  return '<div class="block estimate"><div class="scoreline"><h3>Estimated potential</h3>'+rating(r)+'</div><div class="metrics">'+parts.map(d=>'<div><div class="scoreline"><b>'+d.name+'</b><span>'+d.value+'/25</span></div><div class="meter"><div style="width:'+4*d.value+'%"></div></div><small>'+esc(d.reason)+'</small></div>').join('')+'</div><p class="dim">Vaultex estimates reflect available details. A high score does not guarantee success.</p></div>'
+}
 const summary=r=>r.desc||r.org+' · '+r.ref;
 function render(){
 $('#nSaved').hidden=!saved.size;$('#nSaved').textContent=saved.size;
 $('#export').disabled=tab!=='sources'&&!items.length;
 if(tab==='sources')return;
 const words=norm(search.value).split(' ').filter(Boolean);
-let base=rows.filter(r=>(tab!=='saved'||saved.has(r.id))&&(!src.value||(src.value==='six'?r.src.some(k=>sixKeys.includes(k)):r.src.includes(src.value)))&&(!region.value||Boolean(r.india)===(region.value==='in'))&&words.every(w=>index.get(r.id).includes(w)||norm(notes[r.id]||'').includes(w)));
+const highOnly=high.getAttribute('aria-pressed')==='true';
+$$('[data-field]').forEach(b=>b.setAttribute('aria-pressed',String(field===b.dataset.field)));
+let base=rows.filter(r=>(!highOnly||points(r)>80)&&(!field||topicsFor(r).includes(field))&&(tab!=='saved'||saved.has(r.id))&&(!src.value||(src.value==='seven'?r.src.some(k=>Innovation.group.includes(k)):src.value==='six'?r.src.some(k=>sixKeys.includes(k)):r.src.includes(src.value)))&&(!region.value||Boolean(r.india)===(region.value==='in'))&&words.every(w=>index.get(r.id).includes(w)||norm(notes[r.id]||'').includes(w)));
 let counts={};for(const r of base)counts[r.c]=(counts[r.c]||0)+1;
 items=base.filter(r=>!cat||cat===r.c);
+if(!sort.value)items.sort((a,b)=>points(b)-points(a));
 if(sort.value==='az')items.sort((a,b)=>a.title.localeCompare(b.title));
 if(sort.value==='cat')items.sort((a,b)=>cats[a.c].localeCompare(cats[b.c])||a.title.localeCompare(b.title));
 if(sort.value==='source')items.sort((a,b)=>sources[a.src[0]][0].localeCompare(sources[b.src[0]][0])||a.title.localeCompare(b.title));
@@ -83,7 +104,7 @@ $('#total').textContent=items.length;
 $('#erase').hidden=!search.value;$('kbd').hidden=!!search.value;
 $('#export').disabled=$('#lucky').disabled=!items.length;
 $('#grid').setAttribute('aria-pressed',view==='grid');$('#list').setAttribute('aria-pressed',view==='list');
-const chips=[['query',search.value],['source',src.value&&filterLabels[src.value]],['region',region.value&&region.selectedOptions[0].text],['cat',cats[cat]]].filter(x=>x[1]);
+const chips=[['high',highOnly&&'81+'],['field',field],['query',search.value],['source',src.value&&filterLabels[src.value]],['region',region.value&&region.selectedOptions[0].text],['cat',cats[cat]]].filter(x=>x[1]);
 $('#filters').innerHTML=chips.length?chips.map(([k,l])=>'<button data-reset="'+k+'">'+esc(l.slice(0,50))+icon('close',14)+'</button>').join('')+'<button class="textlink" data-reset="all">Clear all</button>':'';
 rowsPer=view==='grid'?18:30;
 const n=Math.ceil(items.length/rowsPer);page=Math.min(page,n||1);
@@ -93,8 +114,8 @@ let origin=r=>src.value==='fx'?'fx':r.src[0];
 if(!items.length){
 let blank=tab==='saved'&&!saved.size,zero=src.value==='pain'&&!countSource('pain');
 box.innerHTML='<div class="empty">'+icon(blank?'save':'search',32)+'<h2>'+(blank?'Your saved list is empty':zero?'No public PainMap records':'No matching problems')+'</h2><p>'+(blank?'Use the bookmark on a problem to keep it here.':zero?coverage.pain:'Try another keyword or clear your filters.')+'</p>'+(blank?'<a href="#explore" class="textlink">Browse problems</a>':'<button class="btn" data-reset="all">Clear filters</button>')+'</div>';
-}else if(view==='grid')box.innerHTML=part.map(r=>'<article class="card" data-open="'+r.id+'"><div class="top">'+category(r.c)+button(r)+'</div><h3><button>'+esc(r.title)+'</button></h3><p>'+esc(summary(r))+'</p><div class="bottom">'+who(origin(r))+(sort.value==='score'&&r.rate?'<span class="country">'+r.rate+'/100</span>':r.added?'<span class="country" title="Date added">'+esc(niceDate(r.added))+'</span>':r.india?india:'')+'</div></article>').join('');
-else box.innerHTML='<div class="twrap"><table><thead><tr><th>Problem</th><th>Category</th><th>Source</th><th>Save</th></tr></thead><tbody>'+part.map(r=>'<tr data-open="'+r.id+'"><td><button class="problem">'+esc(r.title)+'</button>'+(sort.value==='score'&&r.rate?' · '+r.rate+'/100':'')+'</td><td>'+category(r.c)+'</td><td>'+who(origin(r))+'</td><td>'+button(r)+'</td></tr>').join('')+'</tbody></table></div>';
+}else if(view==='grid')box.innerHTML=part.map(r=>'<article class="card tone-'+(r.c==='M'?'aqua':r.c==='D'?'gold':r.c==='A'?'mint':'paper')+'" data-open="'+r.id+'"><div class="top">'+category(r.c)+button(r)+'</div><h3><button>'+esc(r.title)+'</button></h3><p>'+esc(summary(r))+'</p><div class="bottom">'+who(origin(r))+(sort.value==='score'&&r.rate?'<span class="country">Source '+r.rate+'/100</span>':rating(r))+'</div></article>').join('');
+else box.innerHTML='<div class="twrap"><table><thead><tr><th>Problem</th><th>Category</th><th>Source</th><th>Save</th></tr></thead><tbody>'+part.map(r=>'<tr data-open="'+r.id+'"><td><button class="problem">'+esc(r.title)+'</button> '+rating(r)+(sort.value==='score'&&r.rate?' · '+r.rate+'/100':'')+'</td><td>'+category(r.c)+'</td><td>'+who(origin(r))+'</td><td>'+button(r)+'</td></tr>').join('')+'</tbody></table></div>';
 let pages='';for(let i=1;i<=n;i++){if(i===1||i===n||Math.abs(i-page)<=1)pages+='<button data-page="'+i+'" '+(page===i?'aria-current="page"':'')+'>'+i+'</button>';else if(i===page-2||i===page+2)pages+='<span>…</span>'}
 $('#pagination').innerHTML=n<2?'':'<button data-page="'+(page-1)+'" '+(page===1?'disabled':'')+'>Prev</button>'+pages+'<button data-page="'+(page+1)+'" '+(page===n?'disabled':'')+'>Next</button>';
 }
@@ -107,11 +128,11 @@ showHeading();clear();window.scrollTo(0,0)
 function showHeading(){
 let sourcepage=tab==='sources';
 $('#library').hidden=sourcepage;$('#sources').hidden=!sourcepage;
-$('#headline').innerHTML=({explore:'Problems worth solving',saved:'Saved problems',sources:'Source coverage'})[tab]+'<span>.</span>';
+$('#headline').innerHTML=({explore:'Problems worth <em>solving</em>',saved:'Saved problems',sources:'Source coverage'})[tab]+'<span>.</span>';
 $('#sub').innerHTML=({explore:'Explore <strong>'+rows.length+' entries</strong> across <strong>'+Object.keys(cats).length+' categories</strong> · <a href="#sources">'+Object.keys(sources).length+' sources</a>',saved:'Your bookmarks and notes stay in this browser. Export a copy to keep them.',sources:esc(checkSummary())})[tab];
-if(sourcepage)$('#sources').innerHTML='<div class="info"><div><h2>Six startup sites</h2><p>Browse '+sixCount+' entries from PainMap, Biz Ideas, The Pain Points Project, Problem Sight, SeedAngels and Y Combinator.</p></div><button data-source="six" class="btn main">View all '+sixCount+'</button><small>Only public listings are included. If a site is unavailable, its previous entries stay here. Counts can overlap across sources.</small></div>'+Object.entries(sources).map(([k,[name,url,desc]])=>'<article class="sourcebox"><div class="srctop"><h2>'+mark(k)+esc(name)+'</h2><span class="count">'+countSource(k)+'</span></div>'+sourceStatus(k)+'<p>'+esc(coverage[k]||desc)+'</p><div class="bottom">'+(countSource(k)?'<button class="textlink" data-source="'+k+'">View problems</button>':'')+external(url,'Original site')+'</div></article>').join('');
+if(sourcepage)$('#sources').innerHTML='<div class="info"><div><h2>Seven innovation sites</h2><p>Browse industry challenges, design competitions and project ideas. Check the original page for current dates.</p></div><button data-source="seven" class="btn main">Browse innovation</button></div><div class="info"><div><h2>Six startup sites</h2><p>Browse '+sixCount+' entries from PainMap, Biz Ideas, The Pain Points Project, Problem Sight, SeedAngels and Y Combinator.</p></div><button data-source="six" class="btn main">View all '+sixCount+'</button><small>Only public listings are included. If a site is unavailable, its previous entries stay here. Counts can overlap across sources.</small></div>'+Object.entries(sources).map(([k,[name,url,desc]])=>'<article class="sourcebox"><div class="srctop"><h2>'+mark(k)+esc(name)+'</h2><span class="count">'+countSource(k)+'</span></div>'+sourceStatus(k)+'<p>'+esc(coverage[k]||desc)+'</p><div class="bottom">'+(countSource(k)?'<button class="textlink" data-source="'+k+'">View problems</button>':'')+external(url,'Original site')+'</div></article>').join('');
 }
-function clear(k='all'){if(k==='all'||k==='cat')cat='';if(k==='all'||k==='query')search.value='';if(k==='all'||k==='source')src.value='';if(k==='all'||k==='region')region.value='';if(k==='all')sort.value='';page=1;render()}
+function clear(k='all'){if(k==='all'||k==='high')high.setAttribute('aria-pressed','false');if(k==='all'||k==='field')field='';if(k==='all'||k==='cat')cat='';if(k==='all'||k==='query')search.value='';if(k==='all'||k==='source')src.value='';if(k==='all'||k==='region')region.value='';if(k==='all')sort.value='';page=1;render()}
 function related(r){
 let tokens=t=>norm(t).split(' ').filter(v=>v.length>3&&!/^(about|from|with|this|their|what|have|need|when|using|that|into|across|more|online|other|people|find|where|through|making|they|before|between|after|time|could|without|over|still|each)$/.test(v));
 let kws=new Set(tokens(r.title+' '+r.desc));let score=x=>Number(r.c===x.c)*5+Number(r.topic&&x.topic===r.topic||false)*10+tokens(x.title).filter(s=>kws.has(s)).length*3+tokens(x.desc).filter(s=>kws.has(s)).length;
@@ -124,7 +145,7 @@ let links=r.src.map(k=>external(k==='rz'?sources.rz[1]:r.link||sources[k][1],who
 if(r.git)links+=external(r.git,'GitHub listing');
 const extra=r.brief?'<div class="block"><h3>Concept · '+esc(r.brief[0])+'</h3><p>'+esc(r.brief[1])+' &nbsp;·&nbsp; '+esc(r.brief[2])+'</p><p class="dim">Time and capital estimates from Fixed Your Itch. These projections are unverified.</p></div>':r.archive?'<div class="block"><h3>Hackathon archive</h3>'+r.archive.map(([id,type,n,date])=>'<p><b>'+esc(id)+'</b> · '+esc(type)+' · '+esc(n)+' submissions'+(date?'<br>Closed '+esc(date):'')+'</p>').join('')+'</div>':'';
 const score=r.rate?'<div class="block"><div class="scoreline"><h3>'+esc(r.kind)+' · '+(r.topic?'Biz Ideas':'Fixed Your Itch')+'</h3><span class="scorenum">'+r.rate+'<small>/100</small></span></div>'+(r.metrics?'<div class="metrics">'+r.metrics.map(([a,v,m])=>'<div><div class="scoreline"><span>'+esc(a)+'</span><span>'+v+'/'+m+'</span></div><div class="meter"><div style="width:'+v/m*100+'%"></div></div></div>').join('')+'</div>':'<p><b>'+esc(r.topic)+'</b></p><p>'+esc(r.concept)+'</p>')+'</div>':'';
-$('#inner').innerHTML='<div class="dhead">'+category(r.c)+button(r)+'<button class="close" aria-label="Close details" data-close>'+icon('close',22)+'</button></div><h2>'+esc(r.title)+'</h2>'+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+(r.org&&!r.desc.includes(r.org)?'<p class="metadata"><b>Challenge from</b> '+esc(r.org)+'</p>':'')+'<div class="tagrow">'+chips.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="dfoot">' +links+'</div>'+score+extra+'<div class="block"><h3>Question to explore</h3><p>'+esc(questions[r.c])+'</p></div><label class="ntitle" for="notes">My notes <small id="noteStatus">Stored in this browser</small></label><textarea id="notes" maxlength="8000" placeholder="Write your idea, a question, or a first step…">'+esc(notes[id]||'')+'</textarea><div class="related"><h3>Related problems</h3>'+related(r).map(x=>'<button data-open="'+x.id+'">'+badge(x.c)+esc(x.title)+'</button>').join('')+'</div>';
+$('#inner').innerHTML='<div class="dhead">'+category(r.c)+button(r)+'<button class="close" aria-label="Close details" data-close>'+icon('close',22)+'</button></div><h2>'+esc(r.title)+'</h2>'+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+(r.org&&!r.desc.includes(r.org)?'<p class="metadata"><b>Challenge from</b> '+esc(r.org)+'</p>':'')+'<div class="tagrow">'+chips.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="dfoot">' +links+'</div>'+(r.trial?'<div class="block"><h3>First experiment</h3><p>'+esc(r.trial)+'</p><p class="dim">A Vaultex idea inspired by '+esc(r.topic)+'. Check the source for current calls.</p></div>':'')+breakdown(r)+score+extra+'<div class="block"><h3>Question to explore</h3><p>'+esc(questions[r.c])+'</p></div><label class="ntitle" for="notes">My notes <small id="noteStatus">Stored in this browser</small></label><textarea id="notes" maxlength="8000" placeholder="Write your idea, a question, or a first step…">'+esc(notes[id]||'')+'</textarea><div class="related"><h3>Related problems</h3>'+related(r).map(x=>'<button data-open="'+x.id+'">'+badge(x.c)+esc(x.title)+'</button>').join('')+'</div>';
 if(!modal.open)modal.showModal();modal.scrollTop=0;$('.close').focus({preventScroll:true});
 $('#notes').oninput=e=>{notes[id]=e.target.value;if(!notes[id])delete notes[id];$('#noteStatus').textContent=persist('notes',notes)?'Saved in this browser':'Storage unavailable'};
 }
@@ -136,7 +157,7 @@ else{toast(!ok?'Storage unavailable. Export to keep changes.':remove?'Removed fr
 }
 function csvCell(v){let t=String(v??'');return '"'+(/^[\s]*[=+@-]/.test(t)?"'":'')+t.replaceAll('"','""')+'"'}
 function exportCSV(dataset){
-const data=[['Category','Problem','Summary','Source','Region','Reference','Organization','Challenge IDs','Tags','Rating type','Rating /100','Source measures','Opportunity','Proposed direction','Original links','Saved','My notes','Question to explore','Concept name','Time estimate (Fixed Your Itch)','Capital estimate (Fixed Your Itch)','Archive submissions and deadlines','Date added'],...dataset.map(r=>[cats[r.c],r.title,r.desc,r.src.map(k=>sources[k][0]).join(' / '),r.india?'India':'Other / global',r.ref,r.org,r.refs?.join(', '),r.tags?.join(', '),r.kind,r.rate,r.metrics?.map(([k,v,m])=>k+' '+v+'/'+m).join(' | '),r.topic,r.concept,[...r.src.map(k=>k==='rz'?sources.rz[1]:r.link||sources[k][1]),r.git].filter(Boolean).join(' '),saved.has(r.id)?'Yes':'No',notes[r.id],questions[r.c],r.brief?.[0],r.brief?.[1],r.brief?.[2],r.archive?.map(x=>x.filter(Boolean).join(' / ')).join(' | '),r.added])];
+const data=[['Category','Problem','Summary','Source','Region','Reference','Organization','Challenge IDs','Tags','Rating type','Rating /100','Source measures','Opportunity','Proposed direction','Original links','Saved','My notes','Question to explore','Concept name','Time estimate (Fixed Your Itch)','Capital estimate (Fixed Your Itch)','Archive submissions and deadlines','Date added','Vaultex potential /100','Demand /25','Feasibility /25','Innovation /25','Scalability /25','First experiment'],...dataset.map(r=>[cats[r.c],r.title,r.desc,r.src.map(k=>sources[k][0]).join(' / '),r.india?'India':'Other / global',r.ref,r.org,r.refs?.join(', '),r.tags?.join(', '),r.kind,r.rate,r.metrics?.map(([k,v,m])=>k+' '+v+'/'+m).join(' | '),r.topic,r.concept,[...r.src.map(k=>k==='rz'?sources.rz[1]:r.link||sources[k][1]),r.git].filter(Boolean).join(' '),saved.has(r.id)?'Yes':'No',notes[r.id],questions[r.c],r.brief?.[0],r.brief?.[1],r.brief?.[2],r.archive?.map(x=>x.filter(Boolean).join(' / ')).join(' | '),r.added,points(r),...scores.get(r.id).parts.map(d=>d.value),r.trial])];
 return '\uFEFF'+data.map(r=>r.map(csvCell).join(',')).join('\r\n')
 }
 function download(){
@@ -155,6 +176,8 @@ if(el.closest('[data-open]'))openProblem(el.closest('[data-open]').dataset.open)
 });
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 modal.onclose=()=>{if(search.value)render();currentId=''};
+high.onclick=()=>{high.setAttribute('aria-pressed',String(high.getAttribute('aria-pressed')!=='true'));page=1;render()};
+$$('[data-field]').forEach(b=>b.onclick=()=>{field=field===b.dataset.field?'':b.dataset.field;page=1;render()});
 $('#lucky').onclick=()=>{if(items.length)openProblem(items[Math.floor(Math.random()*items.length)].id)};
 $('#lucky').title='Open a random matching problem';
 $('#export').onclick=download;
@@ -182,6 +205,7 @@ si:'Public hackathon challenges from two community archives. Repeated challenges
 pain:'Individual problems listed in the public sitemap. Category headings are excluded.'
 };
 function sourceStatus(k){
+  if(Innovation.curated.includes(k))return '<small class="check">Curated projects · manual review</small>';
   const s=feed?.status?.[k];
   if(!s)return '<small class="check">Showing the original collection</small>';
   const label={failed:'Unavailable',ok:'Checked',partial:'Limited coverage',empty:'No public listings'}[s.state];
@@ -206,12 +230,12 @@ function validRow(r){
 function useFeed(data){
   if(data?.version!==1||!Number.isFinite(Date.parse(data.checked))||feed&&feed.checked>=data.checked||
     !Array.isArray(data.rows)||!data.rows.every(validRow)||!Object.keys(sources).every(k=>{
-      const s=data.status?.[k];return s&&['ok','partial','failed','empty'].includes(s.state)&&Number.isSafeInteger(s.added)
+      const s=data.status?.[k];if(!s&&Object.hasOwn(Innovation.sources,k))return true;return s&&['ok','partial','failed','empty','curated'].includes(s.state)&&Number.isSafeInteger(s.added)
     }))return;
   const seen=new Set(cache.keys()),newRows=[];
   for(const r of data.rows)if(!seen.has(r.id)){seen.add(r.id);newRows.push(r)}
   feed=data;
-  for(const r of newRows){cache.set(r.id,r);index.set(r.id,searchable(r))}
+  for(const r of newRows){scores.set(r.id,potential(r));cache.set(r.id,r);index.set(r.id,searchable(r))}
   rows.unshift(...newRows);
   sixCount=rows.filter(r=>r.src.some(k=>sixKeys.includes(k))).length;
   $('#lastCheck').textContent='Last check '+niceDate(data.checked,true);

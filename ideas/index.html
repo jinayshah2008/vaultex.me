@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d0e16"><script>try{if(localStorage.getItem("atlas-1-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f8f9fd"}}catch{}</script>
+<meta name="theme-color" content="#efeae6"><script>try{if(localStorage.getItem("atlas-1-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#0c2c47"}}catch{}</script>
 <title>Problem Atlas — Explore problems worth solving</title>
 <meta name="description" content="Browse and save problem briefs from startup communities, hackathons and public requests.">
-<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="logo.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=atlas4">
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="logo" href="#explore"><img src="logo.svg" alt="" width="37" height="37">Problem Atlas</a>
+<a class="logo" href="#explore"><img src="logo.svg?v=4" alt="" width="37" height="37">Problem Atlas</a>
 <nav aria-label="Main"><a href="#explore" data-tab="explore"><i data-i="compass"></i>Explore</a><a href="#saved" data-tab="saved"><i data-i="save"></i>Saved <span id="nSaved" hidden></span></a><a href="#sources" data-tab="sources"><i data-i="layers"></i>Sources</a></nav>
 <button id="theme" aria-label="Toggle dark mode" title="Switch theme" aria-pressed="true"><svg class="day" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><svg class="night" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
 <button aria-label="Export CSV" title="Export CSV" id="export" class="btn"><i data-i="download"></i>Export CSV</button>
 </div></header>
 <main class="wrap">
-<section class="intro"><div><h1 id="headline">Problems worth solving<span>.</span></h1><p id="sub"></p></div><img src="orbit.svg" alt="" class="art"></section>
+<section class="intro"><div><div class="eyebrow">Vaultex &nbsp; / &nbsp; Idea directory</div><h1 id="headline">Problems worth solving<span>.</span></h1><p id="sub"></p></div><img src="atlas.svg" alt="" class="art"></section>
 <section id="library">
 <div class="toolbar">
 <label class="search"><i data-i="search"></i><input id="q" aria-label="Search problems" placeholder="Search problems, topics, or keywords…" autocomplete="off" spellcheck="false"><kbd>/</kbd><button type="button" id="erase" aria-label="Clear search" hidden><i data-i="close"></i></button></label>
@@ -23,13 +23,19 @@
 <div class="pick"><i data-i="globe"></i><select id="region" aria-label="Region"><option value="">All regions</option><option value="in">India-focused</option><option value="other">Other / global</option></select><i data-i="down"></i></div>
 <button id="lucky" class="btn main"><i data-i="shuffle"></i>Surprise me</button>
 </div>
+<div class="quick">
+<button id="high" aria-pressed="false"><span aria-hidden="true">✦</span> High potential · 81+</button>
+<button data-field="automotive" aria-pressed="false">Automotive</button>
+<button data-field="mechanical" aria-pressed="false">Mechanical</button>
+<details id="how"><summary>How scores work</summary><p>Vaultex scores the evidence in each brief. Demand, feasibility, innovation and scalability each contribute up to 25 points. We look for signals such as a named audience, a measurable test and repeat use. Short briefs can score lower. Open a card for the signals behind its score. These estimates don’t predict success or confirm that applications are open.</p></details>
+</div>
 <div class="layout">
 <aside><h2>Categories</h2><div id="cats"></div></aside>
 <div class="results">
 <div class="rhead">
 <div class="rtitle"><h2 id="current">All problems</h2><span class="count" id="total" role="status"></span></div>
 <div class="actions"><div class="pick mobilecat"><i data-i="filter"></i><select id="catSel" aria-label="Category"></select></div>
-<div class="sort"><i data-i="sort"></i><span id="sortname">Newest</span><i data-i="down"></i><select id="sort" aria-label="Sort by"><option value="">Newest</option><option value="az">A to Z</option><option value="cat">Category</option><option value="source">Source</option><option value="score">Rated first</option></select></div>
+<div class="sort"><i data-i="sort"></i><span id="sortname">Potential</span><i data-i="down"></i><select id="sort" aria-label="Sort by"><option value="">Potential</option><option value="new">Newest</option><option value="az">A to Z</option><option value="cat">Category</option><option value="source">Source</option><option value="score">Source rating</option></select></div>
 <div class="switch"><button id="grid" aria-label="Grid view" title="Grid view"><i data-i="grid"></i></button><button id="list" aria-label="Table view" title="Table view"><i data-i="list"></i></button></div>
 </div></div>
 <div id="filters"></div><div id="cards"></div><div id="pagination"></div>
@@ -41,5 +47,5 @@
 </main>
 <dialog id="detail" aria-label="Problem details"><div id="inner"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="data.js"></script><script src="app.js?v=daily1"></script>
+<script src="data.js"></script><script src="innovation.js?v=1"></script><script src="potential.js?v=1"></script><script src="app.js?v=atlas4"></script>
 </body></html>

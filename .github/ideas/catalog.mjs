@@ -1,8 +1,11 @@
+import innovation from '../../ideas/innovation.js'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 
 export const base = JSON.parse(readFileSync('ideas/data.js','utf8').trim().slice(12,-1))
+Object.assign(base.sources,innovation.sources)
+base.rows.push(...innovation.rows)
 export const keys = Object.keys(base.sources)
 export const source = k => base.sources[k][1]
 export const hash = s => createHash('sha256').update(s).digest('hex').slice(0,24)
@@ -90,7 +93,7 @@ export function catalog(previous=[],aliases=[]) {
     const cat=c||category(title+' '+ref)
     const row={id:'d'+hash(k+':'+native),title,c:cat,src:k==='fx'?['rz','fx']:[k],link,ref:ref.slice(0,110),
       desc:desc && norm(desc)!==norm(title)?desc.slice(0,260):[org,ref,base.sources[k][0]].filter(Boolean).join(' · ').slice(0,260),
-      india:['rz','si','fx','in'].includes(k)||/\bIndia\b/.test(title),added:day}
+      india:['rz','si','fx','in','hy','ms','ho','sae','icat'].includes(k)||/\bIndia\b/.test(title),added:day}
     if(org)row.org=org.slice(0,135)
     if(k==='si')row.refs=[native]
     remember(row)
@@ -107,7 +110,7 @@ export function validate(feed,previous) {
   assert.ok(Date.parse(feed.checked)>=Date.parse(previous.checked) && Date.parse(feed.checked)<=Date.now()+300000)
   assert.deepEqual(Object.keys(feed.status).sort(),[...keys].sort())
   for(const v of Object.values(feed.status)) {
-    assert.ok(['ok','partial','empty','failed'].includes(v.state))
+    assert.ok(['ok','partial','empty','failed','curated'].includes(v.state))
     assert.ok(Number.isSafeInteger(v.found)&&v.found>=0)
     assert.ok(Number.isSafeInteger(v.added)&&v.added>=0&&v.added<=v.found)
   }

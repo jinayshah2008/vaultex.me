@@ -33,6 +33,7 @@ test('duplicates across sources, in a batch and after restarting',()=>{
 test('old rows stay intact on partial and failed checks',()=>{
   const old=previousFeed()
   const next=structuredClone(old)
+  for(const k of Object.keys(base.sources))next.status[k]??={state:'failed',found:0,added:0}
   for(const s of Object.values(next.status)){s.state='failed';s.added=0;s.found=0}
   validate(next,old)
   next.rows.pop()
@@ -53,4 +54,84 @@ test('public feed excludes removed, paid and unrelated entries',()=>{
   const original={id:'abc123',subreddit:'SomebodyMakeThis',title:'A calendar for shared school trips'}
   const input=[original,{...original,id:'def123',removed_by_category:'moderator'},{...original,id:'xyz',promoted:true},{...original,id:'abc321',subreddit:'Other'}]
   assert.equal(p.redditIndex(JSON.stringify({data:{children:input.map(data=>({data}))}})).length,1)
+})
+
+import potential from '../../ideas/potential.js'
+import innovation from '../../ideas/innovation.js'
+import {programs,topics} from './programs.mjs'
+
+test('every project has attribution, a trial and a unique, stable bookmark key',()=>{
+  const rows=[...base.rows,...previousFeed().rows]
+  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length)
+  for(const k of innovation.group)assert.ok(rows.some(r=>r.src.includes(k)))
+  for(const r of innovation.rows){
+    assert.equal(new URL(r.link).origin,new URL(source(r.src[0])).origin)
+    assert.ok(r.trial && base.cats[r.c] && r.topic)
+  }
+  const scores=rows.map(potential)
+  for(const {total,parts} of scores) {
+    assert.ok(parts.length===4&&parts.every(p=>p.value>=0&&p.value<=25))
+    assert.equal(total,parts.reduce((n,s)=>n+s.value,0))
+  }
+  assert.ok(scores.some(s=>s.total>80)&&scores.some(s=>s.total<=80))
+})
+test('focus headings stay scoped, unique and distinct from hand-written projects',()=>{
+  const html='<h4>Hidden before</h4>these focus areas?<h4>Smart interior materials</h4><h4>Vertical storage</h4><h4>Vertical storage</h4>Program Key Dates<h4>Hidden after</h4>'
+  assert.deepEqual(topics('hy',html).map(r=>r.title),['Vertical storage'])
+  assert.equal(topics('ms','Focus Areas<h3>Sound Analysis</h3>Meet our mentors<h3>Person</h3>').length,1)
+  assert.equal(topics('ho','Mobility Solutions for Women<p>Weather and road conditions: a description</p>Program Journey')[0].title,'Weather and road conditions')
+  assert.deepEqual(topics('sae','Upcoming competitions<a>BAJA SAEINDIA ( 19th Editions)</a><a>Student Design Challenge</a>').map(r=>r.title),['Student Design Challenge'])
+  assert.deepEqual(topics('hy','<h4>Unexpected template</h4>'),[])
+})
+test('curated sources do not fetch and robots restrictions prevent page reads',async()=>{
+  const calls=[]
+  const set=programs(async url=>{calls.push(url);return 'User-agent: *\nDisallow: /'})
+  for(const k of innovation.curated)assert.equal((await set[k]()).state,'curated')
+  assert.equal(calls.length,0)
+  await assert.rejects(set.ms(),/Robots policy/)
+  assert.equal(calls.length,1)
+})
+
+test('mobile and desktop directory interactions', {skip:!process.env.GITHUB_ACTIONS,timeout:60000},async()=>{
+  const {chromium}=await import('playwright-core')
+  const browser=await chromium.launch({channel:'chrome',headless:true})
+  try{
+    const page=await browser.newPage()
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    page.setDefaultTimeout(5000)
+    // Fulfil every request from this checkout. Do not read production data.
+    await page.route('**/*',route=>{
+      const url=new URL(route.request().url())
+      if(url.hostname!=='atlas.test'||!/^\/ideas\/[\w.-]+$/.test(url.pathname))return route.abort()
+      return route.fulfill({path:url.pathname.slice(1)})
+    })
+    await page.goto('https://atlas.test/ideas/index.html')
+    await page.locator('.card').first().waitFor()
+    for(const width of [390,1366]){
+      await page.setViewportSize({width,height:860})
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      assert.ok(await page.locator('.art').evaluate(i=>i.naturalWidth>0))
+      console.log('Layout checked at',width,'px')
+    }
+    await page.locator('#high').click()
+    assert.equal(await page.locator('.card .potential:not(.strong)').count(),0)
+    await page.locator('[data-field="mechanical"]').click()
+    await page.locator('#q').fill('bearing')
+    await page.locator('[data-open="project-wear"] h3 button').click()
+    assert.equal(await page.locator('.estimate .meter').count(),4)
+    await page.locator('#notes').fill('Measure vibration')
+    await page.locator('.dhead .book').click()
+    await page.locator('.close').click()
+    await page.locator('[data-tab="saved"]').click()
+    await page.reload()
+    await page.locator('[data-open="project-wear"] h3 button').click()
+    assert.equal(await page.locator('#notes').inputValue(),'Measure vibration')
+    await page.locator('.close').click()
+    await page.locator('[data-tab="sources"]').click()
+    await page.locator('[data-source="seven"]').click()
+    await page.locator('#list').click()
+    await page.locator('tbody tr').first().waitFor()
+    assert.deepEqual(errors,[])
+  }finally{await browser.close()}
 })

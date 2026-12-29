@@ -1,3 +1,4 @@
+import { programs } from './programs.mjs'
 import * as p from './parse.mjs'
 import { source,base,validLink } from './catalog.mjs'
 import { execFileSync } from 'node:child_process'
@@ -143,6 +144,7 @@ async function si() {
   return result(feeds.flatMap(x=>x.value||[]),feeds.some(x=>!x.value?.length))
 }
 export const scrapers={
+  ...programs(get),
   fx:async()=>result(p.fixed(await get(source('fx')+'data/problems.js'))),
   rz:async()=>result(p.razor(await get(source('rz'))),true),
   pp:project,
