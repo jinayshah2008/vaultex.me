@@ -48,3 +48,9 @@ test('read public snippets, numbered cards, sitemaps, booklet and feeds',()=>{
   assert.equal(p.biz('<p class="font-medium leading-relaxed">Advertising</p>').length,0)
   assert.equal(p.clean('<script>alert(1)</script> Timing &amp; costs'), 'Timing & costs')
 })
+
+test('public feed excludes removed, paid and unrelated entries',()=>{
+  const original={id:'abc123',subreddit:'SomebodyMakeThis',title:'A calendar for shared school trips'}
+  const input=[original,{...original,id:'def123',removed_by_category:'moderator'},{...original,id:'xyz',promoted:true},{...original,id:'abc321',subreddit:'Other'}]
+  assert.equal(p.redditIndex(JSON.stringify({data:{children:input.map(data=>({data}))}})).length,1)
+})

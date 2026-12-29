@@ -88,3 +88,14 @@ export function booklet(text,link) {
     .filter(m=>!/(https?:|www\.|\.pdf)/i.test(m[2]))
     .map(m=>({native:m[1],title:clean(m[2]),ref:'Idea Bank · '+m[1],link})))
 }
+export function redditIndex(s) {
+  const list=JSON.parse(s)?.data?.children
+  if(!Array.isArray(list))return []
+  return unique(list.flatMap(({data:v})=>{
+    if(!v||v.over_18||v.stickied||v.removed_by_category||v.author==='[deleted]'||v.promoted||
+      v.crosspost_parent||v.subreddit?.toLowerCase()!=='somebodymakethis'||!/^[a-z0-9]+$/.test(v.id))return []
+    const title=clean(v.title)
+    if(!title||/^\[?(mod\b|meta\b|weekly|monthly|moderator|i built|i made|i launched|showcase|ama\b|sponsored|looking for beta|check out my)/i.test(title))return []
+    return [{native:v.id,title,ref:'r/SomebodyMakeThis',link:source('rd')+'comments/'+v.id+'/'}]
+  }))
+}

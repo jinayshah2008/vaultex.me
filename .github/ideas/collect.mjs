@@ -123,8 +123,15 @@ async function india() {
   return result(items,partial)
 }
 async function reddit() {
-  for(const suffix of ['new/.rss?limit=100','new/']) {
-    try {return result(p.reddit(await get(source('rd')+suffix)),true)}catch{}
+  for(const suffix of ['new/.rss?limit=100','.rss','new.json?limit=100','new/']) {
+    try {
+      const text=await get(source('rd')+suffix)
+      return result(suffix.includes('.json')?p.redditIndex(text):p.reddit(text),true)
+    }catch(e) {
+      console.log('Public community listing',suffix,e.message.slice(0,70))
+      if(e.message.includes('429'))break
+      await delay(1250)
+    }
   }
   throw Error('No public Reddit results')
 }
