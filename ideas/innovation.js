@@ -16,12 +16,12 @@ const Innovation = (() => {
     rows.push({id:'project-'+slug,c,title,desc,trial,topic,src:[key],link:link||sources[key][1],
       india:key!=='oin',ref:'Vaultex project idea',tags:tags.split(', ')})
   }
-  project('icat','wear','D','Manufacturing equipment','Spot bearing wear before a machine stops',
-    'Small workshops often discover a worn bearing only after a breakdown. Compare motor vibration against a baseline for the same load.',
+  project('icat','wear','D','Manufacturing equipment','Low-cost predictive vehicle maintenance',
+    'A worn bearing may go unnoticed until a breakdown. A retrofit monitor could compare vibration, heat and sound from motors and gearboxes with a healthy baseline.',
     'Use recorded vibration samples from healthy and worn bearings. Count missed faults and false alarms across three motor speeds.',
-    'Mechanical, Predictive maintenance, Sensors')
-  project('icat','vision','D','Quality improvement','Catch missing clips before parts leave the fixture',
-    'A low-cost camera can help an assembly operator check for missing fasteners without slowing down every part.',
+    'Automotive, Mechanical, Predictive maintenance, Bearing wear, Sensors')
+  project('icat','vision','D','Quality improvement','Affordable automated assembly inspection',
+    'Manual checks miss clips and misaligned parts. A locally processed camera image could alert the operator before a part leaves its fixture.',
     'Photograph a sample assembly with and without clips. Measure the missed defect rate under three lighting conditions.',
     'Automotive, Mechanical, Quality inspection')
   project('icat','warranty','B','Warranty issues','Trace repeated warranty repairs back to a parts batch',
@@ -32,8 +32,8 @@ const Innovation = (() => {
     'Similar fasteners can get mixed up between bins. A keyed feeder with a sensor could check each part against the work order.',
     'Build a tabletop chute for two washer sizes. Compare sorting errors and cycle time over 100 mixed parts.',
     'Mechanical, Automotive, Factory automation')
-  project('hy','heat','D','Smart interior materials','Keep parked car interiors cooler without power',
-    'Compare passive heat barriers for dashboards and seats. A thin reflective layer could reduce surface heat without adding a fan.',
+  project('hy','heat','D','Smart interior materials','Passive cooling for parked vehicle cabins',
+    'Parked cars absorb heat through the day. Compare reflective trim, insulation and a phase-change layer to reduce heat buildup without running the air conditioner.',
     'Expose equal-sized trim samples to the same sunlight. Log peak temperature, cooling time and material cost per square metre.',
     'Automotive, Mechanical, Passive thermal management')
   project('hy','range','M','Vehicle range optimisation','Estimate EV range in stop-and-go traffic',
@@ -48,6 +48,10 @@ const Innovation = (() => {
     'Explore lightweight alternatives to plastic inserts for non-structural car interiors. Moisture absorption can limit their useful life.',
     'Compare mass, thickness and water uptake of equal-sized sample panels after repeated wet and dry cycles.',
     'Automotive, Mechanical, Composites')
+  project('ms','road','M','Mixed traffic navigation','Test autonomous navigation on Indian roads',
+    'Lane markings and traffic patterns can change within a short trip. A simulator could help developers find where navigation software loses track of a safe path.',
+    'Replay labelled, simulated junctions and count route failures with and without visible lane markings. Keep all tests in simulation.',
+    'Automotive, Autonomous navigation, Simulation')
   project('ms','service','M','Vehicle Diagnostics','Guide mechanics through intermittent car faults',
     'A technician may see several fault codes for one underlying issue. A diagnostic checklist could rank the next useful measurement.',
     'Use anonymised repair cases with known outcomes. Compare the number of checks needed with a fixed checklist.',

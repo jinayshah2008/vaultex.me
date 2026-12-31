@@ -5,12 +5,12 @@
 <meta name="theme-color" content="#efeae6"><script>try{if(localStorage.getItem("atlas-1-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#0c2c47"}}catch{}</script>
 <title>Problem Atlas — Explore problems worth solving</title>
 <meta name="description" content="Browse and save problem briefs from startup communities, hackathons and public requests.">
-<link rel="icon" href="logo.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=atlas6">
+<link rel="icon" href="logo.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=atlas6"><link rel="stylesheet" href="rankings.css?v=7">
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="logo" href="#explore"><img src="logo.svg?v=4" alt="" width="37" height="37">Problem Atlas</a>
-<nav aria-label="Main"><a href="#explore" data-tab="explore"><i data-i="compass"></i>Explore</a><a href="#saved" data-tab="saved"><i data-i="save"></i>Saved <span id="nSaved" hidden></span></a><a href="#sources" data-tab="sources"><i data-i="layers"></i>Sources</a></nav>
+<nav aria-label="Main"><a href="#explore" data-tab="explore"><i data-i="compass"></i>Explore</a><a href="#rankings" data-tab="rankings">Rankings</a><a href="#saved" data-tab="saved"><i data-i="save"></i>Saved <span id="nSaved" hidden></span></a><a href="#sources" data-tab="sources"><i data-i="layers"></i>Sources</a></nav>
 <details class="palette">
 <summary aria-label="Choose color palette" title="Choose color palette"><i class="wheel"></i></summary>
 <div class="swatches" role="group" aria-label="Color palettes">
@@ -37,7 +37,8 @@
 <button id="high" aria-pressed="false"><span aria-hidden="true">✦</span> High potential · 81+</button>
 <button data-field="automotive" aria-pressed="false">Automotive</button>
 <button data-field="mechanical" aria-pressed="false">Mechanical</button>
-<details id="how"><summary>How scores work</summary><p>Vaultex scores the evidence in each brief. Demand, feasibility, innovation and scalability each contribute up to 25 points. We look for signals such as a named audience, a measurable test and repeat use. Short briefs can score lower. Open a card for the signals behind its score. These estimates don’t predict success or confirm that applications are open.</p></details>
+<a class="toplink" href="#rankings">Top 3 <span aria-hidden="true">↗</span></a>
+<details id="how"><summary>How scores work</summary><p>Demand and commercial potential each carry 25 points. Innovation carries 20, feasibility 15, scalability 10 and prototype affordability 5. Eight reviewed ideas use editorial estimates. Other scores come from details in the brief. Select a card for the breakdown. Scores do not predict success.</p></details>
 </div>
 <div class="layout">
 <aside><h2>Categories</h2><div id="cats"></div></aside>
@@ -52,10 +53,11 @@
 </div>
 </div>
 </section>
+<section id="rankings" hidden aria-label="Idea rankings"></section>
 <section id="sources" hidden></section>
 <footer><span>Problem Atlas</span><span id="lastCheck">Checking for updates…</span><a href="#sources">Source coverage</a></footer>
 </main>
 <dialog id="detail" aria-label="Problem details"><div id="inner"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="data.js"></script><script src="innovation.js?v=2"></script><script src="potential.js?v=1"></script><script src="app.js?v=atlas6"></script>
+<script src="data.js"></script><script src="innovation.js?v=7"></script><script src="potential.js?v=7"></script><script src="rankings.js?v=7"></script><script src="app.js?v=atlas7"></script>
 </body></html>

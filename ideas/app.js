@@ -92,25 +92,26 @@ const who=k=>'<span class="who">'+mark(k)+'<span>'+esc(sources[k][0])+'</span></
 const india='<span class="country"><span class="flag"></span>India</span>';
 const button=r=>'<button class="book" data-save="'+r.id+'" aria-label="'+(saved.has(r.id)?'Unsave':'Save')+' problem" title="'+(saved.has(r.id)?'Remove from saved':'Save problem')+'" aria-pressed="'+saved.has(r.id)+'">'+icon('save',20)+'</button>';
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const searchable=r=>norm([r.title,r.desc,...topicsFor(r),r.trial,r.brief?.[0],cats[r.c],r.ref,r.org,r.topic,r.concept,...r.src.map(k=>sources[k][0]),...r.terms||[],...r.tags||[],...r.refs||[],r.india?'India':'',r.src.includes('yc')?'YC':'',r.src.includes('si')?'SIH':'',r.src.includes('rd')?'Reddit':'',r.src.includes('rz')?'Razorpay':''].join(' '));
+const searchable=r=>norm([r.title,r.desc,rankingProfiles[r.id]?.short,rankingProfiles[r.id]?.buyer,rankingProfiles[r.id]?.idea,rankingProfiles[r.id]?.revenue,...topicsFor(r),r.trial,r.brief?.[0],cats[r.c],r.ref,r.org,r.topic,r.concept,...r.src.map(k=>sources[k][0]),...r.terms||[],...r.tags||[],...r.refs||[],r.india?'India':'',r.src.includes('yc')?'YC':'',r.src.includes('si')?'SIH':'',r.src.includes('rd')?'Reddit':'',r.src.includes('rz')?'Razorpay':''].join(' '));
 const index=new Map(rows.map(r=>[r.id,searchable(r)]));
 const rating=r=>'<span class="potential '+(points(r)>80?'strong':'')+'" title="Estimated potential" aria-label="Potential '+points(r)+' out of 100">'+(points(r)>80?'✦ ':'')+points(r)+'<small>/100</small></span>';
 function breakdown(r){
   const {parts}=scores.get(r.id);
-  return '<div class="block estimate"><div class="scoreline"><h3>Estimated potential</h3>'+rating(r)+'</div><div class="metrics">'+parts.map(d=>'<div><div class="scoreline"><b>'+d.name+'</b><span>'+d.value+'/25</span></div><div class="meter"><div style="width:'+4*d.value+'%"></div></div><small>'+esc(d.reason)+'</small></div>').join('')+'</div><p class="dim">Vaultex estimates reflect available details. A high score does not guarantee success.</p></div>'
+  return '<div class="block estimate"><div class="scoreline"><h3>Estimated potential</h3>'+rating(r)+'</div><div class="metrics">'+parts.map(d=>'<div><div class="scoreline"><b>'+d.name+'</b><span>'+d.value+'/'+d.max+'</span></div><div class="meter"><div style="width:'+100*d.value/d.max+'%"></div></div><small>'+esc(d.reason)+'</small></div>').join('')+'</div><p class="dim">'+(scores.get(r.id).reviewed?'Editorial assessment':'Automated assessment based on the available brief')+'. Points reflect the six weights in the ranking. A score is not a probability of success.</p></div>'
 }
 const summary=r=>r.desc||r.org+' · '+r.ref;
 function render(){
 $('#nSaved').hidden=!saved.size;$('#nSaved').textContent=saved.size;
 $('#export').disabled=tab!=='sources'&&!items.length;
 if(tab==='sources')return;
+if(tab==='rankings')return drawRankings();
 const words=norm(search.value).split(' ').filter(Boolean);
 const highOnly=high.getAttribute('aria-pressed')==='true';
 $$('[data-field]').forEach(b=>b.setAttribute('aria-pressed',String(field===b.dataset.field)));
 let base=rows.filter(r=>(!highOnly||points(r)>80)&&(!field||topicsFor(r).includes(field))&&(tab!=='saved'||saved.has(r.id))&&(!src.value||(src.value==='seven'?r.src.some(k=>Innovation.group.includes(k)):src.value==='six'?r.src.some(k=>sixKeys.includes(k)):r.src.includes(src.value)))&&(!region.value||Boolean(r.india)===(region.value==='in'))&&words.every(w=>index.get(r.id).includes(w)||norm(notes[r.id]||'').includes(w)));
 let counts={};for(const r of base)counts[r.c]=(counts[r.c]||0)+1;
 items=base.filter(r=>!cat||cat===r.c);
-if(!sort.value)items.sort((a,b)=>points(b)-points(a));
+if(!sort.value)items.sort(compareIdeas);
 if(sort.value==='az')items.sort((a,b)=>a.title.localeCompare(b.title));
 if(sort.value==='cat')items.sort((a,b)=>cats[a.c].localeCompare(cats[b.c])||a.title.localeCompare(b.title));
 if(sort.value==='source')items.sort((a,b)=>sources[a.src[0]][0].localeCompare(sources[b.src[0]][0])||a.title.localeCompare(b.title));
@@ -140,15 +141,15 @@ $('#pagination').innerHTML=n<2?'':'<button data-page="'+(page-1)+'" '+(page===1?
 }
 function external(url,t){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+t+'</a>'}
 function route(){
-tab=['#sources','#saved'].includes(location.hash)?location.hash.slice(1):'explore';
+tab=['#sources','#saved','#rankings'].includes(location.hash)?location.hash.slice(1):'explore';
 $$('nav a').forEach(a=>{a.classList.toggle('active',a.dataset.tab===tab);if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 showHeading();clear();window.scrollTo(0,0)
 }
 function showHeading(){
 let sourcepage=tab==='sources';
-$('#library').hidden=sourcepage;$('#sources').hidden=!sourcepage;
-$('#headline').innerHTML=({explore:'Problems worth <em>solving</em>',saved:'Saved problems',sources:'Source coverage'})[tab]+'<span>.</span>';
-$('#sub').innerHTML=({explore:'Explore <strong>'+rows.length+' entries</strong> across <strong>'+Object.keys(cats).length+' categories</strong> · <a href="#sources">'+Object.keys(sources).length+' sources</a>',saved:'Your bookmarks and notes stay in this browser. Export a copy to keep them.',sources:esc(checkSummary())})[tab];
+$('#rankings').hidden=tab!=='rankings';$('#library').hidden=sourcepage||tab==='rankings';$('#sources').hidden=!sourcepage;
+$('#headline').innerHTML=({explore:'Problems worth <em>solving</em>',rankings:'Top three <em>ideas</em>',saved:'Saved problems',sources:'Source coverage'})[tab]+'<span>.</span>';
+$('#sub').innerHTML=({explore:'Explore <strong>'+rows.length+' entries</strong> across <strong>'+Object.keys(cats).length+' categories</strong> · <a href="#sources">'+Object.keys(sources).length+' sources</a>',saved:'Your bookmarks and notes stay in this browser. Export a copy to keep them.',rankings:'Compare automotive and mechanical ideas together, or rank the whole directory. Scores are estimates out of 100.',sources:esc(checkSummary())})[tab];
 if(sourcepage)$('#sources').innerHTML='<div class="info"><div><h2>Seven innovation sites</h2><p>Browse industry challenges, design competitions and project ideas. Check the original page for current dates.</p></div><button data-source="seven" class="btn main">Browse innovation</button></div><div class="info"><div><h2>Six startup sites</h2><p>Browse '+sixCount+' entries from PainMap, Biz Ideas, The Pain Points Project, Problem Sight, SeedAngels and Y Combinator.</p></div><button data-source="six" class="btn main">View all '+sixCount+'</button><small>Only public listings are included. If a site is unavailable, its previous entries stay here. Counts can overlap across sources.</small></div>'+Object.entries(sources).map(([k,[name,url,desc]])=>'<article class="sourcebox"><div class="srctop"><h2>'+mark(k)+esc(name)+'</h2><span class="count">'+countSource(k)+'</span></div>'+sourceStatus(k)+'<p>'+esc(coverage[k]||desc)+'</p><div class="bottom">'+(countSource(k)?'<button class="textlink" data-source="'+k+'">View problems</button>':'')+external(url,'Original site')+'</div></article>').join('');
 }
 function clear(k='all'){if(k==='all'||k==='high')high.setAttribute('aria-pressed','false');if(k==='all'||k==='field')field='';if(k==='all'||k==='cat')cat='';if(k==='all'||k==='query')search.value='';if(k==='all'||k==='source')src.value='';if(k==='all'||k==='region')region.value='';if(k==='all')sort.value='';page=1;render()}
@@ -164,7 +165,7 @@ let links=r.src.map(k=>external(k==='rz'?sources.rz[1]:r.link||sources[k][1],who
 if(r.git)links+=external(r.git,'GitHub listing');
 const extra=r.brief?'<div class="block"><h3>Concept · '+esc(r.brief[0])+'</h3><p>'+esc(r.brief[1])+' &nbsp;·&nbsp; '+esc(r.brief[2])+'</p><p class="dim">Time and capital estimates from Fixed Your Itch. These projections are unverified.</p></div>':r.archive?'<div class="block"><h3>Hackathon archive</h3>'+r.archive.map(([id,type,n,date])=>'<p><b>'+esc(id)+'</b> · '+esc(type)+' · '+esc(n)+' submissions'+(date?'<br>Closed '+esc(date):'')+'</p>').join('')+'</div>':'';
 const score=r.rate?'<div class="block"><div class="scoreline"><h3>'+esc(r.kind)+' · '+(r.topic?'Biz Ideas':'Fixed Your Itch')+'</h3><span class="scorenum">'+r.rate+'<small>/100</small></span></div>'+(r.metrics?'<div class="metrics">'+r.metrics.map(([a,v,m])=>'<div><div class="scoreline"><span>'+esc(a)+'</span><span>'+v+'/'+m+'</span></div><div class="meter"><div style="width:'+v/m*100+'%"></div></div></div>').join('')+'</div>':'<p><b>'+esc(r.topic)+'</b></p><p>'+esc(r.concept)+'</p>')+'</div>':'';
-$('#inner').innerHTML='<div class="dhead">'+category(r.c)+button(r)+'<button class="close" aria-label="Close details" data-close>'+icon('close',22)+'</button></div><h2>'+esc(r.title)+'</h2>'+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+(r.org&&!r.desc.includes(r.org)?'<p class="metadata"><b>Challenge from</b> '+esc(r.org)+'</p>':'')+'<div class="tagrow">'+chips.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="dfoot">' +links+'</div>'+(r.trial?'<div class="block"><h3>First experiment</h3><p>'+esc(r.trial)+'</p><p class="dim">A Vaultex idea inspired by '+esc(r.topic)+'. Check the source for current calls.</p></div>':'')+breakdown(r)+score+extra+'<div class="block"><h3>Question to explore</h3><p>'+esc(questions[r.c])+'</p></div><label class="ntitle" for="notes">My notes <small id="noteStatus">Stored in this browser</small></label><textarea id="notes" maxlength="8000" placeholder="Write your idea, a question, or a first step…">'+esc(notes[id]||'')+'</textarea><div class="related"><h3>Related problems</h3>'+related(r).map(x=>'<button data-open="'+x.id+'">'+badge(x.c)+esc(x.title)+'</button>').join('')+'</div>';
+$('#inner').innerHTML='<div class="dhead">'+category(r.c)+button(r)+'<button class="close" aria-label="Close details" data-close>'+icon('close',22)+'</button></div><h2>'+esc(r.title)+'</h2>'+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+(r.org&&!r.desc.includes(r.org)?'<p class="metadata"><b>Challenge from</b> '+esc(r.org)+'</p>':'')+'<div class="tagrow">'+chips.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="dfoot">' +links+'</div>'+projectFacts(id)+(r.trial?'<div class="block"><h3>First experiment</h3><p>'+esc(r.trial)+'</p><p class="dim">A Vaultex idea inspired by '+esc(r.topic)+'. Check the source for current calls.</p></div>':'')+breakdown(r)+score+extra+'<div class="block"><h3>Question to explore</h3><p>'+esc(questions[r.c])+'</p></div><label class="ntitle" for="notes">My notes <small id="noteStatus">Stored in this browser</small></label><textarea id="notes" maxlength="8000" placeholder="Write your idea, a question, or a first step…">'+esc(notes[id]||'')+'</textarea><div class="related"><h3>Related problems</h3>'+related(r).map(x=>'<button data-open="'+x.id+'">'+badge(x.c)+esc(x.title)+'</button>').join('')+'</div>';
 if(!modal.open)modal.showModal();modal.scrollTop=0;$('.close').focus({preventScroll:true});
 $('#notes').oninput=e=>{notes[id]=e.target.value;if(!notes[id])delete notes[id];$('#noteStatus').textContent=persist('notes',notes)?'Saved in this browser':'Storage unavailable'};
 }
@@ -176,7 +177,7 @@ else{toast(!ok?'Storage unavailable. Export to keep changes.':remove?'Removed fr
 }
 function csvCell(v){let t=String(v??'');return '"'+(/^[\s]*[=+@-]/.test(t)?"'":'')+t.replaceAll('"','""')+'"'}
 function exportCSV(dataset){
-const data=[['Category','Problem','Summary','Source','Region','Reference','Organization','Challenge IDs','Tags','Rating type','Rating /100','Source measures','Opportunity','Proposed direction','Original links','Saved','My notes','Question to explore','Concept name','Time estimate (Fixed Your Itch)','Capital estimate (Fixed Your Itch)','Archive submissions and deadlines','Date added','Vaultex potential /100','Demand /25','Feasibility /25','Innovation /25','Scalability /25','First experiment'],...dataset.map(r=>[cats[r.c],r.title,r.desc,r.src.map(k=>sources[k][0]).join(' / '),r.india?'India':'Other / global',r.ref,r.org,r.refs?.join(', '),r.tags?.join(', '),r.kind,r.rate,r.metrics?.map(([k,v,m])=>k+' '+v+'/'+m).join(' | '),r.topic,r.concept,[...r.src.map(k=>k==='rz'?sources.rz[1]:r.link||sources[k][1]),r.git].filter(Boolean).join(' '),saved.has(r.id)?'Yes':'No',notes[r.id],questions[r.c],r.brief?.[0],r.brief?.[1],r.brief?.[2],r.archive?.map(x=>x.filter(Boolean).join(' / ')).join(' | '),r.added,points(r),...scores.get(r.id).parts.map(d=>d.value),r.trial])];
+const data=[['Category','Problem','Summary','Source','Region','Reference','Organization','Challenge IDs','Tags','Rating type','Rating /100','Source measures','Opportunity','Proposed direction','Original links','Saved','My notes','Question to explore','Concept name','Time estimate (Fixed Your Itch)','Capital estimate (Fixed Your Itch)','Archive submissions and deadlines','Date added','Vaultex potential /100',...potential.weights.map(([n,w])=>n+' /'+w),'First experiment','Assessment','Prototype estimate','Target customers','Revenue model','Industry reference','Comparison'],...dataset.map(r=>[cats[r.c],r.title,r.desc,r.src.map(k=>sources[k][0]).join(' / '),r.india?'India':'Other / global',r.ref,r.org,r.refs?.join(', '),r.tags?.join(', '),r.kind,r.rate,r.metrics?.map(([k,v,m])=>k+' '+v+'/'+m).join(' | '),r.topic,r.concept,[...r.src.map(k=>k==='rz'?sources.rz[1]:r.link||sources[k][1]),r.git].filter(Boolean).join(' '),saved.has(r.id)?'Yes':'No',notes[r.id],questions[r.c],r.brief?.[0],r.brief?.[1],r.brief?.[2],r.archive?.map(x=>x.filter(Boolean).join(' / ')).join(' | '),r.added,points(r),...scores.get(r.id).parts.map(d=>d.value),r.trial,scores.get(r.id).reviewed?'Editorial':'Automated',rankingProfiles[r.id]?.cost,rankingProfiles[r.id]?.buyer,rankingProfiles[r.id]?.revenue,rankingProfiles[r.id]?.evidence?.[1],rankingProfiles[r.id]?.competitor?.[1]])];
 return '\uFEFF'+data.map(r=>r.map(csvCell).join(',')).join('\r\n')
 }
 function download(){
@@ -185,6 +186,9 @@ let dataset=tab==='sources'?rows:items;let file=new Blob([exportCSV(dataset)],{t
 document.addEventListener('click',e=>{
 const el=e.target.closest('button,[data-open]');if(!el)return;
 const d=el.dataset;
+if(d.scope&&Object.hasOwn(rankScopes,d.scope)){
+  rankScope=d.scope;drawRankings();$('[data-scope="'+rankScope+'"]').focus({preventScroll:true});return
+}
 if(d.save)return toggle(d.save,el);
 if('close' in d)return modal.close();
 if('reset' in d)return clear(d.reset);
@@ -205,13 +209,13 @@ $('#catSel').onchange=e=>{cat=e.target.value;page=1;render()};
 [sort,region,src].forEach(el=>el.onchange=()=>{page=1;render()});
 search.oninput=()=>{page=1;render()};
 ['grid','list'].forEach(v=>$('#'+v).onclick=()=>{view=v;persist('view',v);page=1;render()});
-document.addEventListener('keydown',e=>{if(modal.open||tab==='sources'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}if(e.key==='Escape'&&document.activeElement===search){clear('query');search.blur()}});
+document.addEventListener('keydown',e=>{if(modal.open||tab==='sources'||tab==='rankings'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}if(e.key==='Escape'&&document.activeElement===search){clear('query');search.blur()}});
 
 
 let feed=null,lastRead=0;
 const niceDate=(t,time=false)=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',...(time?{hour:'2-digit',minute:'2-digit'}:{timeZone:'UTC'})});
 const coverage={
-rz:'Featured questions on Razorpay and the shared Fixed Your Itch collection. All submissions are not publicly listed.',
+rz:'Featured questions on Razorpay and the shared Fixed Your Itch collection. Some submissions are private.',
 fx:'Public briefs from the Fixed Your Itch archive. Each overlapping Razorpay problem counts once.',
 pp:'Public cards and the visible text of locked previews. Match the entry number on the original page.',
 biz:'Published customer complaints. Several can point to one opportunity, so each distinct problem is kept.',
@@ -233,9 +237,9 @@ function sourceStatus(k){
   return '<small class="check '+s.state+'">'+esc(label)+(suffix?' · '+esc(suffix):'')+'</small>'
 }
 function checkSummary(){
-  if(!feed)return 'Daily checks at 07:47 IST. Showing the original collection while the latest data is unavailable.';
+  if(!feed)return 'Daily checks scheduled for 07:47 IST. Showing the original collection while the latest data is unavailable.';
   const states=Object.values(feed.status),unavailable=states.filter(s=>s.state==='failed').length;
-  return 'Last check '+niceDate(feed.checked,true)+' · '+states.reduce((n,s)=>n+s.added,0)+' added'+(unavailable?' · '+unavailable+' unavailable':'')+'. Daily checks at 07:47 IST.'
+  return 'Last check '+niceDate(feed.checked,true)+' · '+states.reduce((n,s)=>n+s.added,0)+' added'+(unavailable?' · '+unavailable+' unavailable':'')+'. Daily checks scheduled for 07:47 IST.'
 }
 function validRow(r){
   if(!r||!/^d[a-f0-9]{24}$/.test(r.id)||!Array.isArray(r.src)||!r.src.length||

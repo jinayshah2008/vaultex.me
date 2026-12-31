@@ -70,7 +70,7 @@ test('every project has attribution, a trial and a unique, stable bookmark key',
   }
   const scores=rows.map(potential)
   for(const {total,parts} of scores) {
-    assert.ok(parts.length===4&&parts.every(p=>p.value>=0&&p.value<=25))
+    assert.ok(parts.length===6&&parts.every(p=>p.value>=0&&p.value<=p.max)&&parts.reduce((n,p)=>n+p.max,0)===100)
     assert.equal(total,parts.reduce((n,s)=>n+s.value,0))
   }
   assert.ok(scores.some(s=>s.total>80)&&scores.some(s=>s.total<=80))
@@ -121,12 +121,28 @@ test('mobile and desktop directory interactions', {skip:!process.env.GITHUB_ACTI
       assert.equal(await page.locator('.sphere').isVisible(),palette!=='atlas')
       await page.locator('#theme').click()
     }
+    await page.locator('[data-tab="rankings"]').click()
+    await page.locator('.finalist').first().waitFor()
+    assert.equal(await page.locator('.finalist').count(),3)
+    assert.equal(await page.locator('.bench button').count(),8)
+    assert.equal(await page.locator('.guide button').count(),7)
+    for(const width of [360,390,728,920,1366]){
+      await page.setViewportSize({width,height:860})
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'rankings overflow at '+width)
+    }
+    await page.locator('.bench [data-open="project-vision"]').click()
+    assert.equal(await page.locator('.estimate .meter').count(),6)
+    assert.ok((await page.locator('.case').innerText()).includes('8,000'))
+    await page.locator('.close').click()
+    await page.locator('[data-scope="all"]').click()
+    assert.equal(await page.locator('[data-scope="all"]').getAttribute('aria-pressed'),'true')
+    await page.locator('[data-tab="explore"]').click()
     await page.locator('#high').click()
     assert.equal(await page.locator('.card .potential:not(.strong)').count(),0)
     await page.locator('[data-field="mechanical"]').click()
     await page.locator('#q').fill('bearing')
     await page.locator('[data-open="project-wear"] h3 button').click()
-    assert.equal(await page.locator('.estimate .meter').count(),4)
+    assert.equal(await page.locator('.estimate .meter').count(),6)
     await page.locator('#notes').fill('Measure vibration')
     await page.locator('.dhead .book').click()
     await page.locator('.close').click()
@@ -153,4 +169,12 @@ test('program labels expand without losing bookmarks, and navigation is excluded
   assert.equal(project.topic,raw.title)
   assert.ok(project.desc.includes('clips'))
   assert.equal(innovation.expand({ ...raw,title:'New theme' }).title,'New theme')
+})
+
+
+test('reviewed scores and engineering comparison are transparent',()=>{
+  const projects=innovation.rows.filter(r=>potential(r).reviewed).map(r=>potential(r).total)
+  assert.deepEqual(projects.sort((a,b)=>b-a),[94,92,90,89,88,86,85,83])
+  assert.deepEqual(potential.weights.map(p=>p[1]),[25,25,20,15,10,5])
+  assert.equal(new Set(base.rows.map(r=>r.id)).size,base.rows.length)
 })
