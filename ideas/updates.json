@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-30T09:21:40.479Z",
+  "checked": "2026-12-31T03:37:03.183Z",
   "status": {
     "icat": {
       "state": "curated",
@@ -79,10 +79,10 @@
       "last": "2026-12-30T09:21:40.479Z"
     },
     "rd": {
-      "state": "failed",
-      "found": 0,
-      "added": 0,
-      "last": "2026-12-29T13:41:50.956Z"
+      "state": "partial",
+      "found": 25,
+      "added": 4,
+      "last": "2026-12-31T03:37:03.183Z"
     },
     "in": {
       "state": "ok",
@@ -104,6 +104,58 @@
     }
   },
   "rows": [
+    {
+      "id": "d23e506b8ffc22ad49fc09b1f",
+      "title": "Handling errands in India while living abroad",
+      "c": "P",
+      "src": [
+        "rd"
+      ],
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yjorcq/nris_what_small_onground_tasks_back_home_give_you/",
+      "ref": "r/SomebodyMakeThis",
+      "desc": "People living abroad need a trusted local contact in India who can complete small errands and confirm the results without an expensive trip.",
+      "india": true,
+      "added": "2026-12-31"
+    },
+    {
+      "id": "d79b0f714d058a8c0cc871e67",
+      "title": "A yogurt maker that also strains and chills",
+      "c": "A",
+      "src": [
+        "rd"
+      ],
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yjbfuj/would_a_fully_automatic_yogurt_maker_be_useful_or/",
+      "ref": "r/SomebodyMakeThis",
+      "desc": "Home yogurt makers have to coordinate several steps. A countertop appliance could handle straining and cooling overnight, with controls for texture and tang.",
+      "india": false,
+      "added": "2026-12-31"
+    },
+    {
+      "id": "db37c989ba2f1b4ac14b3af65",
+      "title": "Replay a game with knowledge of its ending",
+      "c": "C",
+      "src": [
+        "rd"
+      ],
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yiupq4/video_game_idea/",
+      "ref": "r/SomebodyMakeThis",
+      "desc": "A second playthrough could send the protagonist back to the beginning, letting the player change alliances, rescue other characters and see how the story unfolds.",
+      "india": false,
+      "added": "2026-12-31"
+    },
+    {
+      "id": "d30dc1fc1203a3d61dbed0eb0",
+      "title": "Finding people working through the same problem",
+      "c": "T",
+      "src": [
+        "rd"
+      ],
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yiic65/an_open_concept_for_an_aipowered_problemsolving/",
+      "ref": "r/SomebodyMakeThis",
+      "desc": "A guided workspace could help people break down a question, then compare approaches with others who choose to share their work.",
+      "india": false,
+      "added": "2026-12-31"
+    },
     {
       "id": "d7b085c34bce1784b51344c0d",
       "title": "ADAS Systems",
