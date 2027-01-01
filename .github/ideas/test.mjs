@@ -83,13 +83,13 @@ test('focus headings stay scoped, unique and distinct from hand-written projects
   assert.deepEqual(topics('sae','Upcoming competitions<a>BAJA SAEINDIA ( 19th Editions)</a><a>Student Design Challenge</a>').map(r=>r.title),['Student Design Challenge'])
   assert.deepEqual(topics('hy','<h4>Unexpected template</h4>'),[])
 })
-test('curated sources do not fetch and robots restrictions prevent page reads',async()=>{
+test('robots restrictions prevent page reads on dynamic and static sources',async()=>{
   const calls=[]
   const set=programs(async url=>{calls.push(url);return 'User-agent: *\nDisallow: /'})
-  for(const k of innovation.curated)assert.equal((await set[k]()).state,'curated')
-  assert.equal(calls.length,0)
+  await assert.rejects(set.icat(),/Robots policy/)
+  await assert.rejects(set.oin(),/No public challenge cards/)
   await assert.rejects(set.ms(),/Robots policy/)
-  assert.equal(calls.length,1)
+  assert.equal(calls.length,4)
 })
 
 test('mobile and desktop directory interactions', {skip:!process.env.GITHUB_ACTIONS,timeout:60000},async()=>{
@@ -177,4 +177,34 @@ test('reviewed scores and engineering comparison are transparent',()=>{
   assert.deepEqual(projects.sort((a,b)=>b-a),[94,92,90,89,88,86,85,83])
   assert.deepEqual(potential.weights.map(p=>p[1]),[25,25,20,15,10,5])
   assert.equal(new Set(base.rows.map(r=>r.id)).size,base.rows.length)
+})
+
+import {challengeCards,programmes} from './challenges.mjs'
+import {indexed} from './community.mjs'
+test('new project URLs, rewritten titles, partner links and repeat scans',()=>{
+  const id='123456789012345678901234'
+  const icat=challengeCards('icat',[['/project/pack/'+id,'Motor cooling for loaded vehicles\nVIEW MORE'],['https://invalid.example/project/foo/'+id,'Irrelevant']])
+  const sg=challengeCards('oin',[['/en/page/solar-heat-en','Developing Solar Heat Storage'],['/en/login','Login']])
+  const programmesList=programmes('<a href="/web/redirect_legacy/en/challenges%2Fsoic-6th-edition"><span>Industry Challenge</span></a>')
+  assert.equal(icat.length,1)
+  assert.equal(sg.length,1)
+  assert.equal(programmesList.length,1)
+  const first=catalog()
+  const rows=[first.add('icat',icat[0]),first.add('oin',sg[0]),first.add('oin',programmesList[0])]
+  assert.ok(rows.every(Boolean))
+  const second=catalog(rows)
+  assert.ok(!second.add('icat',{...icat[0],title:'Updated motor brief',link:source('icat')+'/new'}))
+  assert.ok(!second.add('oin',{...sg[0],native:'other',title:'A different title'}))
+  assert.ok(!second.add('oin',{...sg[0],link:'https://sustainability.innovation-challenge.sg/en/login',native:'bad',title:'A different title'}))
+})
+test('community batches reject stale data, duplicates and external links',()=>{
+  const checked=new Date().toISOString()
+  const post={link:source('rd')+'comments/test99/any_slug/',title:'Dining room table adapted to many heights',desc:'Multiple heights at a single table'}
+  const batch={checked,posts:[post,post,{...post,link:'https://example.com/'}]}
+  const {items}=indexed(batch)
+  assert.equal(items.length,1)
+  assert.equal(indexed(batch,Date.now()+37*3600000),undefined)
+  const row=catalog().add('rd',items[0])
+  assert.ok(row)
+  assert.ok(!catalog([row]).add('rd',{...post,title:'Different title for the very same post'}))
 })

@@ -1,15 +1,17 @@
 // Shared by the browser and the daily catalogue validator.
 const Innovation = (() => {
   const sources = {
-    icat: ['ASPIRE – ICAT','https://aspire.icat.in/internship/company','Original project ideas inspired by ICAT’s suggested industry internship areas. No private projects are imported.'],
+    icat: ['ASPIRE – ICAT','https://aspire.icat.in/challenges','Public Grand Challenges, including closed briefs, alongside Vaultex project ideas inspired by ICAT.'],
     hy: ['Hyundai Innovation Challenge','https://hyundaiinnovationchallenge.com/','Project ideas based on 2026 themes and public focus headings. The 2026 application window has closed.'],
     ms: ['Maruti Suzuki Innovation','https://www.marutisuzukiinnovation.com/accelerator','Accelerator focus areas and past Mobility Challenge topics. These are starting points for prototypes.'],
-    oin: ['Open Innovation Network','https://www.enterprisesg.gov.sg/oin/innovation-challenges','Project ideas inspired by past Singapore challenges. The directory now links to the current Enterprise Singapore portal.'],
+    oin: ['Open Innovation Network','https://www.enterprisesg.gov.sg/oin/innovation-challenges','Enterprise Singapore’s public challenge hub and Sustainability Open Innovation Challenge directory, including past rounds. Coverage excludes private and unlisted programmes.'],
     ho: ['Honda Innovation Challenge','https://www.t-hub.co/honda-innovation-challenge-2-0','Ideas based on the Honda and T-Hub mobility themes for riders and drivers.'],
     sae: ['SAEINDIA','https://www.saeindia.org/mobility-faculty-students/','Design exercises inspired by student competitions. Check the organizer’s site for the rules of each edition.']
   }
   const group = ['si',...Object.keys(sources)]
-  const curated = ['icat','oin']
+  function partner(link){
+    return /^https:\/\/(?:sustainability\.innovation-challenge\.sg\/en\/page\/[\w-]+|open\.innovation-challenge\.sg\/web\/(?:redirect_legacy\/)?en\/challenges(?:%2F|\/)[\w-]+)\/?$/i.test(link)
+  }
   const rows = []
   // The topic is used to match a public heading to an existing project.
   function project(key,slug,c,topic,title,desc,trial,tags,link) {
@@ -161,6 +163,6 @@ const Innovation = (() => {
     const topic=row.title==='Artifical Intelligence'?'Artificial Intelligence':row.title
     return {...row,c,title,desc,topic,ref:'Vaultex idea · '+topic}
   }
-  return {sources,group,curated,rows,skipTopic,expand}
+  return {sources,group,partner,rows,skipTopic,expand}
 })()
 if (typeof module !== 'undefined') module.exports = Innovation

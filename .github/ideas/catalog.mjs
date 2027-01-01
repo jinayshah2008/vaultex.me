@@ -27,14 +27,14 @@ export function linkKey(link) {
   if(!link)return ''
   const u=new URL(link)
   const post=u.pathname.match(/^\/r\/SomebodyMakeThis\/comments\/([a-z0-9]+)/i)
-  if(post && u.hostname.endsWith('reddit.com'))return 'rd:'+post[1]
+  if(post && u.hostname.endsWith('reddit.com'))return 'rd:'+post[1].toLowerCase()
   return u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/+$/,'')+u.hash
 }
 export function validLink(k,link) {
   try {
     const u=new URL(link)
     return u.protocol==='https:' && !u.username && !u.password && !u.port &&
-      (u.hostname===new URL(source(k)).hostname || (k==='si' && link==='https://github.com/AL-PARITOSH/sih2025PS'))
+      (u.hostname===new URL(source(k)).hostname || (k==='oin'&&innovation.partner(link)) || (k==='si' && link==='https://github.com/AL-PARITOSH/sih2025PS'))
   } catch {return false}
 }
 const categories=[
@@ -58,11 +58,13 @@ const categories=[
 export const category=t=>categories.find(([,re])=>re.test(norm(t)))?.[0]||'P'
 export function catalog(previous=[],aliases=[]) {
   const ids=new Set(),links=new Set(),seen=new Set(aliases),index=new Map()
-  const uniqueLink=r=>r.src.some(k=>['yc','rd','ps','pain','fx'].includes(k)) && r.link && !r.src.some(k=>source(k)===r.link)
+  const uniqueLink=r=>r.src.some(k=>['yc','rd','ps','pain','fx','icat','oin'].includes(k)) && r.link && !r.src.some(k=>source(k)===r.link)
   function remember(r) {
     ids.add(r.id)
     if(uniqueLink(r))links.add(linkKey(r.link))
     for(const ref of r.refs||[])ids.add('si:'+ref)
+    const display=innovation.expand(r)
+    if(display.title!==r.title)fingerprints(display.title).forEach(s=>seen.add(s))
     fingerprints(r.title).forEach(s=>seen.add(s))
     const w=words(r.title)
     if(w.length>=6)for(const t of w) {
@@ -89,7 +91,8 @@ export function catalog(previous=[],aliases=[]) {
     const {title,link=source(k),ref='',native=norm(title),desc='',org='',c}=item
     if(!native || !title || !validLink(k,link) || title.length<6 || title.length>420 ||
       /(?:https?:\/\/|www\.|[<>]|\b(?:nsfw|porn|onlyfans|casino|escorts?|buy now|join my|sign up|affiliate|please upvote|telegram|free crypto)\b|\S+@\S+\.\S+|\b\d{10,}\b)/i.test(title))return
-    if(known(k,native,link)||fingerprints(title).some(s=>seen.has(s))||similar(title))return
+    const display=innovation.expand({src:[k],title,ref}).title
+    if(known(k,native,link)||[...new Set([title,display])].some(t=>fingerprints(t).some(s=>seen.has(s))||similar(t)))return
     const cat=c||category(title+' '+ref)
     const row={id:'d'+hash(k+':'+native),title,c:cat,src:k==='fx'?['rz','fx']:[k],link,ref:ref.slice(0,110),
       desc:desc && norm(desc)!==norm(title)?desc.slice(0,260):[org,ref,base.sources[k][0]].filter(Boolean).join(' · ').slice(0,260),

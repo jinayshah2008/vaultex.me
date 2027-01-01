@@ -222,16 +222,16 @@ biz:'Published customer complaints. Several can point to one opportunity, so eac
 ps:'Community requests and product ideas from the public post sitemap.',
 seed:'Only public examples are visible here. The rest of the problem library requires sign-in.',
 yc:'Requests for Startups from public YC batches. These describe investor interests.',
-rd:'Recent public requests from r/SomebodyMakeThis. Older posts and private discussions may be missing.',
+rd:'Public requests from r/SomebodyMakeThis. If Reddit limits the direct feed, search results supplement it and can lag behind new posts.',
 in:'Topics from the Startup India Idea Bank and its published booklet.',
 si:'Public hackathon challenges from two community archives. Repeated challenges and open themes share one entry.',
 pain:'Individual problems listed in the public sitemap. Category headings are excluded.'
 };
 function sourceStatus(k){
-  if(Innovation.curated.includes(k))return '<small class="check">Curated projects · manual review</small>';
+  
   const s=feed?.status?.[k];
   if(!s)return '<small class="check">Showing the original collection</small>';
-  const label={failed:'Unavailable',ok:'Checked',partial:'Limited coverage',empty:'No public listings'}[s.state];
+  const label=s.via==='index'?'Public index · '+niceDate(s.last):{curated:'Awaiting first daily check',failed:'Unavailable',ok:'Checked',partial:'Limited coverage',empty:'No public listings'}[s.state];
   const suffix=s.state==='failed'?(s.last?'Last read '+niceDate(s.last):'Retry on next check'):
     (s.added?s.added+' added':s.state==='empty'?'':'No new entries');
   return '<small class="check '+s.state+'">'+esc(label)+(suffix?' · '+esc(suffix):'')+'</small>'
@@ -248,6 +248,7 @@ function validRow(r){
   if(!Object.keys(r).every(x=>['id','title','desc','c','src','link','india','ref','refs','org','added'].includes(x)))return false;
   const u=new URL(r.link);
   return !u.username&&!u.password&&(r.src.some(k=>new URL(sources[k][1]).origin===u.origin)||
+    (r.src.includes('oin')&&Innovation.partner(r.link))||
     (r.src.includes('si')&&r.link==='https://github.com/AL-PARITOSH/sih2025PS'))
 }
 function useFeed(data){

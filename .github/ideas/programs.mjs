@@ -1,4 +1,5 @@
 import innovation from '../../ideas/innovation.js'
+import {rendered,directory,hub,programmes} from './challenges.mjs'
 import {clean,unique} from './parse.mjs'
 import {source,norm} from './catalog.mjs'
 
@@ -38,11 +39,10 @@ export function topics(k,html) {
   }
   return unique(labels).slice(0,30)
 }
-async function collect(k,get){
-  const url=source(k)
+async function allowed(url,get){
   // Skip the page if this host objects to crawling, or its policy cannot be read.
   let robots
-  try{robots=await get(new URL('/robots.txt',url).href)}
+  try{robots=await get(new URL(url===hub?'/robots.txt?locale=en':'/robots.txt',url).href)}
   catch(e){if(e.message!=='HTTP 404')throw e}
   if(robots){
     let relevant=false,hasRule=false
@@ -57,10 +57,30 @@ async function collect(k,get){
         throw Error('Robots policy')
     }
   }
+}
+
+async function collect(k,get){
+  const url=source(k)
+  if(k==='oin'){
+    const results=await Promise.allSettled([
+      allowed(directory,get).then(()=>rendered(k,directory)),
+      allowed(hub,get).then(async()=>programmes(await get(hub)))
+    ])
+    for(const r of results)if(r.reason)console.warn('Enterprise Singapore',r.reason.message.slice(0,110))
+    const items=unique(results.flatMap(r=>r.value||[]))
+    if(!items.length)throw Error('No public challenge cards')
+    return {items,state:'partial'}
+  }
+  await allowed(url,get)
+  if(k==='icat'){
+    const items=await rendered(k,url)
+    if(!items.length)throw Error('No public ASPIRE cards')
+    return {items,state:'partial'}
+  }
   const html=await get(url)
   const items=topics(k,html)
   if(!items.length)throw Error('No new or recognizable topic headings')
   return {items,state:'partial'}
 }
 export const programs= get=>Object.fromEntries(Object.keys(innovation.sources).map(k=>[k,
-  innovation.curated.includes(k)?async()=>({items:[],state:'curated'}):()=>collect(k,get)]))
+  ()=>collect(k,get)]))

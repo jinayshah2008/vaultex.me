@@ -1,3 +1,4 @@
+import { supplement } from './community.mjs'
 import { programs } from './programs.mjs'
 import * as p from './parse.mjs'
 import { source,base,validLink } from './catalog.mjs'
@@ -5,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
 
 const roots=new Set([...Object.keys(base.sources).map(k=>new URL(source(k)).hostname),
-  'bookface-static.ycombinator.com','raw.githubusercontent.com'])
+  'sustainability.innovation-challenge.sg','open.innovation-challenge.sg','bookface-static.ycombinator.com','raw.githubusercontent.com'])
 async function get(url,binary=false) {
   const parsed=new URL(url)
   if(!roots.has(parsed.hostname)||parsed.protocol!=='https:'||parsed.username||parsed.password||parsed.port)
@@ -124,17 +125,20 @@ async function india() {
   return result(items,partial)
 }
 async function reddit() {
+  const fallback=supplement()
   for(const suffix of ['new/.rss?limit=100','.rss','new.json?limit=100','new/']) {
     try {
       const text=await get(source('rd')+suffix)
-      return result(suffix.includes('.json')?p.redditIndex(text):p.reddit(text),true)
+      const direct=suffix.includes('.json')?p.redditIndex(text):p.reddit(text)
+      if(direct.length)return result(p.unique([...direct,...fallback?.items||[]]),true)
     }catch(e) {
       console.log('Public community listing',suffix,e.message.slice(0,70))
       if(e.message.includes('429'))break
       await delay(1250)
     }
   }
-  throw Error('No public Reddit results')
+  if(fallback)return fallback
+  throw Error('No fresh public Reddit results')
 }
 async function si() {
   const feeds=await Promise.allSettled([

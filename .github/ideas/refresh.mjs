@@ -17,8 +17,8 @@ for(const [i,[k]] of sources.entries()) {
     const row=add(k,item,checked.slice(0,10))
     if(row)rows.push(row)
   }
-  const state=value?.state||'failed',last=state==='curated'?undefined:state==='failed'?previous.status[k]?.last:checked
-  status[k]={state,found:items.length,added:rows.length-before,...last&&{last}}
+  const state=value?.state||'failed',last=state==='failed'?previous.status[k]?.last:value.last||checked
+  status[k]={state,found:items.length,added:rows.length-before,...last&&{last},...value?.via==='index'&&{via:'index'}}
   const error=reason?.message?.replace(/[^\w .:-]/g,'').slice(0,100)||''
   console.log(k,state,items.length,'seen,',rows.length-before,'new',error)
 }
