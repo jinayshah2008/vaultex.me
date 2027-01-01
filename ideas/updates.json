@@ -1,83 +1,84 @@
 {
   "version": 1,
-  "checked": "2027-01-01T06:45:46.954Z",
+  "checked": "2027-01-01T06:49:21.238Z",
   "status": {
     "icat": {
       "state": "partial",
       "found": 13,
-      "added": 13,
-      "last": "2027-01-01T06:45:46.954Z"
+      "added": 0,
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "hy": {
       "state": "partial",
       "found": 10,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "ms": {
       "state": "partial",
       "found": 19,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "oin": {
-      "state": "failed",
-      "found": 0,
-      "added": 0
+      "state": "partial",
+      "found": 4,
+      "added": 4,
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "ho": {
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "sae": {
       "state": "partial",
       "found": 12,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "fx": {
       "state": "ok",
       "found": 143,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "rz": {
       "state": "partial",
       "found": 20,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "pp": {
       "state": "ok",
       "found": 81,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "biz": {
       "state": "ok",
       "found": 12,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "ps": {
       "state": "ok",
       "found": 14,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "seed": {
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "yc": {
       "state": "ok",
       "found": 107,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "rd": {
       "state": "partial",
@@ -90,22 +91,74 @@
       "state": "ok",
       "found": 23,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "si": {
       "state": "ok",
       "found": 580,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     },
     "pain": {
       "state": "empty",
       "found": 0,
       "added": 0,
-      "last": "2027-01-01T06:45:46.954Z"
+      "last": "2027-01-01T06:49:21.238Z"
     }
   },
   "rows": [
+    {
+      "id": "d9e8c3e88538ed5926127a248",
+      "title": "Sustainability Open Innovation Challenge 6th Edition",
+      "c": "P",
+      "src": [
+        "oin"
+      ],
+      "link": "https://open.innovation-challenge.sg/web/redirect_legacy/en/challenges%2Fsoic-6th-edition",
+      "ref": "Enterprise Singapore · Programme",
+      "desc": "Explore the programme’s industry briefs and check the original deadlines.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d826beaaba62b4b583fab8180",
+      "title": "AI Open Innovation Challenge",
+      "c": "T",
+      "src": [
+        "oin"
+      ],
+      "link": "https://open.innovation-challenge.sg/web/redirect_legacy/en/challenges%2Faioic-2024",
+      "ref": "Enterprise Singapore · Programme",
+      "desc": "Explore the programme’s industry briefs and check the original deadlines.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d43167f12124f35ec64589880",
+      "title": "Nordic Open Innovation Challenge 2024",
+      "c": "P",
+      "src": [
+        "oin"
+      ],
+      "link": "https://open.innovation-challenge.sg/web/redirect_legacy/en/challenges%2Fnoic-2024",
+      "ref": "Enterprise Singapore · Programme",
+      "desc": "Explore the programme’s industry briefs and check the original deadlines.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d9a307019b1f254b8bfa49080",
+      "title": "Retail Maverick Challenge 2025",
+      "c": "R",
+      "src": [
+        "oin"
+      ],
+      "link": "https://open.innovation-challenge.sg/web/redirect_legacy/en/challenges%2Frmc-2025",
+      "ref": "Enterprise Singapore · Programme",
+      "desc": "Explore the programme’s industry briefs and check the original deadlines.",
+      "india": false,
+      "added": "2027-01-01"
+    },
     {
       "id": "dc995588fd0ef04d3984c0e99",
       "title": "Roadside remote sensing equipment",
