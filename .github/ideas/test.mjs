@@ -208,3 +208,11 @@ test('community batches reject stale data, duplicates and external links',()=>{
   assert.ok(row)
   assert.ok(!catalog([row]).add('rd',{...post,title:'Different title for the very same post'}))
 })
+
+test('the Singapore hub accepts public challenges and excludes private routes',async()=>{
+  const set=programs(async url=>{
+    if(url.includes('robots.txt'))return url.includes('sustainability.')?'User-agent: *\nDisallow: /':'User-agent: *\nDisallow: /*sign_up?\nDisallow: */platform_page_preview/*'
+    return '<a href="/web/redirect_legacy/en/challenges%2Fsoic-6th-edition">Sustainability Open Innovation Challenge</a>'
+  })
+  assert.equal((await set.oin()).items.length,1)
+})

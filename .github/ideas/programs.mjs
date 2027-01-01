@@ -53,8 +53,11 @@ async function allowed(url,get){
         hasRule=false
         relevant ||= value==='*'||!!value&&'vaultexideas'.startsWith(value)
       }else if(field==='allow'||field==='disallow')hasRule=true
-      if(relevant&&field==='disallow'&&value&&new URL(url).pathname.startsWith(value.split(/[*$]/)[0]))
-        throw Error('Robots policy')
+      if(relevant&&field==='disallow'&&value){
+        const literal=value.replace(/\$$/,'').split('*').map(s=>s.replace(/[.+?^$(){}|[\]\\]/g,'\\$&'))
+        const rule=new RegExp('^'+literal.join('.*')+(value.endsWith('$')?'$':''))
+        if(rule.test(new URL(url).pathname))throw Error('Robots policy')
+      }
     }
   }
 }

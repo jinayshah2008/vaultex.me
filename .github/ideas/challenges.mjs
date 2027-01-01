@@ -55,16 +55,25 @@ export async function rendered(k,url) {
   const {chromium}=await import('playwright-core')
   const browser=await chromium.launch({channel:'chrome',headless:true})
   try {
-    const page=await browser.newPage({serviceWorkers:'block'})
+    const page=await browser.newPage({serviceWorkers:'block',viewport:{width:1320,height:1200}})
+    page.on('response',response=>{
+      if(response.status()>=400&&new URL(response.url()).origin===new URL(url).origin)
+        console.warn(k,'public response',response.status(),response.request().resourceType())
+    })
     await page.route('**/*',route=>{
       const req=route.request(), u=new URL(req.url())
-      if(u.protocol!=='https:'||!['script','document','xhr','stylesheet','fetch'].includes(req.resourceType())||
+      if(u.protocol!=='https:'||['media','websocket','eventsource'].includes(req.resourceType())||
          (req.isNavigationRequest()&&u.origin!==new URL(url).origin))return route.abort()
       return route.continue()
     })
-    const selector=k==='icat'?'a[href*="/project/"]':'main a[href*="/en/page/"] h4'
+    const selector=k==='icat'?'a[href*="/project/"]':'a[href*="/en/page/"] h4'
     await page.goto(url,{waitUntil:'domcontentloaded',timeout:40000})
-    await page.locator(selector).first().waitFor({state:'attached',timeout:40000})
+    try{
+      await page.locator(selector).first().waitFor({state:'attached',timeout:40000})
+    }catch{
+      console.warn(k,'directory',await page.title(),(await page.locator('body').innerText()).slice(0,190))
+      throw Error('Directory did not render')
+    }
     const links=[]
     for(let i=0;i<12;i++){
       const batch=await page.locator(selector).evaluateAll(els=>els.map(e=>[e.closest('a').href,e.innerText.trim()]))
