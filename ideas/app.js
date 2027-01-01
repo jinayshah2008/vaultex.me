@@ -5,13 +5,15 @@ Object.assign(sources,Innovation.sources);
 rows.push(...Innovation.rows);
 const scores=new Map(rows.map(r=>[r.id,potential(r)]));
 const points=r=>scores.get(r.id).total;
-const high=$('#high');
+const high=$('#high'),latest=$('#latest');
+const originalCount=rows.length;
+let lastAdded='',latestOnly=false;
 let field='';
 function topicsFor(r){
   const text=[r.title,...r.tags||[],r.topic,r.src.some(k=>['ms','hy','ho','icat'].includes(k))?'automotive':''].join(' ');
   return [
-    /\b(auto(motive|mobile)?|vehicles?|cars?|evs?|scooters?|motors?|buses|two.wheelers?|trucks?|trucking|chargers?|driv(ing|er|ers)|tyres?)\b/i.test(text)?'automotive':'',
-    /\b(mechanical|machinery|motors?|bearings?|pumping|manufactur\w*|tooling|railway (track|components?)|suspension|gears?|engines?|fixtures?|tractors?)\b/i.test(text)?'mechanical':''
+    /\b(auto(motive|mobile)?|vehicles?|cars?|evs?|scooters?|motors?|buses|rickshaws?|two.wheelers?|trucks?|trucking|chargers?|driv(ing|er|ers)|tyres?)\b/i.test(text)?'automotive':'',
+    /\b(mechanical|machinery|motors?|bearings?|gearboxes|gearbox|actuators?|pumps?|pumping|manufactur\w*|tooling|railway (track|components?)|suspension|gears?|engines?|fixtures?|tractors?)\b/i.test(text)?'mechanical':''
   ].filter(Boolean)
 }
 const sixKeys=['pain','biz','pp','ps','seed','yc'];
@@ -107,11 +109,14 @@ if(tab==='sources')return;
 if(tab==='rankings')return drawRankings();
 const words=norm(search.value).split(' ').filter(Boolean);
 const highOnly=high.getAttribute('aria-pressed')==='true';
+latest.hidden=tab!=='explore'||!lastAdded;
+latest.setAttribute('aria-pressed',String(latestOnly));
 $$('[data-field]').forEach(b=>b.setAttribute('aria-pressed',String(field===b.dataset.field)));
-let base=rows.filter(r=>(!highOnly||points(r)>80)&&(!field||topicsFor(r).includes(field))&&(tab!=='saved'||saved.has(r.id))&&(!src.value||(src.value==='seven'?r.src.some(k=>Innovation.group.includes(k)):src.value==='six'?r.src.some(k=>sixKeys.includes(k)):r.src.includes(src.value)))&&(!region.value||Boolean(r.india)===(region.value==='in'))&&words.every(w=>index.get(r.id).includes(w)||norm(notes[r.id]||'').includes(w)));
+let base=rows.filter(r=>(!latestOnly||!lastAdded||r.added===lastAdded)&&(!highOnly||points(r)>80)&&(!field||topicsFor(r).includes(field))&&(tab!=='saved'||saved.has(r.id))&&(!src.value||(src.value==='seven'?r.src.some(k=>Innovation.group.includes(k)):src.value==='six'?r.src.some(k=>sixKeys.includes(k)):r.src.includes(src.value)))&&(!region.value||Boolean(r.india)===(region.value==='in'))&&words.every(w=>index.get(r.id).includes(w)||norm(notes[r.id]||'').includes(w)));
 let counts={};for(const r of base)counts[r.c]=(counts[r.c]||0)+1;
 items=base.filter(r=>!cat||cat===r.c);
 if(!sort.value)items.sort(compareIdeas);
+if(sort.value==='new')items.sort((a,b)=>(b.added||'').localeCompare(a.added||''));
 if(sort.value==='az')items.sort((a,b)=>a.title.localeCompare(b.title));
 if(sort.value==='cat')items.sort((a,b)=>cats[a.c].localeCompare(cats[b.c])||a.title.localeCompare(b.title));
 if(sort.value==='source')items.sort((a,b)=>sources[a.src[0]][0].localeCompare(sources[b.src[0]][0])||a.title.localeCompare(b.title));
@@ -124,7 +129,7 @@ $('#total').textContent=items.length;
 $('#erase').hidden=!search.value;$('kbd').hidden=!!search.value;
 $('#export').disabled=$('#lucky').disabled=!items.length;
 $('#grid').setAttribute('aria-pressed',view==='grid');$('#list').setAttribute('aria-pressed',view==='list');
-const chips=[['high',highOnly&&'81+'],['field',field],['query',search.value],['source',src.value&&filterLabels[src.value]],['region',region.value&&region.selectedOptions[0].text],['cat',cats[cat]]].filter(x=>x[1]);
+const chips=[['latest',latestOnly&&lastAdded&&'Added '+niceDate(lastAdded)],['high',highOnly&&'81+'],['field',field],['query',search.value],['source',src.value&&filterLabels[src.value]],['region',region.value&&region.selectedOptions[0].text],['cat',cats[cat]]].filter(x=>x[1]);
 $('#filters').innerHTML=chips.length?chips.map(([k,l])=>'<button data-reset="'+k+'">'+esc(l.slice(0,50))+icon('close',14)+'</button>').join('')+'<button class="textlink" data-reset="all">Clear all</button>':'';
 rowsPer=view==='grid'?18:30;
 const n=Math.ceil(items.length/rowsPer);page=Math.min(page,n||1);
@@ -143,7 +148,7 @@ function external(url,t){return '<a target="_blank" rel="noopener noreferrer" hr
 function route(){
 tab=['#sources','#saved','#rankings'].includes(location.hash)?location.hash.slice(1):'explore';
 $$('nav a').forEach(a=>{a.classList.toggle('active',a.dataset.tab===tab);if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-showHeading();clear();window.scrollTo(0,0)
+showHeading();clear('all',location.hash==='#latest');window.scrollTo(0,0)
 }
 function showHeading(){
 let sourcepage=tab==='sources';
@@ -152,7 +157,12 @@ $('#headline').innerHTML=({explore:'Problems worth <br><em>solving</em>',ranking
 $('#sub').innerHTML=({explore:'<strong>'+rows.length+' ideas</strong> <b>·</b> '+Object.keys(cats).length+' categories <b>·</b> <a href="#sources">'+Object.keys(sources).length+' sources</a>',saved:'Your bookmarks and notes stay in this browser. Export a copy to keep them.',rankings:'Compare automotive and mechanical ideas together, or rank the whole directory. Scores are estimates out of 100.',sources:esc(checkSummary())})[tab];
 if(sourcepage)$('#sources').innerHTML='<div class="info"><div><h2>Seven innovation sites</h2><p>Browse industry challenges, design competitions and project ideas. Check the original page for current dates.</p></div><button data-source="seven" class="btn main">Browse innovation</button></div><div class="info"><div><h2>Six startup sites</h2><p>Browse '+sixCount+' entries from PainMap, Biz Ideas, The Pain Points Project, Problem Sight, SeedAngels and Y Combinator.</p></div><button data-source="six" class="btn main">View all '+sixCount+'</button><small>Only public listings are included. If a site is unavailable, its previous entries stay here. Counts can overlap across sources.</small></div>'+Object.entries(sources).map(([k,[name,url,desc]])=>'<article class="sourcebox"><div class="srctop"><h2>'+mark(k)+esc(name)+'</h2><span class="count">'+countSource(k)+'</span></div>'+sourceStatus(k)+'<p>'+esc(coverage[k]||desc)+'</p><div class="bottom">'+(countSource(k)?'<button class="textlink" data-source="'+k+'">View problems</button>':'')+external(url,'Original site')+'</div></article>').join('');
 }
-function clear(k='all'){if(k==='all'||k==='high')high.setAttribute('aria-pressed','false');if(k==='all'||k==='field')field='';if(k==='all'||k==='cat')cat='';if(k==='all'||k==='query')search.value='';if(k==='all'||k==='source')src.value='';if(k==='all'||k==='region')region.value='';if(k==='all')sort.value='';page=1;render()}
+function clear(k='all',keepLatest=false){
+if(k==='latest'||k==='all'){
+  latestOnly=keepLatest;
+  if(!keepLatest&&location.hash==='#latest')history.replaceState(null,'','#explore');
+}
+if(k==='all'||k==='high')high.setAttribute('aria-pressed','false');if(k==='all'||k==='field')field='';if(k==='all'||k==='cat')cat='';if(k==='all'||k==='query')search.value='';if(k==='all'||k==='source')src.value='';if(k==='all'||k==='region')region.value='';if(k==='all')sort.value='';page=1;render()}
 function related(r){
 let tokens=t=>norm(t).split(' ').filter(v=>v.length>3&&!/^(about|from|with|this|their|what|have|need|when|using|that|into|across|more|online|other|people|find|where|through|making|they|before|between|after|time|could|without|over|still|each)$/.test(v));
 let kws=new Set(tokens(r.title+' '+r.desc));let score=x=>Number(r.c===x.c)*5+Number(r.topic&&x.topic===r.topic||false)*10+tokens(x.title).filter(s=>kws.has(s)).length*3+tokens(x.desc).filter(s=>kws.has(s)).length;
@@ -199,6 +209,11 @@ if(el.closest('[data-open]'))openProblem(el.closest('[data-open]').dataset.open)
 });
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 modal.onclose=()=>{if(search.value)render();currentId=''};
+latest.onclick=()=>{
+  latestOnly=!latestOnly;
+  history.replaceState(null,'',latestOnly?'#latest':'#explore');
+  page=1;render()
+};
 high.onclick=()=>{high.setAttribute('aria-pressed',String(high.getAttribute('aria-pressed')!=='true'));page=1;render()};
 $$('[data-field]').forEach(b=>b.onclick=()=>{field=field===b.dataset.field?'':b.dataset.field;page=1;render()});
 $('#lucky').onclick=()=>{if(items.length)openProblem(items[Math.floor(Math.random()*items.length)].id)};
@@ -255,9 +270,18 @@ function useFeed(data){
     !Array.isArray(data.rows)||!data.rows.every(validRow)||!Object.keys(sources).every(k=>{
       const s=data.status?.[k];if(!s&&Object.hasOwn(Innovation.sources,k))return true;return s&&['ok','partial','failed','empty','curated'].includes(s.state)&&Number.isSafeInteger(s.added)
     }))return;
+  // Never replace an intact browser archive with a newer but truncated feed.
+  const ids=new Set(data.rows.map(r=>r.id));
+  if(ids.size!==data.rows.length||feed?.rows.some(r=>!ids.has(r.id)))return;
+  const publicRows=data.rows.filter(r=>!Innovation.skipTopic(r.src[0],r.title));
+  if(data.total!==undefined&&data.total!==originalCount+publicRows.length)return;
   const seen=new Set(cache.keys()),newRows=[];
   for(const r of data.rows)if(!seen.has(r.id)&&(!Innovation.skipTopic(r.src[0],r.title)||saved.has(r.id)||notes[r.id])){seen.add(r.id);newRows.push(Innovation.expand(r))}
   feed=data;
+  lastAdded=publicRows.reduce((day,r)=>r.added>day?r.added:day,'');
+  const count=publicRows.filter(r=>r.added===lastAdded).length;
+  latest.textContent='Latest additions · '+count;
+  latest.title=lastAdded?'Problems added on '+niceDate(lastAdded):'';
   for(const r of newRows){scores.set(r.id,potential(r));cache.set(r.id,r);index.set(r.id,searchable(r))}
   rows.unshift(...newRows);
   sixCount=rows.filter(r=>r.src.some(k=>sixKeys.includes(k))).length;

@@ -108,6 +108,30 @@ test('mobile and desktop directory interactions', {skip:!process.env.GITHUB_ACTI
     })
     await page.goto('https://atlas.test/ideas/index.html')
     await page.locator('.card').first().waitFor()
+    const archive=published(previousFeed().rows)
+    const newest=archive.map(r=>r.added||'').sort().at(-1)
+    const latestRows=archive.filter(r=>r.added===newest)
+    await page.locator('#latest').waitFor({state:'visible'})
+    assert.equal(await page.locator('#total').textContent(),String(archive.length))
+    await page.locator('#latest').click()
+    assert.equal(await page.locator('#total').textContent(),String(latestRows.length))
+    assert.ok(page.url().endsWith('#latest'))
+    await page.reload()
+    await page.locator('#latest').waitFor({state:'visible'})
+    assert.equal(await page.locator('#total').textContent(),String(latestRows.length))
+    const type=latestRows[0].c
+    await page.locator('#cats [data-cat="'+type+'"]').click()
+    assert.equal(await page.locator('#total').textContent(),String(latestRows.filter(r=>r.c===type).length))
+    await page.locator('[data-reset="all"]').click()
+    assert.equal(await page.locator('#total').textContent(),String(archive.length))
+    assert.ok(page.url().endsWith('#explore'))
+    // A later but incomplete network response cannot evict the saved catalogue.
+    await page.route('**/updates.json',route=>route.fulfill({json:{...previousFeed(),checked:'2099-01-01T12:00:00.000Z',rows:[]}}))
+    await page.reload()
+    await page.locator('#latest').waitFor({state:'visible'})
+    assert.equal(await page.locator('#total').textContent(),String(archive.length))
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('atlas-1-daily')).rows.length),previousFeed().rows.length)
+    await page.unroute('**/updates.json')
     for(const width of [390,1366]){
       await page.setViewportSize({width,height:860})
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
@@ -230,4 +254,54 @@ test('public Singapore supplement has scoped links and stable identifiers',()=>{
   const c=catalog()
   assert.ok(c.add('oin',rows[0]))
   assert.ok(!c.add('oin',challengeCards('oin',[[link,'Other public label for testing batteries']])[0]))
+})
+
+import {refresh} from './merge.mjs'
+import {category,keys,published} from './catalog.mjs'
+test('ten new ideas add exactly ten to the public archive, including after a restart',async()=>{
+  const start=previousFeed()
+  const old=published(start.rows)
+  const samples=[
+    ['M','Long queues at electric scooter charging stops'],
+    ['D','Mechanical gearbox wear in workshop presses'],
+    ['H','Coordinating patient visits at remote clinics'],
+    ['N','Reducing water loss in hillside reservoirs'],
+    ['T','Code search for offline developer teams'],
+    ['A','Irrigation alerts for harvest plots'],
+    ['E','Classroom scheduling for evening students'],
+    ['F','Matching invoice credits with late payments'],
+    ['G','Municipal permits are hard to track'],
+    ['L','Apartment handover records for new tenants']
+  ]
+  // Unique test labels stay outside production. Replay the same payload,
+  // including cross-source copies and a duplicate from the original archive.
+  const additions=samples.map(([c,title],i)=>({title:'Fixture '+i+' '+title,ref:'Idea Bank'}))
+  const readers=Object.fromEntries(keys.map(k=>[k,async()=>({state:'empty',items:[]})]))
+  readers.in=async()=>({state:'ok',items:[...additions,...additions,{title:old[0].title}]})
+  readers.biz=async()=>({state:'partial',items:[additions[4]]})
+  readers.ps=async()=>{throw Error('Offline')}
+  const first=await refresh(start,readers)
+  const all=published(first.rows)
+  assert.equal(all.length,old.length+10)
+  assert.equal(first.total,all.length)
+  assert.equal(first.status.ps.state,'failed')
+  assert.deepEqual(first.rows.slice(10),start.rows)
+  for(const [i,{title}] of additions.entries())assert.equal(all.find(r=>r.title===title)?.c,samples[i][0])
+  assert.equal(new Set(all.map(r=>r.id)).size,all.length)
+  const twice=await refresh(JSON.parse(JSON.stringify(first)),readers)
+  assert.deepEqual(twice.rows,first.rows)
+  const empty=await refresh(twice,{})
+  assert.equal(empty.total,all.length)
+  assert.deepEqual(empty.rows,first.rows)
+  console.log('Archive counts before, after ten, after replay, after outages:',old.length,first.total,twice.total,empty.total)
+  const damaged=structuredClone(twice)
+  damaged.rows.at(-1).title='Replacement'
+  assert.throws(()=>validate(damaged,first))
+  assert.throws(()=>validate({...twice,total:all.length-1},first))
+})
+test('source names cannot override the topic of an ambiguous title',()=>{
+  assert.equal(category('Shared keys','Idea Bank','Motor access for a workshop'),'D')
+  assert.equal(category('Stronger packaging for electronic devices','Idea Bank'),'D')
+  assert.equal(category('Route planner','Transport & logistics'),'M')
+  assert.equal(category('Student loan payments'),'F')
 })

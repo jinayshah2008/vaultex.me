@@ -37,25 +37,39 @@ export function validLink(k,link) {
       (u.hostname===new URL(source(k)).hostname || (k==='oin'&&innovation.partner(link)) || (k==='si' && link==='https://github.com/AL-PARITOSH/sih2025PS'))
   } catch {return false}
 }
+// Count the entries shown in Explore, excluding legacy navigation labels.
+export function published(rows){
+  return [...base.rows,...rows.filter(r=>!innovation.skipTopic(r.src[0],r.title)).map(innovation.expand)]
+}
+
 const categories=[
-  ['H',/caregiv|incontinen|therap|diagnos|pharm|patient|disease|clinic|medicin|medical|mental health|hospital|health|fitness|workout|doctor|disabil|aging|diabetes/],
-  ['F',/financ|loan|bill\b|taxes|invoice|credit|bank|mortgage|paymen|money|invest|insur|debt|budget|payout/],
+  ['H',/caregiv|incontinen|therap|diagnos|pharm|patient|disease|clinic|medicin|medical|mental health|hospital|health|fitness|workout|doctor|disabil|\bag(e?ing)\b|diabetes/],
+  ['F',/financ|loan|bill\b|taxes|invoice|credit|\bbank(?:ing|s)?\b|mortgage|paymen|money|invest|insur|debt|budget|payout/],
   ['S',/privacy|password|fraud|security|violence|cyber|scam|harass|safety|abuse/],
   ['A',/agricultur|farmer|food|crop|irrigat|livestock|dairy|fisher|harvest|whey|paneer|kitchen|cook/],
   ['E',/educat|school|teach|tutor|college|classroom|student|homework|university|curriculum/],
-  ['M',/transport|traffic|vehicle|park(ing)?\b|freight|logistic|train\b|driv|ambulance|railway|taxi|buses|transit|commut/],
+  ['M',/\b(?:transport\w*|traffic|vehicles?|parking|freight|logistics?|trains?|driving|drivers?|ambulances?|railways?|taxis?|buses|bus|transit|commut\w*|automotive|automobiles?|cars?|evs?|e bikes?|scooters?|rickshaws?|trucks?|fleets?|chargers?|cyclists?|bicycles?|mobility)\b/],
   ['V',/travel|flight|touris|hotel|vacation|tourist|airport/],
   ['N',/climate|energy|environment|pollut|emission|water|recycl|waste|solar|wildlife|biodivers|forest/],
-  ['L',/housing|real estate|landlord|rent(?:al|er)|tenant|household|apartmen|home repair|construct/],
+  ['L',/housing|real estate|landlord|\brent(?:al|er|s)?\b|tenant|household|apartmen|home repair|construct/],
   ['J',/career|hiring|recruit|resume|job|employment|interview|workplace|freelanc/],
   ['G',/government|public service|citizen|municipal|voting|election|civic|public sector|governance/],
-  ['R',/retail|shop|e commerce|grocer|marketplace|product review|merchan/],
+  ['R',/retail|\bshop|e commerce|grocer|marketplace|product review|merchan/],
   ['C',/music|cultur|movie|podcast|video|creator|comic|gaming|game\b|media|sport/],
-  ['D',/hardware|sensor|robot|manufactur|device|machine\b|chip|semiconductor|factory|drone|satellite/],
+  ['D',/hardware|sensor|robot|manufactur|device|machine\b|chip|semiconductor|factory|drone|satellite|mechanical|machinery|actuator|bearings?\b|gearbox|\bmotors?\b|\bpumps?\b|\bengines?\b|\btools? for assembly|\bappliances?\b/],
   ['T',/\b(ai|llm|api|data|code|cloud|saas|web|apps|url|file|pdf)\b|software|automat|digital|comput|open source|server|database|developer|debug|programming|browser/],
   ['B',/business|contract|client|startup|marketing|enterprise|customer|company|companies|supplier|commerce|seller|sales/]
 ]
-export const category=t=>categories.find(([,re])=>re.test(norm(t)))?.[0]||'P'
+const namedCategories=new Map(Object.entries(base.cats).map(([k,v])=>[norm(v),k]))
+function infer(text){
+  const topic=norm(text)
+  return namedCategories.get(topic)||categories.find(([,re])=>re.test(topic))?.[0]
+}
+export function category(title,ref='',description=''){
+  // Publisher and programme names such as "Idea Bank" are not subject labels.
+  const subject=/^(?:idea bank|public |r\/|enterprise singapore|startup request|customer pain point|community post|aspire |vaultex )/i.test(ref)?'':ref
+  return infer(title)||infer(subject)||infer(description)||'P'
+}
 export function catalog(previous=[],aliases=[]) {
   const ids=new Set(),links=new Set(),seen=new Set(aliases),index=new Map()
   const uniqueLink=r=>r.src.some(k=>['yc','rd','ps','pain','fx','icat','oin'].includes(k)) && r.link && !r.src.some(k=>source(k)===r.link)
@@ -88,12 +102,16 @@ export function catalog(previous=[],aliases=[]) {
     (k==='pp'&&ids.has('pp'+native)) || (k==='in'&&ids.has('in'+native)) ||
     (k==='si'&&ids.has('si:'+native)) || (link&&links.has(linkKey(link)))
   function add(k,item,day) {
+    if(!item||typeof item.title!=='string'||!item.title.trim())return
     const {title,link=source(k),ref='',native=norm(title),desc='',org='',c}=item
+    if(![ref,desc,org].every(s=>typeof s==='string'&&!/[<>]/.test(s))||
+       typeof link!=='string'||(c&&!Object.hasOwn(base.cats,c))||innovation.skipTopic(k,title))return
     if(!native || !title || !validLink(k,link) || title.length<6 || title.length>420 ||
       /(?:https?:\/\/|www\.|[<>]|\b(?:nsfw|porn|onlyfans|casino|escorts?|buy now|join my|sign up|affiliate|please upvote|telegram|free crypto)\b|\S+@\S+\.\S+|\b\d{10,}\b)/i.test(title))return
-    const display=innovation.expand({src:[k],title,ref}).title
+    const expanded=innovation.expand({src:[k],title,ref})
+    const display=expanded.title
     if(known(k,native,link)||[...new Set([title,display])].some(t=>fingerprints(t).some(s=>seen.has(s))||similar(t)))return
-    const cat=c||category(title+' '+ref)
+    const cat=c||expanded.c||category(title,ref,desc)
     const row={id:'d'+hash(k+':'+native),title,c:cat,src:k==='fx'?['rz','fx']:[k],link,ref:ref.slice(0,110),
       desc:desc && norm(desc)!==norm(title)?desc.slice(0,260):[org,ref,base.sources[k][0]].filter(Boolean).join(' · ').slice(0,260),
       india:['rz','si','fx','in','hy','ms','ho','sae','icat'].includes(k)||/\bIndia\b/.test(title),added:day}
@@ -120,7 +138,13 @@ export function validate(feed,previous) {
   assert.ok(Array.isArray(feed.rows)&&feed.rows.length>=previous.rows.length)
   const diff=feed.rows.length-previous.rows.length
   assert.equal(diff,Object.values(feed.status).reduce((s,v)=>s+v.added,0))
-  assert.ok(diff<=300,'Check unusually large batches before publishing')
+  const prior=published(previous.rows),current=published(feed.rows)
+  if(previous.total!==undefined)assert.equal(previous.total,prior.length,'Previously published total changed')
+  assert.equal(current.length,prior.length+diff,'Each new row must appear in the directory')
+  if(feed.total!==undefined)assert.equal(feed.total,current.length,'Incorrect public total')
+  assert.equal(new Set(current.map(r=>norm(r.title))).size,current.length,'Repeated public title')
+  const additions=feed.rows.slice(0,diff)
+  for(const k of keys)assert.equal(feed.status[k].added,additions.filter(r=>r.src.at(-1)===k).length,'Incorrect source count for '+k)
   assert.deepEqual(feed.rows.slice(diff),previous.rows,'Existing items must stay intact')
   const ids=new Set(base.rows.map(x=>x.id)),titles=new Set(base.rows.map(x=>norm(x.title)))
   for(const row of feed.rows) {

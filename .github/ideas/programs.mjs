@@ -38,7 +38,7 @@ export function topics(k,html) {
     labels.push({native,title:topic,ref:'Public theme',link:source(k),
       desc:'Explore this theme with a potential user. Document a recurring task and compare the current approach with a small prototype.'})
   }
-  return unique(labels).slice(0,30)
+  return unique(labels)
 }
 async function allowed(url,get){
   // Skip the page if this host objects to crawling, or its policy cannot be read.
