@@ -1,0 +1,200 @@
+[
+  {
+    "slug": "enhancing-predictive-performance-and-safety-of-battery-energy-storage-systems-en",
+    "c": "D",
+    "title": "Spot failures in grid batteries before shutdown",
+    "desc": "Operators need earlier alerts for failing battery modules. Compare warning time and false alarms in historical sensor logs."
+  },
+  {
+    "slug": "developing-solar-integrated-heat-pumps-for-commercial-laundries-en",
+    "c": "N",
+    "title": "Solar hot water for commercial laundries",
+    "desc": "Laundry shifts use hot water in bursts. Size a heat pump and thermal store against a real wash schedule."
+  },
+  {
+    "slug": "recovering-and-reusing-waste-heat-from-industrial-gas-dryers-en",
+    "c": "D",
+    "title": "Recover heat from industrial dryers without lint blockages",
+    "desc": "Test a cleanable heat exchanger design against cleaning time, airflow loss and energy recovered."
+  },
+  {
+    "slug": "accelerating-the-adoption-of-digital-twins-on-vessels-in-service-en",
+    "c": "M",
+    "title": "Build a working digital twin for an older ship",
+    "desc": "Existing vessels may lack up-to-date engineering records. Determine the smallest set of measurements needed for a useful model."
+  },
+  {
+    "slug": "improving-fuel-efficiency-in-offshore-support-vessels-under-dynamic-positioning-mode-en",
+    "c": "M",
+    "title": "Help offshore vessels hold position with less fuel",
+    "desc": "Compare thruster load patterns under changing wind and waves while holding the same position tolerance."
+  },
+  {
+    "slug": "developing-integrated-pest-management-for-coffee-farms-en",
+    "c": "A",
+    "title": "Detect pest outbreaks earlier on coffee farms",
+    "desc": "Compare a low-cost scouting routine with calendar-based treatments on cost, response time and crop damage."
+  },
+  {
+    "slug": "producing-biochar-fertiliser-from-coffee-farm-waste-en",
+    "c": "A",
+    "title": "Turn coffee residues into a useful soil amendment",
+    "desc": "Compare the costs and soil benefits of processing crop residues locally or transporting them to a shared facility."
+  },
+  {
+    "slug": "developing-data-driven-monitoring-and-low-water-cleaning-for-solar-pv-en",
+    "c": "N",
+    "title": "Decide when dusty solar panels need cleaning",
+    "desc": "Estimate how much power a wash would recover and rank rows of panels by expected energy gain per litre of water."
+  },
+  {
+    "slug": "developing-replacement-of-enamel-coating-in-oven-cavities-en",
+    "c": "D",
+    "title": "Find a durable alternative to oven enamel",
+    "desc": "Compare candidate interior finishes for cleanability, thermal cycling and production cost."
+  },
+  {
+    "slug": "improving-energy-efficiency-of-home-appliances-with-materials-or-tech-en",
+    "c": "D",
+    "title": "Reduce energy loss in everyday appliances",
+    "desc": "Measure where one appliance loses the most energy during a normal cycle and compare changes to insulation, seals and controls."
+  },
+  {
+    "slug": "integrating-next-generation-and-cost-effective-solar-technologies-en",
+    "c": "N",
+    "title": "Make newer solar technologies affordable to install",
+    "desc": "Compare usable generation, installation effort and lifetime cost for the same constrained roof area."
+  },
+  {
+    "slug": "enabling-remote-mrv-for-biodiversity-monitoring-at-scale-en",
+    "c": "N",
+    "title": "Verify biodiversity changes across remote sites",
+    "desc": "Compare field observations with remote measurements to identify locations where estimates need independent checks."
+  },
+  {
+    "slug": "developing-dynamic-carbon-accounting-tools-for-cocoa-value-chains-en",
+    "c": "A",
+    "title": "Track changing emissions across the cocoa supply chain",
+    "desc": "Update a shipment footprint when farm inputs, processing or transport routes change and flag missing evidence."
+  },
+  {
+    "slug": "extending-offshore-wind-farm-lifetime-through-predictive-maintenance-en",
+    "c": "D",
+    "title": "Plan offshore wind repairs before access becomes difficult",
+    "desc": "Combine component history with maintenance windows to compare downtime and avoidable vessel trips."
+  },
+  {
+    "slug": "valorising-citrus-tree-waste-en",
+    "c": "A",
+    "title": "Find better uses for citrus tree prunings",
+    "desc": "Compare transport, storage and processing costs for turning seasonal pruning waste into sellable materials."
+  },
+  {
+    "slug": "developing-integrated-systems-for-biodiversity-monitoring-en",
+    "c": "N",
+    "title": "Combine field surveys and sensors into a biodiversity record",
+    "desc": "Reconcile duplicate sightings and conflicting dates across independent instruments and field teams."
+  },
+  {
+    "slug": "developing-a-multi-parameter-soil-health-tool-for-farmers-en",
+    "c": "A",
+    "title": "Help farmers read several soil indicators in one visit",
+    "desc": "Compare the reliability and per-plot cost of a portable soil assessment with lab reports."
+  },
+  {
+    "slug": "capturing-co-emissions-from-aluminium-melting-furnace-en",
+    "c": "N",
+    "title": "Capture carbon emissions from aluminium melting",
+    "desc": "Identify how variable exhaust flow affects capture efficiency, energy demand and retrofit costs."
+  },
+  {
+    "slug": "developing-thermally-insulating-screeds-for-large-scale-construction-en",
+    "c": "D",
+    "title": "Improve floor insulation in large building projects",
+    "desc": "Compare screed options for thermal resistance, weight, construction time and cost per square metre."
+  },
+  {
+    "slug": "developing-sustainable-pvc-free-materials-for-luggage-applications-en",
+    "c": "D",
+    "title": "Replace PVC in durable luggage",
+    "desc": "Compare alternative fabrics and coatings for abrasion, flexibility, weather resistance and repairability."
+  },
+  {
+    "slug": "predicting-and-managing-structural-fatigue-and-corrosion-in-a-sustainable-manner-en",
+    "c": "D",
+    "title": "Prioritise inspections for fatigue and corrosion",
+    "desc": "Combine historical inspection findings with exposure conditions to identify the next areas to examine."
+  },
+  {
+    "slug": "designing-a-portable-battery-energy-storage-system-for-ev-charging-en",
+    "c": "M",
+    "title": "Bring mobile EV charging to places without fixed chargers",
+    "desc": "Compare the number of vehicles served, transport weight and recharge time for portable battery units."
+  },
+  {
+    "slug": "driving-data-centre-energy-optimisation-and-operational-excellence-en",
+    "c": "N",
+    "title": "Spot avoidable energy use in data centres",
+    "desc": "Separate cooling and computing demand to identify energy waste during low-load periods."
+  },
+  {
+    "slug": "creating-a-precision-fertiliser-delivery-system-for-smallholder-coffee-farms-en",
+    "c": "A",
+    "title": "Make precise fertiliser delivery affordable for small coffee farms",
+    "desc": "Compare coverage, labour and wasted inputs for simple tools on uneven terrain."
+  },
+  {
+    "slug": "automating-banana-quality-assessment-en",
+    "c": "A",
+    "title": "Grade bananas consistently on a packing line",
+    "desc": "Measure how often a camera-based grading station agrees with experienced graders under changing light."
+  },
+  {
+    "slug": "treating-and-recycling-banana-wash-water-en",
+    "c": "N",
+    "title": "Reuse water in banana packing facilities",
+    "desc": "Map the water used across a packing shift and compare treatment options against the quality needed for each task."
+  },
+  {
+    "slug": "accelerating-collaborative-development-of-low-carbon-food-ingredients-en",
+    "c": "A",
+    "title": "Help food producers compare lower-carbon ingredients",
+    "desc": "Create a shared test record for ingredient substitutions with comparable measures of cost, emissions and product quality."
+  },
+  {
+    "slug": "reducing-ghg-emissions-from-offshore-diesel-generators-en",
+    "c": "N",
+    "title": "Reduce emissions from offshore diesel power",
+    "desc": "Use actual demand profiles to compare generator scheduling with energy storage during low-load periods."
+  },
+  {
+    "slug": "developing-high-performance-functional-coatings-for-home-appliances-en",
+    "c": "D",
+    "title": "Extend the life of appliance surfaces",
+    "desc": "Assess coatings for stain resistance, wear and ease of cleaning after repeated use."
+  },
+  {
+    "slug": "producing-neglected-and-underutilised-crops-en",
+    "c": "A",
+    "title": "Make overlooked crops viable for small growers",
+    "desc": "Compare demand, local growing constraints, storage losses and processing needs before committing land to a new crop."
+  },
+  {
+    "slug": "decarbonising-process-steam-generation-in-food-production-en",
+    "c": "N",
+    "title": "Cut the carbon cost of steam in food factories",
+    "desc": "Compare steam demand across production shifts to find where heat recovery or electric heating could replace fossil fuel use."
+  },
+  {
+    "slug": "reusing-dialysis-ro-reject-water-for-hospital-operations-en",
+    "c": "N",
+    "title": "Recover unused water from hospital dialysis treatment systems",
+    "desc": "Estimate how much reverse-osmosis reject water could support suitable nonclinical uses and identify water quality checks needed."
+  },
+  {
+    "slug": "improving-nutrient-absorption-efficiency-and-soil-resilience-en",
+    "c": "A",
+    "title": "Protect nutrient uptake during extreme weather",
+    "desc": "Compare soil moisture and nutrient retention on farms facing alternating heavy rain and dry spells."
+  }
+]

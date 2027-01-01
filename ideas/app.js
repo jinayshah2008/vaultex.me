@@ -228,18 +228,17 @@ si:'Public hackathon challenges from two community archives. Repeated challenges
 pain:'Individual problems listed in the public sitemap. Category headings are excluded.'
 };
 function sourceStatus(k){
-  
   const s=feed?.status?.[k];
   if(!s)return '<small class="check">Showing the original collection</small>';
   const label=s.via==='index'?'Public index · '+niceDate(s.last):{curated:'Awaiting first daily check',failed:'Unavailable',ok:'Checked',partial:'Limited coverage',empty:'No public listings'}[s.state];
   const suffix=s.state==='failed'?(s.last?'Last read '+niceDate(s.last):'Retry on next check'):
     (s.added?s.added+' added':s.state==='empty'?'':'No new entries');
-  return '<small class="check '+s.state+'">'+esc(label)+(suffix?' · '+esc(suffix):'')+'</small>'
+  return '<small class="check '+s.state+'">'+esc(label)+(s.found?' · '+esc(s.found)+' checked':'')+(suffix?' · '+esc(suffix):'')+'</small>'
 }
 function checkSummary(){
-  if(!feed)return 'Daily checks scheduled for 07:47 IST. Showing the original collection while the latest data is unavailable.';
+  if(!feed)return 'Daily checks run in the cloud. Showing the original collection while the latest data is unavailable.';
   const states=Object.values(feed.status),unavailable=states.filter(s=>s.state==='failed').length;
-  return 'Last check '+niceDate(feed.checked,true)+' · '+states.reduce((n,s)=>n+s.added,0)+' added'+(unavailable?' · '+unavailable+' unavailable':'')+'. Daily checks scheduled for 07:47 IST.'
+  return 'Last check '+niceDate(feed.checked,true)+' · '+states.length+' sources · '+states.reduce((n,s)=>n+s.added,0)+' added'+(unavailable?' · '+unavailable+' unavailable':'')+'. Daily checks run in the cloud.'
 }
 function validRow(r){
   if(!r||!/^d[a-f0-9]{24}$/.test(r.id)||!Array.isArray(r.src)||!r.src.length||

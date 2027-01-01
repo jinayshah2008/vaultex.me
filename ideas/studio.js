@@ -19,7 +19,7 @@
     const scale=Math.min(canvas.width/460,canvas.height/302)
     ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height)
     ctx.translate(canvas.width/2,canvas.height/2)
-    ctx.scale(scale,scale);ctx.lineJoin='round';ctx.lineCap='round'
+    ctx.scale(scale*.91,scale*.91);ctx.lineJoin='round';ctx.lineCap='round'
     ctx.translate(0,3*Math.sin(t))
     const bend=Math.sin(t*.65)*.052+tilt
     // Back of the orbit.

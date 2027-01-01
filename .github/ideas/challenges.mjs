@@ -67,7 +67,8 @@ export async function rendered(k,url) {
       return route.continue()
     })
     const selector=k==='icat'?'a[href*="/project/"]':'a[href*="/en/page/"] h4'
-    await page.goto(url,{waitUntil:'domcontentloaded',timeout:40000})
+    const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:40000})
+    if(!response?.ok())throw Error('Public directory HTTP '+response?.status())
     try{
       await page.locator(selector).first().waitFor({state:'attached',timeout:40000})
     }catch{
@@ -89,4 +90,17 @@ export async function rendered(k,url) {
     }
     return challengeCards(k,links)
   }finally{await browser.close()}
+}
+// Verified public SOIC statements supplement the two daily programme readers.
+// The hosted directory may decline requests from shared runner addresses.
+export function statementBatch(briefs){
+  if(!Array.isArray(briefs)||briefs.length>100)return []
+  return unique(briefs.flatMap(({slug,title,desc,c})=>{
+    if(!/^[a-z0-9-]+-en$/.test(slug)||typeof title!=='string'||typeof desc!=='string'||
+      /https?:|www\.|\S+@\S+|\d{10}|[<>]/i.test(title+' '+desc)||title.length>160||desc.length>260)return []
+    const link=new URL('/en/page/'+slug,directory).href
+    if(!validLink('oin',link))return []
+    return [{native:slug,title:clean(title),desc:clean(desc),link,
+      ref:'Enterprise Singapore · Sustainability challenge',c:['N','A','M','D','T','B'].includes(c)?c:category(title)}]
+  }))
 }

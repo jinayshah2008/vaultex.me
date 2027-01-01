@@ -1,5 +1,6 @@
 import innovation from '../../ideas/innovation.js'
-import {rendered,directory,hub,programmes} from './challenges.mjs'
+import {readFileSync} from 'node:fs'
+import {statementBatch,rendered,directory,hub,programmes} from './challenges.mjs'
 import {clean,unique} from './parse.mjs'
 import {source,norm} from './catalog.mjs'
 
@@ -62,7 +63,7 @@ async function allowed(url,get){
   }
 }
 
-async function collect(k,get){
+async function collect(k,get,known){
   const url=source(k)
   if(k==='oin'){
     const results=await Promise.allSettled([
@@ -72,7 +73,10 @@ async function collect(k,get){
     for(const r of results)if(r.reason)console.warn('Enterprise Singapore',r.reason.message.slice(0,110))
     const items=unique(results.flatMap(r=>r.value||[]))
     if(!items.length)throw Error('No public challenge cards')
-    return {items,state:'partial'}
+    const {challenges}=JSON.parse(readFileSync('.github/ideas/community.json','utf8'))
+    const verified=JSON.parse(readFileSync('.github/ideas/statements.json','utf8'))
+    const extra=[...statementBatch(verified),...statementBatch(challenges)].filter(r=>!known?.('oin',r.native,r.link))
+    return {items:unique([...items,...extra]),state:'partial'}
   }
   await allowed(url,get)
   if(k==='icat'){
@@ -86,4 +90,4 @@ async function collect(k,get){
   return {items,state:'partial'}
 }
 export const programs= get=>Object.fromEntries(Object.keys(innovation.sources).map(k=>[k,
-  ()=>collect(k,get)]))
+  known=>collect(k,get,known)]))

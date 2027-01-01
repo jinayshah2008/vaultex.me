@@ -217,5 +217,17 @@ test('the Singapore hub accepts public challenges and excludes private routes',a
     if(url.includes('robots.txt'))return url.includes('sustainability.')?'User-agent: *\nDisallow: /':'User-agent: *\nDisallow: /*sign_up?\nDisallow: */platform_page_preview/*'
     return '<a href="/web/redirect_legacy/en/challenges%2Fsoic-6th-edition">Sustainability Open Innovation Challenge</a>'
   })
-  assert.equal((await set.oin()).items.length,1)
+  assert.equal((await set.oin(()=>true)).items.length,1)
+})
+
+import {statementBatch} from './challenges.mjs'
+test('public Singapore supplement has scoped links and stable identifiers',()=>{
+  const link='https://sustainability.innovation-challenge.sg/en/page/battery-testing-en'
+  const example={slug:'battery-testing-en',title:'Faster battery inspections',desc:'Compare equipment options.'}
+  const rows=statementBatch([example,example,{...example,slug:'../login'}])
+  assert.equal(rows.length,1)
+  assert.equal(rows[0].link,link)
+  const c=catalog()
+  assert.ok(c.add('oin',rows[0]))
+  assert.ok(!c.add('oin',challengeCards('oin',[[link,'Other public label for testing batteries']])[0]))
 })
