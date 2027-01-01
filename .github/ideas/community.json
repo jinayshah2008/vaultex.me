@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T06:43:19.000Z",
+  "checked": "2027-01-01T12:37:58Z",
   "posts": [
     {
       "title": "Handling errands in India while living abroad",
@@ -20,6 +20,31 @@
       "title": "Finding people working through the same problem",
       "desc": "A guided workspace could help people break down a question, then compare approaches with others who choose to share their work.",
       "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yiic65/an_open_concept_for_an_aipowered_problemsolving/"
+    },
+    {
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yftwd5/thinking_of_building_this_useful_or_am_i_just/",
+      "title": "Turn saved social posts into actionable plans",
+      "desc": "People want a tool that organizes saved short videos and carousels, answers follow-up questions and turns useful content into concrete next steps."
+    },
+    {
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yffygw/dating_app_idea_separate_feeds_for_personality/",
+      "title": "Match dating by personality as well as appearance",
+      "desc": "A dating service could keep personality posts separate from photo swiping and match people only when both their interests and attraction align."
+    },
+    {
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yceeyf/would_a_tiny_microphone_that_rolls_around_the/",
+      "title": "A rolling microphone that gives each person a turn",
+      "desc": "A small autonomous table microphone could move to different speakers during parties or meetings and make turn-taking more engaging."
+    },
+    {
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1yc2809/digital_monitor_board_a_dedicated_stickynote/",
+      "title": "An always-visible digital sticky-note board",
+      "desc": "A low-power display mounted on a monitor stand could keep voice-entered, color-coded and expiring reminders visible without cluttering the desktop."
+    },
+    {
+      "link": "https://www.reddit.com/r/SomebodyMakeThis/comments/1ybn80b/smt_a_small_tactics_game_where_the_units_never/",
+      "title": "A tactics game where maps get harder instead of units",
+      "desc": "A compact grid tactics game could keep unit stats fixed while adding hazards and blocked tiles that make each subsequent map more challenging."
     }
   ]
 }
