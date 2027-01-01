@@ -1,26 +1,27 @@
 {
   "version": 1,
-  "checked": "2026-12-31T09:27:35.895Z",
+  "checked": "2027-01-01T06:45:46.954Z",
   "status": {
     "icat": {
-      "state": "curated",
-      "found": 0,
-      "added": 0
+      "state": "partial",
+      "found": 13,
+      "added": 13,
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "hy": {
       "state": "partial",
       "found": 10,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "ms": {
       "state": "partial",
       "found": 19,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "oin": {
-      "state": "curated",
+      "state": "failed",
       "found": 0,
       "added": 0
     },
@@ -28,82 +29,252 @@
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "sae": {
       "state": "partial",
       "found": 12,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "fx": {
       "state": "ok",
       "found": 143,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "rz": {
       "state": "partial",
       "found": 20,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "pp": {
       "state": "ok",
       "found": 81,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "biz": {
       "state": "ok",
       "found": 12,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "ps": {
       "state": "ok",
       "found": 14,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "seed": {
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "yc": {
       "state": "ok",
       "found": 107,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "rd": {
-      "state": "failed",
-      "found": 0,
+      "state": "partial",
+      "found": 4,
       "added": 0,
-      "last": "2026-12-31T03:37:03.183Z"
+      "last": "2027-01-01T06:43:19.000Z",
+      "via": "index"
     },
     "in": {
       "state": "ok",
       "found": 23,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "si": {
       "state": "ok",
       "found": 580,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     },
     "pain": {
       "state": "empty",
       "found": 0,
       "added": 0,
-      "last": "2026-12-31T09:27:35.895Z"
+      "last": "2027-01-01T06:45:46.954Z"
     }
   },
   "rows": [
+    {
+      "id": "dc995588fd0ef04d3984c0e99",
+      "title": "Roadside remote sensing equipment",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-of-remote-sensing-device/60125ee293c23922fc273c2e",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Compare how accurately a roadside sensor can distinguish individual passing vehicles in different traffic conditions.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "dc53be01d063127c7ee2871bc",
+      "title": "Efficient low-cost motors and controllers for electric buses",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-of-low-cost-high-efficiency-motor-and-controller-for-ebus/5ff1de2cd79bed432a03d192",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Model stops, hills and passenger loads on a bus route. Compare energy use and peak motor temperature for several controller settings.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d23eae7514898f817659b56a9",
+      "title": "Affordable electric rickshaw drivetrains",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-of-low-cost-high-efficiency-emotor-and-controller-for-erickshaw/5ff1db22d79bed432a03d18f",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Compare motor and controller combinations for hill starts and stop-and-go traffic on a tight parts budget.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d9e1963f2cf6cfd394626a539",
+      "title": "Pressure regulation and fittings for hydrogen vehicles",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/development-of-high-pressure-hydrogen-valves-fittings-and-regulator/5ff1d6c7d79bed432a03d18d",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Compare certified valve and regulator options for cost, packaging space and maintenance needs in a vehicle design.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d59eb75e6ad22f47228b1ebc3",
+      "title": "Bringing down the cost of hydrogen production",
+      "c": "N",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-of-cost-effective-hydrogen-production-unit/5ff1c623d79bed432a03d186",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Estimate cost per kilogram across plant sizes, energy tariffs and operating schedules.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d72800b762f31591e9c0e6c42",
+      "title": "Onboard high-pressure hydrogen storage",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/development-of-indigenous-high-pressure-hydrogen-tank-for-automotive-application/5ff1c283d79bed432a03d183",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Model the trade-off between tank weight, usable space and driving range across vehicle layouts.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "dd273b5951419d622b3ecfe6f",
+      "title": "Locally serviceable vehicle inspection equipment",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/developing-indigenous-equipment-for-vehicle-inspection-certification-centres-ic/5fe63a2b9f8e887988cda8fc",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Identify where a vehicle testing lane loses time to calibration and repairs. Compare service options and downtime.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d3b8ee62ab6aa0382296d0656",
+      "title": "Electrolytes for locally manufactured lithium-ion batteries",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-synthesis-of-liion-electrolytes-for-battery/5fdb402cb86ac63890703bc5",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Compare published cell data for cycle life across temperatures and electrolyte types.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d6b6d935413ac7329e4e6804e",
+      "title": "Lithium-ion battery separator materials",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-synthesis-of-liion-battery-separator/5fdb39b9b86ac63890703bc2",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Compare material cost and thermal stability requirements for cell separators.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d95f2ae216ea02e324530b00d",
+      "title": "Hydrogen fuel cells for local manufacturing",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-of-hydrogen-fuel-cell/5fd0c32fe57cda211663ead0",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Identify the costliest imported components in a fuel-cell stack and compare local sourcing options.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d21a201c9ec3f9da51b422098",
+      "title": "Membrane durability in PEM fuel cells",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-fuel-cell-pem-membrane/5fd0a243e57cda211663ea88",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Model the effect of humidity cycles on membrane performance and replacement cost.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d5a6dd59e72b6880413445bda",
+      "title": "Artificial trees for urban air filtration",
+      "c": "N",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-of-artificial-trees-for-pollution-reduction/5fd07343e57cda211663ea03",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Compare particulate removal per unit of energy at representative roadside sites.",
+      "india": true,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d58476cd138884dae407c7544",
+      "title": "Raw material supply for lithium-ion battery salts",
+      "c": "D",
+      "src": [
+        "icat"
+      ],
+      "link": "https://aspire.icat.in/project/indigenous-design-development-synthesis-of-liion-salts-for-battery-from-raw-material/5fa3e6077f7777434027378e",
+      "ref": "ASPIRE · Grand Challenge",
+      "desc": "Identify supply bottlenecks and compare the cost of raw materials for battery-grade salts.",
+      "india": true,
+      "added": "2027-01-01"
+    },
     {
       "id": "d23e506b8ffc22ad49fc09b1f",
       "title": "Handling errands in India while living abroad",
