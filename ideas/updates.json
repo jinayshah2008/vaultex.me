@@ -1,84 +1,84 @@
 {
   "version": 1,
-  "checked": "2027-01-01T06:53:01.511Z",
+  "checked": "2027-01-01T06:55:21.848Z",
   "status": {
     "icat": {
       "state": "partial",
       "found": 13,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "hy": {
       "state": "partial",
       "found": 10,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "ms": {
       "state": "partial",
       "found": 19,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "oin": {
       "state": "partial",
-      "found": 4,
-      "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "found": 37,
+      "added": 33,
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "ho": {
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "sae": {
       "state": "partial",
       "found": 12,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "fx": {
       "state": "ok",
       "found": 143,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "rz": {
       "state": "partial",
       "found": 20,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "pp": {
       "state": "ok",
       "found": 81,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "biz": {
       "state": "ok",
       "found": 12,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "ps": {
       "state": "ok",
       "found": 14,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "seed": {
       "state": "partial",
       "found": 3,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "yc": {
       "state": "ok",
       "found": 107,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "rd": {
       "state": "partial",
@@ -91,22 +91,451 @@
       "state": "ok",
       "found": 23,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "si": {
       "state": "ok",
       "found": 580,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     },
     "pain": {
       "state": "empty",
       "found": 0,
       "added": 0,
-      "last": "2027-01-01T06:53:01.511Z"
+      "last": "2027-01-01T06:55:21.848Z"
     }
   },
   "rows": [
+    {
+      "id": "d488e5b39dc7d45f261c95b42",
+      "title": "Spot failures in grid batteries before shutdown",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/enhancing-predictive-performance-and-safety-of-battery-energy-storage-systems-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Operators need earlier alerts for failing battery modules. Compare warning time and false alarms in historical sensor logs.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d18944c1241ee876152e04bbc",
+      "title": "Solar hot water for commercial laundries",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-solar-integrated-heat-pumps-for-commercial-laundries-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Laundry shifts use hot water in bursts. Size a heat pump and thermal store against a real wash schedule.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d70dc022d7df76b020c4cc7f8",
+      "title": "Recover heat from industrial dryers without lint blockages",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/recovering-and-reusing-waste-heat-from-industrial-gas-dryers-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Test a cleanable heat exchanger design against cleaning time, airflow loss and energy recovered.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "dd89d918aea8728130d2dc796",
+      "title": "Build a working digital twin for an older ship",
+      "c": "M",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/accelerating-the-adoption-of-digital-twins-on-vessels-in-service-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Existing vessels may lack up-to-date engineering records. Determine the smallest set of measurements needed for a useful model.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d41dab77c6703867f9c91617e",
+      "title": "Help offshore vessels hold position with less fuel",
+      "c": "M",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/improving-fuel-efficiency-in-offshore-support-vessels-under-dynamic-positioning-mode-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare thruster load patterns under changing wind and waves while holding the same position tolerance.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "db0f44ee49c3368d01639eba4",
+      "title": "Detect pest outbreaks earlier on coffee farms",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-integrated-pest-management-for-coffee-farms-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare a low-cost scouting routine with calendar-based treatments on cost, response time and crop damage.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "ddeb098ad6e8c3f1d859d3ce7",
+      "title": "Turn coffee residues into a useful soil amendment",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/producing-biochar-fertiliser-from-coffee-farm-waste-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare the costs and soil benefits of processing crop residues locally or transporting them to a shared facility.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d0551d37987a6ab68773a8500",
+      "title": "Decide when dusty solar panels need cleaning",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-data-driven-monitoring-and-low-water-cleaning-for-solar-pv-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Estimate how much power a wash would recover and rank rows of panels by expected energy gain per litre of water.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "db1dc214f2109e8c6ec68f19c",
+      "title": "Find a durable alternative to oven enamel",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-replacement-of-enamel-coating-in-oven-cavities-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare candidate interior finishes for cleanability, thermal cycling and production cost.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "dc2a9ae4a49f981a65947e42d",
+      "title": "Reduce energy loss in everyday appliances",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/improving-energy-efficiency-of-home-appliances-with-materials-or-tech-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Measure where one appliance loses the most energy during a normal cycle and compare changes to insulation, seals and controls.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d25600dce73dbe147950582bb",
+      "title": "Make newer solar technologies affordable to install",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/integrating-next-generation-and-cost-effective-solar-technologies-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare usable generation, installation effort and lifetime cost for the same constrained roof area.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "dd4ac36c74ea5ac1ae8e65391",
+      "title": "Verify biodiversity changes across remote sites",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/enabling-remote-mrv-for-biodiversity-monitoring-at-scale-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare field observations with remote measurements to identify locations where estimates need independent checks.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d98682e1f8a5f36b24c375a7c",
+      "title": "Track changing emissions across the cocoa supply chain",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-dynamic-carbon-accounting-tools-for-cocoa-value-chains-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Update a shipment footprint when farm inputs, processing or transport routes change and flag missing evidence.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d0af65ef60b314d1b34291e94",
+      "title": "Plan offshore wind repairs before access becomes difficult",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/extending-offshore-wind-farm-lifetime-through-predictive-maintenance-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Combine component history with maintenance windows to compare downtime and avoidable vessel trips.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "ddede12559dfa796a369b808f",
+      "title": "Find better uses for citrus tree prunings",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/valorising-citrus-tree-waste-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare transport, storage and processing costs for turning seasonal pruning waste into sellable materials.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "dd5afabf1ba7b387605547fda",
+      "title": "Combine field surveys and sensors into a biodiversity record",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-integrated-systems-for-biodiversity-monitoring-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Reconcile duplicate sightings and conflicting dates across independent instruments and field teams.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d7c606775a34a4346d07a8a19",
+      "title": "Help farmers read several soil indicators in one visit",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-a-multi-parameter-soil-health-tool-for-farmers-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare the reliability and per-plot cost of a portable soil assessment with lab reports.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d7f91fe2a2761e86201e00215",
+      "title": "Capture carbon emissions from aluminium melting",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/capturing-co-emissions-from-aluminium-melting-furnace-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Identify how variable exhaust flow affects capture efficiency, energy demand and retrofit costs.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d0e5a23b0bd4c43208a20cd27",
+      "title": "Improve floor insulation in large building projects",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-thermally-insulating-screeds-for-large-scale-construction-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare screed options for thermal resistance, weight, construction time and cost per square metre.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d61caf194e51e3e5a47a938d3",
+      "title": "Replace PVC in durable luggage",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-sustainable-pvc-free-materials-for-luggage-applications-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare alternative fabrics and coatings for abrasion, flexibility, weather resistance and repairability.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "dc663c77f7aad8083522415c5",
+      "title": "Prioritise inspections for fatigue and corrosion",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/predicting-and-managing-structural-fatigue-and-corrosion-in-a-sustainable-manner-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Combine historical inspection findings with exposure conditions to identify the next areas to examine.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "db77dc077ffff7ed56095a6f2",
+      "title": "Bring mobile EV charging to places without fixed chargers",
+      "c": "M",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/designing-a-portable-battery-energy-storage-system-for-ev-charging-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare the number of vehicles served, transport weight and recharge time for portable battery units.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "dcd195149b196d0a7ce1cb3e3",
+      "title": "Spot avoidable energy use in data centres",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/driving-data-centre-energy-optimisation-and-operational-excellence-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Separate cooling and computing demand to identify energy waste during low-load periods.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d7ffdfb8882262e6c3a863348",
+      "title": "Make precise fertiliser delivery affordable for small coffee farms",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/creating-a-precision-fertiliser-delivery-system-for-smallholder-coffee-farms-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare coverage, labour and wasted inputs for simple tools on uneven terrain.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "da42d5e559099ba155ce058ac",
+      "title": "Grade bananas consistently on a packing line",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/automating-banana-quality-assessment-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Measure how often a camera-based grading station agrees with experienced graders under changing light.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d230e50a3550695fe564ba0c9",
+      "title": "Reuse water in banana packing facilities",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/treating-and-recycling-banana-wash-water-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Map the water used across a packing shift and compare treatment options against the quality needed for each task.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d90697b147dedd0c35282ff7b",
+      "title": "Help food producers compare lower-carbon ingredients",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/accelerating-collaborative-development-of-low-carbon-food-ingredients-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Create a shared test record for ingredient substitutions with comparable measures of cost, emissions and product quality.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d2dcece81f152c68cb8735a55",
+      "title": "Reduce emissions from offshore diesel power",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/reducing-ghg-emissions-from-offshore-diesel-generators-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Use actual demand profiles to compare generator scheduling with energy storage during low-load periods.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d1d036d7b6e84a3bdb4891792",
+      "title": "Extend the life of appliance surfaces",
+      "c": "D",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/developing-high-performance-functional-coatings-for-home-appliances-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Assess coatings for stain resistance, wear and ease of cleaning after repeated use.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d75ecefbf9c68acaed6d587d1",
+      "title": "Make overlooked crops viable for small growers",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/producing-neglected-and-underutilised-crops-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare demand, local growing constraints, storage losses and processing needs before committing land to a new crop.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "ddcfe139d4883d8a0579ccd27",
+      "title": "Cut the carbon cost of steam in food factories",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/decarbonising-process-steam-generation-in-food-production-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare steam demand across production shifts to find where heat recovery or electric heating could replace fossil fuel use.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "ded26b9adfc7ead7eb77e5d40",
+      "title": "Recover unused water from hospital dialysis treatment systems",
+      "c": "N",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/reusing-dialysis-ro-reject-water-for-hospital-operations-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Estimate how much reverse-osmosis reject water could support suitable nonclinical uses and identify water quality checks needed.",
+      "india": false,
+      "added": "2027-01-01"
+    },
+    {
+      "id": "d945dd79ee4875044b3e5f337",
+      "title": "Protect nutrient uptake during extreme weather",
+      "c": "A",
+      "src": [
+        "oin"
+      ],
+      "link": "https://sustainability.innovation-challenge.sg/en/page/improving-nutrient-absorption-efficiency-and-soil-resilience-en",
+      "ref": "Enterprise Singapore · Sustainability challenge",
+      "desc": "Compare soil moisture and nutrient retention on farms facing alternating heavy rain and dry spells.",
+      "india": false,
+      "added": "2027-01-01"
+    },
     {
       "id": "d9e8c3e88538ed5926127a248",
       "title": "Sustainability Open Innovation Challenge 6th Edition",
