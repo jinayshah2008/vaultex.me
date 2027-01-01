@@ -19,7 +19,7 @@ let sixCount=rows.filter(r=>r.src.some(k=>sixKeys.includes(k))).length;
 const paletteMenu=$('.palette');
 const paletteButtons=$$('.swatches button');
 function palette(name){
-  if(!paletteButtons.some(b=>b.dataset.palette===name))name='atlas';
+  if(!paletteButtons.some(b=>b.dataset.palette===name))name='electric';
   document.documentElement.dataset.palette=name;
   paletteButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===name)));
   $('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#efeae6';
@@ -36,7 +36,7 @@ document.addEventListener('keydown',e=>{
 });
 const toggleTheme=$('#theme');
 function setTheme(mode){const dark=mode==='dark';document.documentElement.dataset.theme=mode;toggleTheme.setAttribute('aria-pressed',String(dark));toggleTheme.title=dark?'Switch to light mode':'Switch to dark mode';palette(document.documentElement.dataset.palette)}
-try{document.documentElement.dataset.palette=localStorage.getItem('atlas-palette')||'atlas'}catch{}
+try{document.documentElement.dataset.palette=localStorage.getItem('atlas-palette')||'electric'}catch{}
 setTheme(document.documentElement.dataset.theme);
 toggleTheme.onclick=()=>{let mode=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(mode);try{localStorage.setItem('atlas-1-theme',mode)}catch{}};
 
@@ -148,8 +148,8 @@ showHeading();clear();window.scrollTo(0,0)
 function showHeading(){
 let sourcepage=tab==='sources';
 $('#rankings').hidden=tab!=='rankings';$('#library').hidden=sourcepage||tab==='rankings';$('#sources').hidden=!sourcepage;
-$('#headline').innerHTML=({explore:'Problems worth <em>solving</em>',rankings:'Top three <em>ideas</em>',saved:'Saved problems',sources:'Source coverage'})[tab]+'<span>.</span>';
-$('#sub').innerHTML=({explore:'Explore <strong>'+rows.length+' entries</strong> across <strong>'+Object.keys(cats).length+' categories</strong> · <a href="#sources">'+Object.keys(sources).length+' sources</a>',saved:'Your bookmarks and notes stay in this browser. Export a copy to keep them.',rankings:'Compare automotive and mechanical ideas together, or rank the whole directory. Scores are estimates out of 100.',sources:esc(checkSummary())})[tab];
+$('#headline').innerHTML=({explore:'Problems worth <br><em>solving</em>',rankings:'Top three <em>ideas</em>',saved:'Saved problems',sources:'Source coverage'})[tab]+'<span>.</span>';
+$('#sub').innerHTML=({explore:'<strong>'+rows.length+' ideas</strong> <b>·</b> '+Object.keys(cats).length+' categories <b>·</b> <a href="#sources">'+Object.keys(sources).length+' sources</a>',saved:'Your bookmarks and notes stay in this browser. Export a copy to keep them.',rankings:'Compare automotive and mechanical ideas together, or rank the whole directory. Scores are estimates out of 100.',sources:esc(checkSummary())})[tab];
 if(sourcepage)$('#sources').innerHTML='<div class="info"><div><h2>Seven innovation sites</h2><p>Browse industry challenges, design competitions and project ideas. Check the original page for current dates.</p></div><button data-source="seven" class="btn main">Browse innovation</button></div><div class="info"><div><h2>Six startup sites</h2><p>Browse '+sixCount+' entries from PainMap, Biz Ideas, The Pain Points Project, Problem Sight, SeedAngels and Y Combinator.</p></div><button data-source="six" class="btn main">View all '+sixCount+'</button><small>Only public listings are included. If a site is unavailable, its previous entries stay here. Counts can overlap across sources.</small></div>'+Object.entries(sources).map(([k,[name,url,desc]])=>'<article class="sourcebox"><div class="srctop"><h2>'+mark(k)+esc(name)+'</h2><span class="count">'+countSource(k)+'</span></div>'+sourceStatus(k)+'<p>'+esc(coverage[k]||desc)+'</p><div class="bottom">'+(countSource(k)?'<button class="textlink" data-source="'+k+'">View problems</button>':'')+external(url,'Original site')+'</div></article>').join('');
 }
 function clear(k='all'){if(k==='all'||k==='high')high.setAttribute('aria-pressed','false');if(k==='all'||k==='field')field='';if(k==='all'||k==='cat')cat='';if(k==='all'||k==='query')search.value='';if(k==='all'||k==='source')src.value='';if(k==='all'||k==='region')region.value='';if(k==='all')sort.value='';page=1;render()}
@@ -289,21 +289,3 @@ setInterval(fetchFeed,60*60*1000);
 window.addEventListener('hashchange',()=>{if(modal.open)modal.close();route()});route();
 
 
-// A deterministic spray of pixels gives the alternate covers a dissolving edge.
-function sphereArt(){
-  let cut='',dust='';
-  for(let i=1;i<=150;i++){
-    const y=i*47%164-82,edge=157+Math.sqrt(86*86-y*y);
-    const d=(i*71%109)/109,w=2+(i*31%58)/10;
-    cut+='<rect x="'+(edge-d*d*33)+'" y="'+(120+y)+'" width="'+w+'" height="'+w+'"/>';
-    dust+='<rect x="'+(edge+Math.pow(d,2)*120)+'" y="'+(120+y)+'" width="'+w+'" height="'+w+'" opacity="'+(.9-d*.75)+'"/>';
-  }
-  $('.sphere').innerHTML='<defs>'+
-    '<radialGradient id="pearl" cx="28%" cy="23%" r="84%"><stop stop-color="var(--pearl)"/><stop offset=".28" stop-color="var(--glow)"/><stop offset=".64" stop-color="var(--shade)"/><stop offset=".89" stop-color="var(--glow)"/><stop offset="1" stop-color="var(--pearl)"/></radialGradient>'+
-    '<mask id="edge"><circle cx="157" cy="120" r="86" fill="white"/><g fill="black">'+cut+'</g></mask></defs>'+
-    '<ellipse cx="166" cy="218" rx="91" ry="7" opacity=".26" style="filter:blur(6px)"/>'+
-    '<g mask="url(#edge)"><circle cx="157" cy="120" r="86" fill="url(#pearl)"/>'+
-    '<path d="M60 145C150 166 148 37 264 90M66 170C156 212 175 93 250 120" fill="none" stroke="var(--pearl)" stroke-width="12" opacity=".54" style="filter:blur(7px)"/></g>'+
-    '<g class="dust" fill="var(--pearl)">'+dust+'</g>';
-}
-sphereArt();

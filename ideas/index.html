@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-palette="electric">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#efeae6"><script>try{if(localStorage.getItem("atlas-1-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#0c2c47"}}catch{}</script>
+<meta name="theme-color" content="#efeae6"><script>try{document.documentElement.dataset.palette=localStorage.getItem('atlas-palette')||'electric';if(localStorage.getItem("atlas-1-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#0c2c47"}}catch{}</script>
 <title>Problem Atlas — Explore problems worth solving</title>
 <meta name="description" content="Browse and save problem briefs from startup communities, hackathons and public requests.">
-<link rel="icon" href="logo.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=atlas6"><link rel="stylesheet" href="rankings.css?v=7">
+<link rel="icon" href="spark.svg?v=9" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=atlas6"><link rel="stylesheet" href="rankings.css?v=7">
+<link rel="stylesheet" href="studio.css?v=9">
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="logo" href="#explore"><img src="logo.svg?v=4" alt="" width="37" height="37">Problem Atlas</a>
+<a class="logo" href="#explore"><img src="spark.svg?v=9" alt="" width="37" height="37">Problem Atlas</a>
 <nav aria-label="Main"><a href="#explore" data-tab="explore"><i data-i="compass"></i>Explore</a><a href="#rankings" data-tab="rankings">Rankings</a><a href="#saved" data-tab="saved"><i data-i="save"></i>Saved <span id="nSaved" hidden></span></a><a href="#sources" data-tab="sources"><i data-i="layers"></i>Sources</a></nav>
 <details class="palette">
-<summary aria-label="Choose color palette" title="Choose color palette"><i class="wheel"></i></summary>
+<summary aria-label="Choose color palette" title="Choose color palette"><i class="wheel"></i><span>Colors</span></summary>
 <div class="swatches" role="group" aria-label="Color palettes">
 <strong>Color palette</strong>
-<button data-palette="atlas" aria-pressed="true"><i style="--a:#0C2C47;--b:#97D3CD;--c:#E2A54D"></i>Atlas</button>
+<button data-palette="electric" aria-pressed="true"><i style="--a:#F5FF00;--b:#0864EB;--c:#102750"></i>Electric cobalt</button>
+<button data-palette="lunar" aria-pressed="false"><i style="--a:#2A2A2A;--b:#C0C0C0;--c:#FAFAF9"></i>Moonlit silver</button>
+<button data-palette="atlas" aria-pressed="false"><i style="--a:#0C2C47;--b:#97D3CD;--c:#E2A54D"></i>Atlas</button>
 <button data-palette="crimson" aria-pressed="false"><i style="--a:#790B13;--b:#FFF0DC;--c:#BF7670"></i>Crimson &amp; ivory</button>
 <button data-palette="signal" aria-pressed="false"><i style="--a:#2A2A2A;--b:#C0C0C0;--c:#E10600"></i>Signal red</button>
 <button data-palette="jade" aria-pressed="false"><i style="--a:#062521;--b:#52D9AB;--c:#E8BB69"></i>Jade &amp; gold</button>
@@ -25,7 +28,7 @@
 <button aria-label="Export CSV" title="Export CSV" id="export" class="btn"><i data-i="download"></i>Export CSV</button>
 </div></header>
 <main class="wrap">
-<section class="intro"><div><div class="eyebrow">Vaultex &nbsp; / &nbsp; Idea directory</div><h1 id="headline">Problems worth solving<span>.</span></h1><p id="sub"></p></div><img src="atlas.svg" alt="" class="art"><svg class="sphere" aria-hidden="true" viewBox="0 0 390 240"></svg></section>
+<section class="intro"><div><div class="eyebrow"><i></i> Vaultex &nbsp; / &nbsp; Idea directory</div><h1 id="headline">Problems worth solving<span>.</span></h1><p id="sub"></p></div><canvas id="bulb" aria-hidden="true"></canvas><button id="motion" type="button" aria-label="Pause animation" title="Pause animation"><i></i></button></section>
 <section id="library">
 <div class="toolbar">
 <label class="search"><i data-i="search"></i><input id="q" aria-label="Search problems" placeholder="Search problems, topics, or keywords…" autocomplete="off" spellcheck="false"><kbd>/</kbd><button type="button" id="erase" aria-label="Clear search" hidden><i data-i="close"></i></button></label>
@@ -59,5 +62,6 @@
 </main>
 <dialog id="detail" aria-label="Problem details"><div id="inner"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="data.js"></script><script src="innovation.js?v=8"></script><script src="potential.js?v=7"></script><script src="rankings.js?v=7"></script><script src="app.js?v=atlas8"></script>
+<script src="data.js"></script><script src="innovation.js?v=8"></script><script src="potential.js?v=7"></script><script src="rankings.js?v=7"></script><script src="app.js?v=studio9"></script>
+<script src="studio.js?v=9"></script>
 </body></html>

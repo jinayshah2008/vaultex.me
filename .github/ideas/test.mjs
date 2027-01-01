@@ -111,16 +111,19 @@ test('mobile and desktop directory interactions', {skip:!process.env.GITHUB_ACTI
     for(const width of [390,1366]){
       await page.setViewportSize({width,height:860})
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-      assert.ok(await page.locator('.art').evaluate(i=>i.naturalWidth>0))
+      assert.ok(await page.locator('#bulb').evaluate(i=>i.width>250&&i.height>100&&i.getBoundingClientRect().width>90))
       console.log('Layout checked at',width,'px')
     }
-    for(const palette of ['crimson','signal','jade','atlas']){
+    for(const palette of ['crimson','signal','jade','atlas','lunar','electric']){
       await page.locator('.palette summary').click()
       await page.locator('button[data-palette="'+palette+'"]').click()
       assert.equal(await page.locator('html').getAttribute('data-palette'),palette)
-      assert.equal(await page.locator('.sphere').isVisible(),palette!=='atlas')
+      assert.ok(await page.locator('#bulb').isVisible())
       await page.locator('#theme').click()
     }
+    await page.locator('#motion').click()
+    assert.equal(await page.locator('#motion').getAttribute('aria-label'),'Play animation')
+    await page.locator('#motion').click()
     await page.locator('[data-tab="rankings"]').click()
     await page.locator('.finalist').first().waitFor()
     assert.equal(await page.locator('.finalist').count(),3)
